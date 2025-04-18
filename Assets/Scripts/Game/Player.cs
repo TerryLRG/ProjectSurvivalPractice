@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using QFramework;
+using Unity.VisualScripting;
 
 namespace ProjectSurvival
 {
@@ -25,7 +26,6 @@ namespace ProjectSurvival
         {
             hurtBox.OnTriggerEnter2DEvent(collider2D =>
                 {
-                    
                     ActionKit.ScreenTransition
                         .FadeInOut()
                         .In((fadeIn) =>
@@ -43,7 +43,7 @@ namespace ProjectSurvival
                         .OnInFinish(() => { UIKit.OpenPanel<GameOverPanelTest>(); })
                         .Start(this);  
                     gameObject.DestroySelfGracefully();
-
+            
                     // ActionKit
                     //     .Delay(1.5f, () => UIKit.OpenPanel<GameOverPanelTest>())
                     //     .Start(this);
@@ -64,5 +64,7 @@ namespace ProjectSurvival
         private void FixedUpdate()
         {
         }
+
+        
     }
 }

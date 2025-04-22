@@ -26,28 +26,8 @@ namespace ProjectSurvival
         {
             hurtBox.OnTriggerEnter2DEvent(collider2D =>
                 {
-                    ActionKit.ScreenTransition
-                        .FadeInOut()
-                        .In((fadeIn) =>
-                        {
-                            fadeIn
-                                .Duration(0.5f)
-                                .Color(Color.black);
-                        })
-                        .Out((fadeOut) =>
-                        {
-                            fadeOut
-                                .Duration(0.5f)
-                                .Color(Color.black);
-                        })
-                        .OnInFinish(() => { UIKit.OpenPanel<GameOverPanelTest>(); })
-                        .Start(this);  
                     gameObject.DestroySelfGracefully();
-            
-                    // ActionKit
-                    //     .Delay(1.5f, () => UIKit.OpenPanel<GameOverPanelTest>())
-                    //     .Start(this);
-                    // UIKit.OpenPanel<GameOverPanelTest>();
+                    UIKit.OpenPanel<GameOverPanelTest>();
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
         }

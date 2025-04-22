@@ -18,9 +18,12 @@ MonoBehaviour:
     GameObject: {fileID: 0}
     From: 0
     NameToFullName: []
-    BindInfos: []
-    ScriptsFolder: Assets/Scripts/Game/Abilites
-    ClassName: SimpleAbility
+    BindInfos:
+    - TypeName: ProjectSurvival.Enemy
+      PathToRoot: mEnemy
+      MemberName: mEnemy
+    ScriptsFolder: Assets/Scripts/Game
+    ClassName: EnemyGenerator
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

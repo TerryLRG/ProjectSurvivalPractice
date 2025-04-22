@@ -1,0 +1,55 @@
+using System;
+using UnityEngine;
+using UnityEngine.UI;
+using QFramework;
+
+namespace ProjectSurvival
+{
+	// Generate Id:f886c767-bf3b-4563-94bf-e416b21d0987
+	public partial class GamePanel
+	{
+		public const string Name = "GamePanel";
+		
+		[SerializeField]
+		public UnityEngine.UI.Text ExpText;
+		[SerializeField]
+		public UnityEngine.UI.Text LevelText;
+		[SerializeField]
+		public UnityEngine.UI.Text timeText;
+		[SerializeField]
+		public UnityEngine.UI.Button btnUpLevel;
+		
+		private GamePanelData mPrivateData = null;
+		
+		protected override void ClearUIComponents()
+		{
+			ExpText = null;
+			LevelText = null;
+			timeText = null;
+			btnUpLevel = null;
+			
+			mData = null;
+		}
+		
+		public GamePanelData Data
+		{
+			get
+			{
+				return mData;
+			}
+		}
+		
+		GamePanelData mData
+		{
+			get
+			{
+				return mPrivateData ?? (mPrivateData = new GamePanelData());
+			}
+			set
+			{
+				mUIData = value;
+				mPrivateData = value;
+			}
+		}
+	}
+}

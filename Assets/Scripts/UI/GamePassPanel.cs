@@ -14,11 +14,14 @@ namespace ProjectSurvival
 		{
 			mData = uiData as GamePassPanelData ?? new GamePassPanelData();
 			// please add init code here
+
+			Time.timeScale = 0;
 			ActionKit.OnUpdate.Register(() =>
 			{
 				if (Input.GetKeyDown(KeyCode.Space))
 				{
 					this.CloseSelf();
+					Global.ResetData();
 					SceneManager.LoadScene("SampleScene");
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
@@ -38,6 +41,7 @@ namespace ProjectSurvival
 		
 		protected override void OnClose()
 		{
+			Time.timeScale = 1;
 		}
 	}
 }

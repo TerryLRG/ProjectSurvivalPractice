@@ -12,13 +12,9 @@ namespace ProjectSurvival
 
         [FormerlySerializedAs("currentScenes")] [SerializeField]
         private float currentSecond = 1.5f;
-
-        private Enemy _enemy;
-
         void Start()
         {
-            _enemy = FindObjectOfType<Enemy>();
-            // Code Here
+            
         }
 
         private void Update()
@@ -33,16 +29,17 @@ namespace ProjectSurvival
                     var distance = (Player.Instance.transform.position - enemy.transform.position).magnitude;
                     if (distance < distanceFromPlayer)
                     {
-                        _enemy.hp--;
-                        if (_enemy.hp <= 0)
-                        {
-                            UIKit.OpenPanel<GamePassPanel>();
-                            continue;
-                        }
+                        enemy.hp-= Global.AbilityDamage.Value;
                         // Debug.Log($"distance:{distance},distanceFromPlayer{distanceFromPlayer}");
                         Color origionalColor = enemy.Sprite.color;
                         enemy.Sprite.color = Color.red;
-                        ActionKit.Delay(0.1f, () => { enemy.Sprite.color = origionalColor; }).StartGlobal();
+                        ActionKit.Delay(0.1f, () =>
+                        {
+                            if (enemy)
+                            {
+                                enemy.Sprite.color = origionalColor;
+                            }
+                        }).StartGlobal();
                     }
                 }
             }

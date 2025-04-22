@@ -16,10 +16,13 @@ namespace ProjectSurvival
 		{
 			mData = uiData as GameOverPanelTestData ?? new GameOverPanelTestData();
 			// please add init code here
+			
+			Time.timeScale = 0;
 			ActionKit.OnUpdate.Register(() =>
 			{
 				if (Input.GetKeyDown(KeyCode.Space))
 				{
+					Global.ResetData();
 					this.CloseSelf();
 					SceneManager.LoadScene("SampleScene");
 				}
@@ -41,6 +44,7 @@ namespace ProjectSurvival
 		
 		protected override void OnClose()
 		{
+			Time.timeScale = 1;
 		}
 
 		// private void Update()

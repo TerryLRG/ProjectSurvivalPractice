@@ -6,7 +6,7 @@ namespace ProjectSurvival
 {
 	public partial class Enemy : ViewController
 	{
-		[SerializeField] private float moveSpeed = 2f;
+		[SerializeField] private float moveSpeed = 1f;
 		[HideInInspector]public float hp;
 		void Start()
 		{
@@ -25,7 +25,7 @@ namespace ProjectSurvival
 			if (hp<=0)
 			{
 				Destroy(this.gameObject);
-				
+				Global.Experience.Value++;
 			}
 		}
 	}

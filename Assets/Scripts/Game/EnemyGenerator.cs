@@ -5,8 +5,17 @@ using Random = UnityEngine.Random;
 
 namespace ProjectSurvival
 {
+    [Serializable]
+    public class EnemyWave
+    {
+        public GameObject enemyPrefab;
+        public int durationSeconds = 1;
+        public int enemyCount = 10;
+
+    }
     public partial class EnemyGenerator : ViewController
     {
+        
         private float currentTime = 0;
         private Player _player;
         private float distance = 10;

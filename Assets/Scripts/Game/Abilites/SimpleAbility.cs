@@ -20,7 +20,7 @@ namespace ProjectSurvival
         private void Update()
         {
             currentSecond += Time.deltaTime;
-            if (currentSecond > 1.5f)
+            if (currentSecond > Global.AttackDuration.Value)
             {
                 currentSecond = 0f;
                 var enemies = FindObjectsByType<Enemy>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
@@ -29,17 +29,7 @@ namespace ProjectSurvival
                     var distance = (Player.Instance.transform.position - enemy.transform.position).magnitude;
                     if (distance < distanceFromPlayer)
                     {
-                        enemy.hp-= Global.AbilityDamage.Value;
-                        // Debug.Log($"distance:{distance},distanceFromPlayer{distanceFromPlayer}");
-                        Color origionalColor = enemy.Sprite.color;
-                        enemy.Sprite.color = Color.red;
-                        ActionKit.Delay(0.1f, () =>
-                        {
-                            if (enemy)
-                            {
-                                enemy.Sprite.color = origionalColor;
-                            }
-                        }).StartGlobal();
+                        enemy.Hurt(Global.AbilityDamage.Value);
                     }
                 }
             }

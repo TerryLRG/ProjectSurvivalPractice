@@ -21,6 +21,7 @@ namespace ProjectSurvival
 				if (Input.GetKeyDown(KeyCode.Space))
 				{
 					this.CloseSelf();
+					UIKit.ClosePanel<GamePanel>();
 					Global.ResetData();
 					SceneManager.LoadScene("SampleScene");
 				}

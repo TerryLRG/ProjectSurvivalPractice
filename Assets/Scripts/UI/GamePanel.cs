@@ -11,13 +11,23 @@ namespace ProjectSurvival
 
     public partial class GamePanel : UIPanel
     {
+        
         protected override void OnInit(IUIData uiData = null)
         {
             mData = uiData as GamePanelData ?? new GamePanelData();
-            // please add init code here
-            Global.Experience.RegisterWithInitValue(i => { ExpText.text = "经验值：" + i.ToString(); })
+         
+            Time.timeScale = 1f;
+            
+            btnUpgradeDamage.Hide();
+            btnUpgradeDuration.Hide();
+            
+            //注册经验值变更事件
+            Global.Experience.RegisterWithInitValue(i =>
+                {
+                    ExpText.text = $"经验值：（{Global.Experience.Value}/{Global.LevelUpToNextExperience()}）";
+                })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
-
+            //注册等级变更事件
             Global.Level.RegisterWithInitValue(i => { LevelText.text = "等级：" + i.ToString(); })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
 
@@ -25,50 +35,66 @@ namespace ProjectSurvival
             //攒够5点经验就升一级
             Global.Experience.Register(i =>
             {
-                if (Global.Experience.Value >= 5)
+                if (Global.Experience.Value >= Global.LevelUpToNextExperience())
                 {
-                    Global.Experience.Value -= 5;
+                    Global.Experience.Value -= Global.LevelUpToNextExperience();
                     Global.Level.Value++;
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            
             //升级时暂停游戏并选择能力
-
             Global.Level.Register(i =>
             {
-                btnUpLevel.Show();
+                btnUpgradeDamage.Show();
+                btnUpgradeDuration.Show();
                 Time.timeScale = 0;
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
 
-            btnUpLevel.Hide();
-            btnUpLevel.onClick.AddListener(() =>
+            btnUpgradeDamage.onClick.AddListener(() =>
             {
-                btnUpLevel.Hide();
+                btnUpgradeDamage.Hide();
+                btnUpgradeDuration.Hide();
                 Time.timeScale = 1;
                 Global.AbilityDamage.Value *= 1.5f;
             });
             
+            btnUpgradeDuration.onClick.AddListener(() =>
+            {
+                btnUpgradeDamage.Hide();
+                btnUpgradeDuration.Hide();
+                Time.timeScale = 1;
+                Global.AttackDuration.Value *= 0.5f;
+            });
+
             Global.CurrentTime.RegisterWithInitValue((t) =>
             {
-                
-                if (Time.frameCount%30==0)
+                if (Time.frameCount % 30 == 0)
                 {
                     int currentSecondsInt = Mathf.FloorToInt(t);
                     int seconds = currentSecondsInt % 60;
-                    float minutes = currentSecondsInt / 60;
+                    int minutes = currentSecondsInt / 60;
                     timeText.text = $"时间：{minutes:00}:{seconds:00}";
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
+
+            EnemyGenerator enemyGenerator = FindObjectOfType<EnemyGenerator>();
+
             ActionKit.OnUpdate.Register(() =>
             {
-                if (Global.CurrentTime.Value>=120)
+                if (enemyGenerator.IsLastWave && EnemyGenerator.EnemyCount.Value == 0 &&
+                    enemyGenerator.CurrentWave == null && Global.CurrentTime.Value > 30)
                 {
                     UIKit.OpenPanel<GamePassPanel>();
                 }
+
                 Global.CurrentTime.Value += Time.deltaTime;
-                
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+
+            EnemyGenerator.EnemyCount.RegisterWithInitValue((enemyCount) =>
+            {
+                enemyCountText.text = $"剩余敌人：{enemyCount.ToString()}";
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
-
 
         protected override void OnOpen(IUIData uiData = null)
         {

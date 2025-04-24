@@ -26,8 +26,15 @@ namespace ProjectSurvival
         {
             hurtBox.OnTriggerEnter2DEvent(collider2D =>
                 {
-                    gameObject.DestroySelfGracefully();
-                    UIKit.OpenPanel<GameOverPanelTest>();
+                    var hitbox = collider2D.GetComponent<HitBox>();
+                    if (hitbox)
+                    {
+                        if (hitbox.ParentObject.CompareTag("Enemy"))
+                        {
+                            gameObject.DestroySelfGracefully();
+                            UIKit.OpenPanel<GameOverPanelTest>();
+                        }
+                    }
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
         }

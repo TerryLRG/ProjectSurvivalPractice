@@ -4,29 +4,52 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	public partial class Enemy : ViewController
-	{
-		[SerializeField] private float moveSpeed = 1f;
-		[HideInInspector]public float hp;
-		void Start()
-		{
-			// Code Here
-			hp = 3;
-		}
+    public partial class Enemy : ViewController
+    {
+        [SerializeField] private float moveSpeed = 1f;
+        [HideInInspector] public float hp = 3;
+        
+        void Start()
+        {
+            hp = 3;
+            // Code Here
+            EnemyGenerator.EnemyCount.Value++;
+            
+        }
 
-		private void Update()
-		{
-			if (Player.Instance)
-			{
-				var direction = (Player.Instance.transform.position - transform.position).normalized;
-				transform.Translate(direction * Time.deltaTime * moveSpeed);
-			}
+        private void OnDestroy()
+        {
+            EnemyGenerator.EnemyCount.Value--;
+        }
 
-			if (hp<=0)
-			{
-				Destroy(this.gameObject);
-				Global.Experience.Value++;
-			}
-		}
-	}
+        private void Update()
+        {
+            if (Player.Instance)
+            {
+                var direction = (Player.Instance.transform.position - transform.position).normalized;
+                transform.Translate(direction * Time.deltaTime * moveSpeed);
+            }
+
+            if (hp <= 0)
+            {
+                Global.GeneratePowerUp(transform);
+                gameObject.DestroySelfGracefully();
+            }
+        }
+
+        private bool _ignoreHurt = false;
+        public void Hurt(float abilityDamageValue)
+        {
+            if (_ignoreHurt) return;
+            _ignoreHurt = true;
+            Color origionalColor = Sprite.color;
+            Sprite.color = Color.red;
+            ActionKit.Delay(0.2f, () =>
+            {
+                hp -= Global.AbilityDamage.Value;
+                Sprite.color = origionalColor;
+                _ignoreHurt = false;
+            }).Start(this);
+        }
+    }
 }

@@ -1,4 +1,4 @@
-// Generate Id:064ba834-d7f7-4b25-9cda-442f8473a0fd
+// Generate Id:54797165-2d33-458b-985c-583757f1bea9
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -7,7 +7,7 @@ namespace ProjectSurvival
 	{
 		public SpriteRenderer Sprite;
 		
-		public CircleCollider2D hitBox;
+		public CircleCollider2D HitBox;
 		
 	}
 }

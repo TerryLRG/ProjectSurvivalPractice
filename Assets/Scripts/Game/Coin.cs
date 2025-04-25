@@ -7,7 +7,14 @@ namespace ProjectSurvival
 	{
 		void Start()
 		{
-			// Code Here
+			gameObject.OnTriggerEnter2DEvent((collider) =>
+			{
+				if (collider.GetComponent<CollectableArea>())
+				{
+					Global.Coin.Value++;
+					gameObject.DestroySelfGracefully();
+				}
+			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
 	}
 }

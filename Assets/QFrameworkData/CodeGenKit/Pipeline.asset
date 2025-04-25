@@ -18,9 +18,15 @@ MonoBehaviour:
     GameObject: {fileID: 0}
     From: 0
     NameToFullName: []
-    BindInfos: []
+    BindInfos:
+    - TypeName: ProjectSurvival.Exp
+      PathToRoot: Exp
+      MemberName: Exp
+    - TypeName: CircleCollider2D
+      PathToRoot: Coin
+      MemberName: Coin
     ScriptsFolder: Assets/Scripts/Game
-    ClassName: Coin
+    ClassName: GeneratePowerUpManager
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

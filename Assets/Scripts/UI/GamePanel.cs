@@ -20,6 +20,8 @@ namespace ProjectSurvival
             
             btnUpgradeDamage.Hide();
             btnUpgradeDuration.Hide();
+            //加载金币值
+            Global.Coin.Value = PlayerPrefs.GetInt(nameof(Global.Coin),0);
             
             //注册经验值变更事件
             Global.Experience.RegisterWithInitValue(i =>
@@ -79,6 +81,7 @@ namespace ProjectSurvival
 
             EnemyGenerator enemyGenerator = FindObjectOfType<EnemyGenerator>();
 
+            //判断是否通关游戏
             ActionKit.OnUpdate.Register(() =>
             {
                 if (enemyGenerator.IsLastWave && EnemyGenerator.EnemyCount.Value == 0 &&
@@ -94,8 +97,16 @@ namespace ProjectSurvival
             {
                 enemyCountText.text = $"剩余敌人：{enemyCount.ToString()}";
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            Global.Coin.RegisterWithInitValue((coinCount) =>
+            {
+                PlayerPrefs.SetInt(nameof(Global.Coin), coinCount);
+                CoinCountText.text = $"金币数量：{coinCount.ToString()}";
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
-
+        
+        //金币注册回调函数
+        
+        
         protected override void OnOpen(IUIData uiData = null)
         {
         }

@@ -12,6 +12,7 @@ namespace ProjectSurvival
         public static BindableProperty<float> AbilityDamage = new BindableProperty<float>(1);
         public static BindableProperty<float> CurrentTime = new BindableProperty<float>(0);
         public static BindableProperty<float> AttackDuration = new BindableProperty<float>(1.5f);
+        public static BindableProperty<int> Coin = new  BindableProperty<int>(0); 
 
         public static void ResetData()
         {
@@ -20,6 +21,8 @@ namespace ProjectSurvival
             AbilityDamage.Value = 1;
             AttackDuration.Value = 1.5f;
             CurrentTime.Value = 0;
+            
+            PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;
         }
 
@@ -34,6 +37,12 @@ namespace ProjectSurvival
             if (randomValue <= 90)
             {
                 GeneratePowerUpManager.Instance.Exp.Instantiate()
+                    .Position(parent.position)
+                    .Show();
+            }
+            else
+            {
+                GeneratePowerUpManager.Instance.Coin.Instantiate()
                     .Position(parent.position)
                     .Show();
             }

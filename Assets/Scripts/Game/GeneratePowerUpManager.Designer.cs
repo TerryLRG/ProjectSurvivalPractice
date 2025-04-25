@@ -1,4 +1,4 @@
-// Generate Id:e421f9b6-bebc-4e37-8c15-66cb26cd5353
+// Generate Id:ecbccb93-e437-46fa-9c79-be75e478ba0e
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -6,6 +6,8 @@ namespace ProjectSurvival
 	public partial class GeneratePowerUpManager
 	{
 		public ProjectSurvival.Exp Exp;
+		
+		public CircleCollider2D Coin;
 		
 	}
 }

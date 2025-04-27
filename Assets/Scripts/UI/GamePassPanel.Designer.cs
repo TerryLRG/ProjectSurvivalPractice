@@ -5,16 +5,19 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:e0ad8e78-c987-468a-865e-e3069451b8c2
+	// Generate Id:9656b10d-e390-485e-b6aa-54b626949720
 	public partial class GamePassPanel
 	{
 		public const string Name = "GamePassPanel";
 		
+		[SerializeField]
+		public UnityEngine.UI.Button btnGamestart;
 		
 		private GamePassPanelData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
+			btnGamestart = null;
 			
 			mData = null;
 		}

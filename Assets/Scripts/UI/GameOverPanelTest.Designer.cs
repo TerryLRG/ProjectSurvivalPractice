@@ -5,16 +5,19 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:d56f9993-7381-4b0b-aacd-626ca72915b6
+	// Generate Id:dac46846-e3d0-4de1-bc42-c22f9eec47de
 	public partial class GameOverPanelTest
 	{
 		public const string Name = "GameOverPanelTest";
 		
+		[SerializeField]
+		public UnityEngine.UI.Button btnGamestart;
 		
 		private GameOverPanelTestData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
+			btnGamestart = null;
 			
 			mData = null;
 		}

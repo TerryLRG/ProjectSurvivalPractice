@@ -24,9 +24,15 @@ namespace ProjectSurvival
 				{
 					Global.ResetData();
 					this.CloseSelf();
-					SceneManager.LoadScene("SampleScene");
+					SceneManager.LoadScene("GameScene");
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
+			btnGamestart.onClick.AddListener(() =>
+			{
+				SceneManager.LoadScene("GameStartScene");
+				Global.ResetData();
+				CloseSelf();
+			});
 		}
 		
 		protected override void OnOpen(IUIData uiData = null)

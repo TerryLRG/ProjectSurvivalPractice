@@ -103,11 +103,11 @@ namespace ProjectSurvival
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 
-        private void OnGUI()
-        {
-            GUILayout.Label($"coinPercent{Global.CoinPercent.Value.ToString("0.00")}");
-            GUILayout.Label($"expPercent{Global.ExpPercent.Value.ToString("0.00")}");
-        }
+        // private void OnGUI()
+        // {
+        //     GUILayout.Label($"coinPercent{Global.CoinPercent.Value.ToString("0.00")}");
+        //     GUILayout.Label($"expPercent{Global.ExpPercent.Value.ToString("0.00")}");
+        // }
 
 
         protected override void OnOpen(IUIData uiData = null)

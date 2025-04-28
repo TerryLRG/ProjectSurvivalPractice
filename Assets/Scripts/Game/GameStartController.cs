@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using QFramework;
 
@@ -8,11 +9,14 @@ namespace ProjectSurvival
 	{
 		private void Awake()
 		{
-			ResKit.Init();
+
 		}
 
-		void Start()
+		IEnumerator Start()
 		{
+						
+			yield return ResKit.InitAsync();
+
 			UIKit.OpenPanel<GameStartPanel>();
 		}
 	}

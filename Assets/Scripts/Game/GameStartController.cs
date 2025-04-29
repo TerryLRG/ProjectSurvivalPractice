@@ -12,11 +12,8 @@ namespace ProjectSurvival
 
 		}
 
-		IEnumerator Start()
+		void Start()
 		{
-						
-			yield return ResKit.InitAsync();
-
 			UIKit.OpenPanel<GameStartPanel>();
 		}
 	}

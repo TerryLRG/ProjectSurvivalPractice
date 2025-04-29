@@ -14,7 +14,7 @@ namespace ProjectSurvival
 		{
 			mData = uiData as GamePassPanelData ?? new GamePassPanelData();
 			// please add init code here
-
+			AudioKit.PlaySound("GamePass");
 			Time.timeScale = 0;
 			ActionKit.OnUpdate.Register(() =>
 			{

@@ -11,6 +11,7 @@ namespace ProjectSurvival
 			{
 				if (collider.GetComponent<CollectableArea>())
 				{
+					AudioKit.PlaySound("Coin");
 					Global.Coin.Value++;
 					gameObject.DestroySelfGracefully();
 				}

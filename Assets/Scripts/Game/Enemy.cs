@@ -8,13 +8,12 @@ namespace ProjectSurvival
     {
         [SerializeField] private float moveSpeed = 1f;
         [HideInInspector] public float hp = 3;
-        
+
         void Start()
         {
             hp = 3;
             // Code Here
             EnemyGenerator.EnemyCount.Value++;
-            
         }
 
         private void OnDestroy()
@@ -38,12 +37,14 @@ namespace ProjectSurvival
         }
 
         private bool _ignoreHurt = false;
+
         public void Hurt(float abilityDamageValue)
         {
             if (_ignoreHurt) return;
             _ignoreHurt = true;
             Color origionalColor = Sprite.color;
             Sprite.color = Color.red;
+            AudioKit.PlaySound("Hit");
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= Global.AbilityDamage.Value;

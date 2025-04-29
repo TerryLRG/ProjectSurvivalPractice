@@ -74,6 +74,7 @@ GameObject:
   - component: {fileID: 7936706363321154277}
   - component: {fileID: 6484501112951848182}
   - component: {fileID: 3400648411678495079}
+  - component: {fileID: 5261737502299015260}
   m_Layer: 0
   m_Name: LevelText
   m_TagString: Untagged
@@ -158,6 +159,21 @@ MonoBehaviour:
   CustomComponentName: Text (Legacy)
   CustomComment: 
   mComponentName: UnityEngine.UI.Text
+--- !u!114 &5261737502299015260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 917700965175606257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1202166109996181793
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +186,7 @@ GameObject:
   - component: {fileID: 8699872678684969676}
   - component: {fileID: 125045150426684618}
   - component: {fileID: 929222561319999470}
+  - component: {fileID: 1215032676678477913}
   m_Layer: 0
   m_Name: ExpText
   m_TagString: Untagged
@@ -254,6 +271,21 @@ MonoBehaviour:
   CustomComponentName: Text (Legacy)
   CustomComment: 
   mComponentName: UnityEngine.UI.Text
+--- !u!114 &1215032676678477913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202166109996181793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2849446953786552698
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,6 +515,7 @@ GameObject:
   - component: {fileID: 3147025984319888744}
   - component: {fileID: 3914320623917495424}
   - component: {fileID: 2137479831245791380}
+  - component: {fileID: 1458062620378209865}
   m_Layer: 0
   m_Name: enemyCountText
   m_TagString: Untagged
@@ -567,6 +600,21 @@ MonoBehaviour:
   CustomComponentName: Text (Legacy)
   CustomComment: 
   mComponentName: UnityEngine.UI.Text
+--- !u!114 &1458062620378209865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3192650842673022405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &3483360947202718465
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +627,7 @@ GameObject:
   - component: {fileID: 2014917174180427890}
   - component: {fileID: 3804965166881018528}
   - component: {fileID: 5372942888403975711}
+  - component: {fileID: 6496968864065625161}
   m_Layer: 0
   m_Name: CoinCountText
   m_TagString: Untagged
@@ -663,6 +712,21 @@ MonoBehaviour:
   CustomComponentName: Text (Legacy)
   CustomComment: 
   mComponentName: UnityEngine.UI.Text
+--- !u!114 &6496968864065625161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3483360947202718465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &4426263265502890431
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,6 +739,7 @@ GameObject:
   - component: {fileID: 2776801617791627204}
   - component: {fileID: 2597704908750977244}
   - component: {fileID: 177866747856792152}
+  - component: {fileID: 1154398979644520184}
   m_Layer: 0
   m_Name: timeText
   m_TagString: Untagged
@@ -759,6 +824,21 @@ MonoBehaviour:
   CustomComponentName: Text (Legacy)
   CustomComment: 
   mComponentName: UnityEngine.UI.Text
+--- !u!114 &1154398979644520184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4426263265502890431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 3, y: -3}
+  m_UseGraphicAlpha: 1
 --- !u!1 &4504130034547658349
 GameObject:
   m_ObjectHideFlags: 0

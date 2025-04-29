@@ -12,12 +12,11 @@ namespace ProjectSurvival
 			{
 				if (collider.GetComponent<CollectableArea>())
 				{
+					AudioKit.PlaySound("Exp");
 					Global.Experience.Value++;
 					gameObject.DestroySelfGracefully();
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
-
-		
 	}
 }

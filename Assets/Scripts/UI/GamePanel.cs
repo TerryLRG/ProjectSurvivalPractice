@@ -39,6 +39,7 @@ namespace ProjectSurvival
             {
                 if (Global.Experience.Value >= Global.LevelUpToNextExperience())
                 {
+                    AudioKit.PlaySound("LevelUp");
                     Global.Experience.Value -= Global.LevelUpToNextExperience();
                     Global.Level.Value++;
                 }

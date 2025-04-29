@@ -31,6 +31,7 @@ namespace ProjectSurvival
                     {
                         if (hitbox.ParentObject.CompareTag("Enemy"))
                         {
+                            AudioKit.PlaySound("Die");
                             gameObject.DestroySelfGracefully();
                             UIKit.OpenPanel<GameOverPanelTest>();
                         }

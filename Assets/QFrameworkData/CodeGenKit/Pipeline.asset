@@ -18,9 +18,24 @@ MonoBehaviour:
     GameObject: {fileID: 0}
     From: 0
     NameToFullName: []
-    BindInfos: []
-    ScriptsFolder: Assets/Scripts/Game
-    ClassName: GameStartController
+    BindInfos:
+    - TypeName: CircleCollider2D
+      PathToRoot: Coin
+      MemberName: Coin
+    - TypeName: ProjectSurvival.Bomb
+      PathToRoot: Bomb
+      MemberName: Bomb
+    - TypeName: UnityEngine.Transform
+      PathToRoot: MyHp
+      MemberName: MyHp
+    - TypeName: ProjectSurvival.Exp
+      PathToRoot: Exp
+      MemberName: Exp
+    - TypeName: QFramework.ViewController
+      PathToRoot: PickAllExp
+      MemberName: PickAllExp
+    ScriptsFolder: Assets\Scripts\Game
+    ClassName: GeneratePowerUpManager
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

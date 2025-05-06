@@ -21,13 +21,22 @@ namespace ProjectSurvival
             EnemyGenerator.EnemyCount.Value--;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             if (Player.Instance)
             {
                 var direction = (Player.Instance.transform.position - transform.position).normalized;
-                transform.Translate(direction * Time.deltaTime * moveSpeed);
+                SelfRigidbody2D.velocity = direction * moveSpeed;
             }
+            else
+            {
+                SelfRigidbody2D.velocity = Vector2.zero;
+            }
+        }
+
+        private void Update()
+        {
+            
 
             if (hp <= 0)
             {
@@ -38,7 +47,7 @@ namespace ProjectSurvival
 
         private bool _ignoreHurt = false;
 
-        public void Hurt(float abilityDamageValue)
+        public void Hurt(float hurtValue)
         {
             if (_ignoreHurt) return;
             _ignoreHurt = true;
@@ -47,7 +56,7 @@ namespace ProjectSurvival
             AudioKit.PlaySound("Hit");
             ActionKit.Delay(0.2f, () =>
             {
-                hp -= Global.AbilityDamage.Value;
+                hp -= hurtValue;
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);

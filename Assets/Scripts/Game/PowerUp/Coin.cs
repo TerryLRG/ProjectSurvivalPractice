@@ -7,9 +7,9 @@ namespace ProjectSurvival
 	{
 		void Start()
 		{
-			gameObject.OnTriggerEnter2DEvent((collider) =>
+			gameObject.OnTriggerEnter2DEvent((other) =>
 			{
-				if (collider.GetComponent<CollectableArea>())
+				if (other.GetComponent<CollectableArea>())
 				{
 					AudioKit.PlaySound("Coin");
 					Global.Coin.Value++;

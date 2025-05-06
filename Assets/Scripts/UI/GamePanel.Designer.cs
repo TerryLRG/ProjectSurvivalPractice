@@ -5,11 +5,13 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:28398bbc-8f58-49d8-950b-3f2c0daaad0d
+	// Generate Id:03053c6f-8689-4ffc-b0b5-ba9325d47dac
 	public partial class GamePanel
 	{
 		public const string Name = "GamePanel";
 		
+		[SerializeField]
+		public UnityEngine.UI.Text HPText;
 		[SerializeField]
 		public UnityEngine.UI.Text ExpText;
 		[SerializeField]
@@ -29,6 +31,7 @@ namespace ProjectSurvival
 		
 		protected override void ClearUIComponents()
 		{
+			HPText = null;
 			ExpText = null;
 			LevelText = null;
 			timeText = null;

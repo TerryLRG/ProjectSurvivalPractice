@@ -30,11 +30,14 @@ namespace ProjectSurvival
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
             //注册等级变更事件
-            Global.Level.RegisterWithInitValue(i => { LevelText.text = "等级：" + i.ToString(); })
+            Global.Level.RegisterWithInitValue(i =>
+                {
+                    ExpText.text = $"经验值：（{Global.Experience.Value}/{Global.LevelUpToNextExperience()}）";
+                    LevelText.text = "等级：" + i.ToString();
+                })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
 
-            //临时逻辑
-            //攒够5点经验就升一级
+            
             Global.Experience.Register(i =>
             {
                 if (Global.Experience.Value >= Global.LevelUpToNextExperience())
@@ -55,6 +58,7 @@ namespace ProjectSurvival
 
             btnUpgradeDamage.onClick.AddListener(() =>
             {
+                AudioKit.PlaySound("AbilityLevelUp");
                 btnUpgradeDamage.Hide();
                 btnUpgradeDuration.Hide();
                 Time.timeScale = 1;
@@ -63,6 +67,7 @@ namespace ProjectSurvival
             
             btnUpgradeDuration.onClick.AddListener(() =>
             {
+                AudioKit.PlaySound("AbilityLevelUp");
                 btnUpgradeDamage.Hide();
                 btnUpgradeDuration.Hide();
                 Time.timeScale = 1;
@@ -101,6 +106,15 @@ namespace ProjectSurvival
             Global.Coin.RegisterWithInitValue((coinCount) =>
             { 
                 CoinCountText.text = $"金币数量：{coinCount.ToString()}";
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            
+            Global.Hp.RegisterWithInitValue(hp =>
+            {
+                HPText.text = $"HP:{hp}/{Global.MaxHp.Value}";
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            Global.MaxHp.RegisterWithInitValue(maxHp =>
+            {
+                HPText.text = $"HP:{Global.Hp.Value}/{maxHp}";
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 

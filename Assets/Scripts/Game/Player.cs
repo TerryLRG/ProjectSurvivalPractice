@@ -31,10 +31,23 @@ namespace ProjectSurvival
                     {
                         if (hitbox.ParentObject.CompareTag("Enemy"))
                         {
-                            AudioKit.PlaySound("Die");
-                            gameObject.DestroySelfGracefully();
-                            UIKit.OpenPanel<GameOverPanelTest>();
+                            Global.Hp.Value--;
+                            if (Global.Hp.Value<=0)
+                            {
+                                if (Global.Hp.Value<0)
+                                {
+                                    Global.Hp.Value = 0;
+                                }
+                                UIKit.OpenPanel<GameOverPanelTest>();
+                                gameObject.DestroySelfGracefully();
+                                AudioKit.PlaySound("Die");
+                            }
+                            else
+                            {
+                                AudioKit.PlaySound("Hurt");
+                            }
                         }
+                            
                     }
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);

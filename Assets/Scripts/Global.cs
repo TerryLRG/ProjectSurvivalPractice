@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ProjectSurvival
 {
-    public class Global
+    public class Global:Architecture<Global>
     {
         public static BindableProperty<int> Experience = new BindableProperty<int>();
         public static BindableProperty<int> Level = new BindableProperty<int>(1);
@@ -57,6 +57,14 @@ namespace ProjectSurvival
 
         public static void GeneratePowerUp(Transform parent)
         {
+            //测试用
+            if (parent.gameObject.tag == "Player")
+            {
+                GeneratePowerUpManager.Instance.Bomb.Instantiate()
+                    .Position(parent.position)
+                    .Show();
+                return;
+            }
             //生成经验球
             var randomValue = Random.Range(0, 1f);
             if (randomValue <= ExpPercent.Value)
@@ -102,6 +110,13 @@ namespace ProjectSurvival
                     .Show();
                 return;
             }
+
+            
+        }
+
+        protected override void Init()
+        {
+            this.RegisterSystem(new CoinUpgradeSystem());
         }
     }
 }

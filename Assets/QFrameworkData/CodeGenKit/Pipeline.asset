@@ -19,23 +19,11 @@ MonoBehaviour:
     From: 0
     NameToFullName: []
     BindInfos:
-    - TypeName: CircleCollider2D
-      PathToRoot: Coin
-      MemberName: Coin
-    - TypeName: ProjectSurvival.Bomb
-      PathToRoot: Bomb
-      MemberName: Bomb
-    - TypeName: UnityEngine.Transform
-      PathToRoot: MyHp
-      MemberName: MyHp
-    - TypeName: ProjectSurvival.Exp
-      PathToRoot: Exp
-      MemberName: Exp
-    - TypeName: QFramework.ViewController
-      PathToRoot: PickAllExp
-      MemberName: PickAllExp
-    ScriptsFolder: Assets\Scripts\Game
-    ClassName: GeneratePowerUpManager
+    - TypeName: RectTransform
+      PathToRoot: FloatingText
+      MemberName: FloatingText
+    ScriptsFolder: Assets/Scripts/Game
+    ClassName: FloatingTextController
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

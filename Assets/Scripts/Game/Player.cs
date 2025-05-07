@@ -32,12 +32,13 @@ namespace ProjectSurvival
                         if (hitbox.ParentObject.CompareTag("Enemy"))
                         {
                             Global.Hp.Value--;
-                            if (Global.Hp.Value<=0)
+                            if (Global.Hp.Value <= 0)
                             {
-                                if (Global.Hp.Value<0)
+                                if (Global.Hp.Value < 0)
                                 {
                                     Global.Hp.Value = 0;
                                 }
+
                                 UIKit.OpenPanel<GameOverPanelTest>();
                                 gameObject.DestroySelfGracefully();
                                 AudioKit.PlaySound("Die");
@@ -47,7 +48,6 @@ namespace ProjectSurvival
                                 AudioKit.PlaySound("Hurt");
                             }
                         }
-                            
                     }
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
@@ -55,17 +55,20 @@ namespace ProjectSurvival
 
         private void Update()
         {
-            var horizontal = Input.GetAxis("Horizontal");
-            var vertical = Input.GetAxis("Vertical");
-            var direction = new Vector2(horizontal, vertical);
+            if (Input.GetKeyDown(KeyCode.Z))
+            {
+                Global.GeneratePowerUp(transform);
+            }
+            var horizontal = Input.GetAxisRaw("Horizontal");
+            var vertical = Input.GetAxisRaw("Vertical");
+            var targetVelocity = new Vector2(horizontal, vertical).normalized * speed;
 
-            SelfRigidbody2D.velocity = direction * speed;
+            SelfRigidbody2D.velocity =
+                Vector2.Lerp(SelfRigidbody2D.velocity, targetVelocity, 1 - Mathf.Exp(-Time.deltaTime * 5));
         }
 
         private void FixedUpdate()
         {
         }
-
-        
     }
 }

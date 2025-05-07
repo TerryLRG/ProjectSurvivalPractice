@@ -9,7 +9,7 @@ namespace ProjectSurvival
     {
     }
 
-    public partial class GameStartPanel : UIPanel
+    public partial class GameStartPanel : UIPanel,IController
     {
         protected override void OnInit(IUIData uiData = null)
         {
@@ -74,6 +74,7 @@ namespace ProjectSurvival
                 CloseSelf();
                 SceneManager.LoadScene("GameScene");
             });
+            
         }
 
         protected override void OnOpen(IUIData uiData = null)
@@ -90,6 +91,11 @@ namespace ProjectSurvival
 
         protected override void OnClose()
         {
+        }
+
+        public IArchitecture GetArchitecture()
+        {
+            return Global.Interface;
         }
     }
 }

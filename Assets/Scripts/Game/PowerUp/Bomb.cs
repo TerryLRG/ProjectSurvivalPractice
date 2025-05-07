@@ -12,6 +12,7 @@ namespace ProjectSurvival
 				if (other.GetComponent<CollectableArea>())
 				{
 					AudioKit.PlaySound("Bomb");
+					CameraController.instance.ShakeCamera();
 					foreach (var enemyObj in GameObject.FindGameObjectsWithTag("Enemy"))
 					{
 						var enemy = enemyObj.GetComponent<Enemy>();

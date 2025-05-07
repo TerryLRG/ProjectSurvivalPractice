@@ -49,7 +49,10 @@ namespace ProjectSurvival
 
         public void Hurt(float hurtValue)
         {
-            if (_ignoreHurt) return;
+            if (_ignoreHurt)
+            {
+                return;
+            }
             _ignoreHurt = true;
             Color origionalColor = Sprite.color;
             Sprite.color = Color.red;
@@ -57,6 +60,7 @@ namespace ProjectSurvival
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;
+                FloatingTextController.PlayText(transform.position+Vector3.up*0.5f,hurtValue.ToString());
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);

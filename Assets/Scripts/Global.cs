@@ -57,14 +57,7 @@ namespace ProjectSurvival
 
         public static void GeneratePowerUp(Transform parent)
         {
-            //测试用
-            if (parent.gameObject.tag == "Player")
-            {
-                GeneratePowerUpManager.Instance.Bomb.Instantiate()
-                    .Position(parent.position)
-                    .Show();
-                return;
-            }
+            
             //生成经验球
             var randomValue = Random.Range(0, 1f);
             if (randomValue <= ExpPercent.Value)

@@ -55,10 +55,6 @@ namespace ProjectSurvival
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Z))
-            {
-                Global.GeneratePowerUp(transform);
-            }
             var horizontal = Input.GetAxisRaw("Horizontal");
             var vertical = Input.GetAxisRaw("Vertical");
             var targetVelocity = new Vector2(horizontal, vertical).normalized * speed;

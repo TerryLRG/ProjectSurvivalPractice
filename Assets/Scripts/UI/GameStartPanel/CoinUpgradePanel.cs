@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -15,64 +16,60 @@ namespace ProjectSurvival
     {
         private void Awake()
         {
-            Global.Coin.RegisterWithInitValue((CoinCOunt) =>
-            {
-                coinCountText.text = $"金币：{CoinCOunt}";
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
-
-            btnClose.onClick.AddListener(() => { this.Hide(); });
-
-
-            foreach (var coinUpgradeItem in this.GetSystem<CoinUpgradeSystem>().CoinUpgradeItems)
+           
+            CoinUpgradeItremRoot.DestroyChildren();
+            foreach (var coinUpgradeItem in this.GetSystem<CoinUpgradeSystem>().CoinUpgradeItems
+                         .Where((item) => !item.UpgradeFinish))
             {
                 var item = btnUpgradeTemplate.InstantiateWithParent(this.CoinUpgradeItremRoot);
                 var coinCache = coinUpgradeItem;
                 item.transform.Find("btnText").GetComponent<Text>().text =
                     $"{coinCache.Description} {coinCache.Price}金币——动态生成";
-                
-                //添加玩家信息
-                if (coinCache.Description =="金币掉落概率")
+                //注册升级状态变更事件,如果满足条件则显示，不满足则隐藏
+                coinCache.OnItemUpgrandeChanged.Register(() =>
                 {
-                    Global.CoinPercent.RegisterWithInitValue((coinPercent) =>
+                    if (coinCache.ConditionCheck())
                     {
-                        Debug.Log("代码运行到给文本赋值了");
-                        item.transform.Find("InfoText").GetComponent<Text>().text = $"{coinCache.Description}:{coinPercent}";
-                    }).UnRegisterWhenGameObjectDestroyed(gameObject);
+                        item.Show();
+                    }
+                    else
+                    {
+                        item.Hide();
+                    }
+                }).UnRegisterWhenGameObjectDestroyed(item);
+
+                if (coinCache.ConditionCheck())
+                {
+                    item.Show();
                 }
-                else if (coinCache.Description.Contains("经验掉落概率"))
+                else
                 {
-                    Global.ExpPercent.RegisterWithInitValue((expPercent) =>
-                    {
-                        item.transform.Find("InfoText").GetComponent<Text>().text = $"{coinCache.Description}:{expPercent}";
-                    }).UnRegisterWhenGameObjectDestroyed(gameObject);
-                }
-                else if (coinCache.Description.Contains("玩家最大生命值"))
-                {
-                    Global.MaxHp.RegisterWithInitValue((maxHp) =>
-                    {
-                        item.transform.Find("InfoText").GetComponent<Text>().text = $"{coinCache.Description}:{maxHp}";
-                    }).UnRegisterWhenGameObjectDestroyed(gameObject);
+                    item.Hide();
                 }
                 //判断当前金币是否够消费，如果不够则变为不可点击
                 Global.Coin.RegisterWithInitValue((coinCount) =>
                 {
-                    if (coinCount>=coinCache.Price)
+                    if (coinCount >= coinCache.Price)
                     {
-                        item.interactable  = true;
+                        item.interactable = true;
                     }
                     else
                     {
-                        item.interactable  = false;
+                        item.interactable = false;
                     }
                 }).UnRegisterWhenGameObjectDestroyed(gameObject);
-                
+
                 item.GetComponent<Button>().onClick.AddListener(() =>
                 {
                     coinCache.Upgrade();
                     AudioKit.PlaySound("AbilityLevelUp");
                 });
-                item.Show();
             }
+            
+            Global.Coin.RegisterWithInitValue((CoinCOunt) => { coinCountText.text = $"金币：{CoinCOunt}"; })
+                .UnRegisterWhenGameObjectDestroyed(gameObject);
+
+            btnClose.onClick.AddListener(() => { this.Hide(); });
         }
 
         protected override void OnBeforeDestroy()

@@ -1,11 +1,21 @@
 using System;
+using ProjectSurvival.System.Save;
 using UnityEngine;
 using QFramework;
+using UnityEditor;
 
 namespace ProjectSurvival
 {
-    public partial class RestTestValue : ViewController
+    public partial class RestTestValue : ViewController,IController
     {
+        private CoinUpgradeSystem _coinUpgradeSystem;
+        private SaveSystem _saveSystem; 
+        private void Start()
+        {
+            _coinUpgradeSystem = this.GetSystem<CoinUpgradeSystem>();
+            _saveSystem = this.GetSystem<SaveSystem>();
+        }
+
         private void Update()
         {
             if (Input.GetKeyDown(KeyCode.R))
@@ -13,10 +23,20 @@ namespace ProjectSurvival
                 Global.CoinPercent.Value = 0.1f;
                 Global.ExpPercent.Value = 0.4f;
                 Global.Coin.Value = 4;
-                    
+                
+                foreach (var coinUpgradeItem in _coinUpgradeSystem.CoinUpgradeItems)
+                {
+                    _saveSystem.SaveBool(coinUpgradeItem.Key,false);
+                }
+                
                 Debug.Log($"已重置！\r\nCoinPercent:{Global.CoinPercent.Value}" +
                           $"\r\nExpPercent:{Global.ExpPercent.Value}"+
                           $"\r\nCoin:{Global.Coin.Value}" );
+            }
+
+            if (Input.GetKeyDown(KeyCode.KeypadPlus))
+            {
+                Global.Coin.Value += 10;
             }
 
             if (Input.GetKeyDown(KeyCode.Z))
@@ -35,6 +55,16 @@ namespace ProjectSurvival
                     .Position(GameObject.FindWithTag("Player").transform.position+Vector3.left*2)
                     .Show();
             }
+
+            if (Input.GetKeyDown(KeyCode.G))
+            {
+                Global.Coin.Value += 100;
+            }
+        }
+
+        public IArchitecture GetArchitecture()
+        {
+            return Global.Interface;
         }
     }
 }

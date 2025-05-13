@@ -20,7 +20,7 @@ namespace ProjectSurvival
     public partial class EnemyGenerator : ViewController
     {
         //序列化为可配置波次的列表
-        [SerializeField]private  List<EnemyWave> waveList = new List<EnemyWave>();
+        [SerializeField] private List<EnemyWave> waveList = new List<EnemyWave>();
 
         //队列
         private Queue<EnemyWave> _enemyQueue = new Queue<EnemyWave>();
@@ -39,10 +39,12 @@ namespace ProjectSurvival
 
         //当前波次的持续时间
         private float _currentWaveSeconds = 0;
-        
-        public static BindableProperty<int> EnemyCount =  new BindableProperty<int>(0);
+
+        public static BindableProperty<int> EnemyCount = new BindableProperty<int>(0);
+
         //当前波次 
         public int WaveCount = 0;
+
         //判断当前波次是否是最后一波
         public bool IsLastWave => WaveCount == waveList.Count;
 
@@ -79,7 +81,7 @@ namespace ProjectSurvival
                 if (_currentGenerateTime >= CurrentWave.generatorDuration)
                 {
                     _currentGenerateTime = 0;
-                    
+
                     if (_player)
                     {
                         _currentGenerateTime = 0;

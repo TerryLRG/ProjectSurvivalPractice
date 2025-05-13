@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using ProjectSurvival.System.Save;
 using QFramework;
 using UnityEngine;
 
@@ -110,6 +111,7 @@ namespace ProjectSurvival
         protected override void Init()
         {
             this.RegisterSystem(new CoinUpgradeSystem());
+            this.RegisterSystem(new SaveSystem());
         }
     }
 }

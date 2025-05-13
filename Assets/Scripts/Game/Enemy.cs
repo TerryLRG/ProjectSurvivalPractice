@@ -6,12 +6,11 @@ namespace ProjectSurvival
 {
     public partial class Enemy : ViewController
     {
-        [SerializeField] private float moveSpeed = 1f;
-        [HideInInspector] public float hp = 3;
+         public float moveSpeed = 1f;
+         public float hp = 3;
 
         void Start()
         {
-            hp = 3;
             // Code Here
             EnemyGenerator.EnemyCount.Value++;
         }

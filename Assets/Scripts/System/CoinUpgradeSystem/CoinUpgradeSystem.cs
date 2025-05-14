@@ -12,9 +12,15 @@ namespace ProjectSurvival
         public List<CoinUpgradeItem> CoinUpgradeItems { get; } = new();
         
         public static EasyEvent OnUpgradeStateChanged = new();
+
+        public CoinUpgradeItem AddItem(CoinUpgradeItem item)
+        {
+            CoinUpgradeItems.Add(item);
+            return item;
+        }
         protected override void OnInit()
         {
-            var coinPercentItemLv1 = new CoinUpgradeItem()
+            var coinPercentItemLv1 = AddItem(new CoinUpgradeItem()
                 .WithKey("coin_percent_LV1")
                 .WithDescription($"金币掉落概率Lv1")
                 .WithPrice(5)
@@ -22,8 +28,8 @@ namespace ProjectSurvival
                 {
                     Global.CoinPercent.Value *= 1.1f;
                     Global.Coin.Value -= item.Price;
-                });
-            var coinPercentItemLv2 = new CoinUpgradeItem()
+                }));
+            var coinPercentItemLv2 = AddItem(new CoinUpgradeItem()
                 .WithKey("coin_percent_LV2")
                 .WithDescription($"金币掉落概率Lv2")
                 .WithPrice(7)
@@ -32,11 +38,11 @@ namespace ProjectSurvival
                 {
                     Global.CoinPercent.Value *= 1.1f;
                     Global.Coin.Value -= item.Price;
-                });
+                }));
             //注册单个属性的升级状态变更事件，即lv1升级完成后即刻检查lv2是否可以显示
             coinPercentItemLv1.OnItemUpgrandeChanged.Register(() => coinPercentItemLv2.OnItemUpgrandeChanged.Trigger());
             
-            var coinPercentItemLv3 = new CoinUpgradeItem()
+            var coinPercentItemLv3 = AddItem(new CoinUpgradeItem()
                 .WithKey("coin_percent_LV3")
                 .WithDescription($"金币掉落概率Lv3")
                 .WithPrice(11)
@@ -45,11 +51,11 @@ namespace ProjectSurvival
                 {
                     Global.CoinPercent.Value *= 1.1f;
                     Global.Coin.Value -= item.Price;
-                });
+                }));
             coinPercentItemLv2.OnItemUpgrandeChanged.Register(() => coinPercentItemLv3.OnItemUpgrandeChanged.Trigger());
 
             
-            var expPercentItem = new CoinUpgradeItem()
+            var expPercentItem = AddItem(new CoinUpgradeItem()
                 .WithKey("exp_percent")
                 .WithDescription($"经验掉落概率")
                 .WithPrice(5)
@@ -57,8 +63,8 @@ namespace ProjectSurvival
                 {
                     Global.ExpPercent.Value *= 1.1f;
                     Global.Coin.Value -= item.Price;
-                });
-            var maxHpItem = new CoinUpgradeItem()
+                }));
+            var maxHpItem = AddItem(new CoinUpgradeItem()
                 .WithKey("max_Hp")
                 .WithDescription($"玩家最大生命值")
                 .WithPrice(30)
@@ -66,14 +72,11 @@ namespace ProjectSurvival
                 {
                     Global.MaxHp.Value += 1;
                     Global.Coin.Value -= item.Price;
-                });
-            
-            CoinUpgradeItems.Add(coinPercentItemLv1);    
-            CoinUpgradeItems.Add(coinPercentItemLv2);    
-            CoinUpgradeItems.Add(coinPercentItemLv3);    
-            CoinUpgradeItems.Add(expPercentItem);    
-            CoinUpgradeItems.Add(maxHpItem);
+                }));
+            //加载配置
             Load();
+            
+            //金币升级系统状态变更时保存
             OnUpgradeStateChanged.Register(() => Save());
         }
 

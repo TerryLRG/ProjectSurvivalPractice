@@ -112,6 +112,7 @@ namespace ProjectSurvival
         {
             this.RegisterSystem(new CoinUpgradeSystem());
             this.RegisterSystem(new SaveSystem());
+            RegisterSystem(new LeveUpSystem());
         }
     }
 }

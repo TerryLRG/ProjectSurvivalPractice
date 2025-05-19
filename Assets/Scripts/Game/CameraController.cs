@@ -48,7 +48,8 @@ namespace ProjectSurvival
                 //吃到炸弹后屏幕震动
                 if (isShake)
                 {
-                    currentTime += Time.deltaTime;
+                    
+                    currentTime += Time.unscaledDeltaTime;
                     float shakeAmplitude = Mathf.Lerp(0.2f, 0f, currentTime / shakeTime);
                     
                     transform.position = new Vector3(mCurrentPosition.x + Random.Range(-shakeAmplitude, shakeAmplitude),

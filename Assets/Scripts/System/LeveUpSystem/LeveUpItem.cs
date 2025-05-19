@@ -1,35 +1,44 @@
 ﻿using System;
 using QFramework;
+using UnityEngine.Rendering;
 
 namespace ProjectSurvival
 {
     public class LeveUpItem
     {
-        public string Key { get;private set; }
-        public string Description { get; private set; }
+        public string Key { get; private set; }
 
-        public int Price { get; private set; }
 
-        //依赖条件：满足条件后才能继续下一级的升级
-        private Func<LeveUpItem, bool> mCondition;
+        public int MaxLevel { get; private set; }
+        public BindableProperty<int> currentLevel { get; set; } = new BindableProperty<int>(1);
+
+        public BindableProperty<bool> Visible { get; set; } = new BindableProperty<bool>(false);
+
+        private Func<int, string> mDescriptionFactory;
+
+        public string Description => mDescriptionFactory(currentLevel.Value);
+        // public string Description
+        // {
+        //     get { return mDescritptionFactory(currentLevel.Value); }
+        //     private set{}
+        // }
+
+
         //是否升级完成
         public bool UpgradeFinish { get; set; }
 
-        public EasyEvent OnItemUpgrandeChanged = new EasyEvent();
+        private Action<LeveUpItem,int> mOnUpgrade;
         
-
-        //用金币升级属性
         public void Upgrade()
         {
-            mOnUpgrade?.Invoke(this);
-            UpgradeFinish = true;
-            //触发金币升级系统的升级状态事件，用于保存升级状态到本地
-            CoinUpgradeSystem.OnUpgradeStateChanged.Trigger();
-            //触发金币升级属性的状态事件，用于更新是否显示
-            OnItemUpgrandeChanged.Trigger();
+            currentLevel.Value++;
+            mOnUpgrade?.Invoke(this,currentLevel.Value);
+            if (currentLevel.Value >10)
+            {
+                UpgradeFinish = true;
+            }
         }
 
-        private Action<LeveUpItem> mOnUpgrade;
 
         public LeveUpItem WithKey(string key)
         {
@@ -37,39 +46,25 @@ namespace ProjectSurvival
             return this;
         }
 
-        public LeveUpItem WithDescription(string description)
+        public LeveUpItem WithDescription(Func<int,string> descriptionFactory)
         {
-            Description = description;
+            mDescriptionFactory = descriptionFactory;
             return this;
         }
 
-        public LeveUpItem WithPrice(int price)
-        {
-            Price = price;
-            return this;
-        }
-
-        public ProjectSurvival.LeveUpItem OnUpgrade(Action<LeveUpItem> onUpgrade)
+        public LeveUpItem OnUpgrade(Action<LeveUpItem,int> onUpgrade)
         {
             mOnUpgrade += onUpgrade;
             return this;
         }
+       
 
-        public LeveUpItem Condition(Func<LeveUpItem, bool> condition)
+        public LeveUpItem WithMaxLevel(int maxLevel)
         {
-            mCondition = condition;
+            MaxLevel = maxLevel;
             return this;
         }
 
-        //检查是否满足条件
-        public bool ConditionCheck()
-        {
-            if (mCondition != null)
-            {
-                return !UpgradeFinish&&mCondition.Invoke(this);
-            }
 
-            return !UpgradeFinish;
-        }
     }
 }

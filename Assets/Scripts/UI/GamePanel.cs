@@ -17,10 +17,16 @@ namespace ProjectSurvival
             mData = uiData as GamePanelData ?? new GamePanelData();
          
             Time.timeScale = 1f;
+
+            LevelUpPanel.Hide();
             
-            btnUpgradeDamage.Hide();
-            btnUpgradeDuration.Hide();
-            //加载金币值
+            //注册升级时的回调
+            Global.Level.Register((lv) =>
+            {
+                LevelUpPanel.Show();
+                Time.timeScale = 0;
+                AudioKit.PlaySound("LevelUp");
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
             
             
             //注册经验值变更事件
@@ -42,37 +48,10 @@ namespace ProjectSurvival
             {
                 if (Global.Experience.Value >= Global.LevelUpToNextExperience())
                 {
-                    AudioKit.PlaySound("LevelUp");
                     Global.Experience.Value -= Global.LevelUpToNextExperience();
                     Global.Level.Value++;
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
-            
-            //升级时暂停游戏并选择能力
-            Global.Level.Register(i =>
-            {
-                btnUpgradeDamage.Show();
-                btnUpgradeDuration.Show();
-                Time.timeScale = 0;
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
-
-            btnUpgradeDamage.onClick.AddListener(() =>
-            {
-                AudioKit.PlaySound("AbilityLevelUp");
-                btnUpgradeDamage.Hide();
-                btnUpgradeDuration.Hide();
-                Time.timeScale = 1;
-                Global.AbilityDamage.Value *= 1.5f;
-            });
-            
-            btnUpgradeDuration.onClick.AddListener(() =>
-            {
-                AudioKit.PlaySound("AbilityLevelUp");
-                btnUpgradeDamage.Hide();
-                btnUpgradeDuration.Hide();
-                Time.timeScale = 1;
-                Global.AttackDuration.Value *= 0.5f;
-            });
 
             Global.CurrentTime.RegisterWithInitValue((t) =>
             {

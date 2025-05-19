@@ -1,4 +1,4 @@
-// Generate Id:890fe738-29af-4cd6-b1b7-f42111c1bc87
+// Generate Id:87e53dfb-cce8-430e-a896-98642ce5a38b
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -8,6 +8,8 @@ namespace ProjectSurvival
 		public QFramework.ViewController Sprite;
 		
 		public CircleCollider2D hurtBox;
+		
+		public RectTransform SimpleCircle;
 		
 		public UnityEngine.Rigidbody2D SelfRigidbody2D;
 		

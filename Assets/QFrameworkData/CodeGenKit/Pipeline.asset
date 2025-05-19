@@ -18,9 +18,12 @@ MonoBehaviour:
     GameObject: {fileID: 0}
     From: 0
     NameToFullName: []
-    BindInfos: []
-    ScriptsFolder: Assets/Scripts/Game
-    ClassName: RestTestValue
+    BindInfos:
+    - TypeName: RectTransform
+      PathToRoot: Circle
+      MemberName: Circle
+    ScriptsFolder: Assets/Scripts/Game/Abilites
+    ClassName: SimpleCircle
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

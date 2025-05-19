@@ -30,6 +30,8 @@ namespace ProjectSurvival
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;
+
+            Interface.GetSystem<LevelUpSystem>().ResetData();
         }
 
         [RuntimeInitializeOnLoadMethod]
@@ -112,7 +114,7 @@ namespace ProjectSurvival
         {
             this.RegisterSystem(new CoinUpgradeSystem());
             this.RegisterSystem(new SaveSystem());
-            RegisterSystem(new LeveUpSystem());
+            RegisterSystem(new LevelUpSystem());
         }
     }
 }

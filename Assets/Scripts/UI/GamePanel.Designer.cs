@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:03053c6f-8689-4ffc-b0b5-ba9325d47dac
+	// Generate Id:a260a274-03b4-449c-8bb8-f4bb66571a13
 	public partial class GamePanel
 	{
 		public const string Name = "GamePanel";
@@ -23,9 +23,7 @@ namespace ProjectSurvival
 		[SerializeField]
 		public UnityEngine.UI.Text CoinCountText;
 		[SerializeField]
-		public UnityEngine.UI.Button btnUpgradeDamage;
-		[SerializeField]
-		public UnityEngine.UI.Button btnUpgradeDuration;
+		public LevelUpPanel LevelUpPanel;
 		
 		private GamePanelData mPrivateData = null;
 		
@@ -37,8 +35,7 @@ namespace ProjectSurvival
 			timeText = null;
 			enemyCountText = null;
 			CoinCountText = null;
-			btnUpgradeDamage = null;
-			btnUpgradeDuration = null;
+			LevelUpPanel = null;
 			
 			mData = null;
 		}

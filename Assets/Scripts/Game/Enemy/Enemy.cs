@@ -4,7 +4,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-    public partial class Enemy : ViewController
+    public partial class Enemy : ViewController,IEnemy
     {
          public float moveSpeed = 1f;
          public float hp = 3;
@@ -46,13 +46,13 @@ namespace ProjectSurvival
 
         private bool _ignoreHurt = false;
 
-        public void Hurt(float hurtValue)
+        public void Hurt(float hurtValue,bool force = false)
         {
-            if (_ignoreHurt)
+            if (_ignoreHurt&& !force)
             {
                 return;
             }
-            _ignoreHurt = true;
+            //_ignoreHurt = true;
             Color origionalColor = Sprite.color;
             Sprite.color = Color.red;
             AudioKit.PlaySound("Hit");

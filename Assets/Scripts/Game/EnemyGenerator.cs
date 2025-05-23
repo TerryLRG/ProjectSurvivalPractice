@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,18 +8,12 @@ using Random = UnityEngine.Random;
 
 namespace ProjectSurvival
 {
-    [Serializable]
-    public class EnemyWave
-    {
-        public GameObject enemyPrefab;
-        public float generatorDuration = 1f;
-        public int waveSeconds = 10;
-    }
-
     public partial class EnemyGenerator : ViewController
     {
+        [SerializeField] public LevelConfig lvConfig;
+
         //序列化为可配置波次的列表
-        [SerializeField] private List<EnemyWave> waveList = new List<EnemyWave>();
+        //[SerializeField] private List<EnemyWave> waveList = new List<EnemyWave>();
 
         //队列
         private Queue<EnemyWave> _enemyQueue = new Queue<EnemyWave>();
@@ -44,18 +37,26 @@ namespace ProjectSurvival
 
         //当前波次 
         public int WaveCount = 0;
+        
+        //波次总数
+        private int totalCount = 0;
 
         //判断当前波次是否是最后一波
-        public bool IsLastWave => WaveCount == waveList.Count;
+        public bool IsLastWave => WaveCount == totalCount;
 
         private void Start()
         {
             CurrentWave = null;
             _player = Player.Instance;
+            
             //将配置列表放入队列
-            foreach (var enemyWave in waveList)
+            foreach (var group in lvConfig.EnemyWaveGroups)
             {
-                _enemyQueue.Enqueue(enemyWave);
+                foreach (var enemyWave in group.EnemyWaves)
+                {
+                    _enemyQueue.Enqueue(enemyWave);
+                    totalCount++;
+                }
             }
         }
 

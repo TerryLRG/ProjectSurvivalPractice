@@ -1,5 +1,7 @@
 using UnityEngine;
 using QFramework;
+using Unity.VisualScripting;
+using NotImplementedException = System.NotImplementedException;
 
 namespace ProjectSurvival
 {
@@ -22,6 +24,7 @@ namespace ProjectSurvival
         float duration = 0.5f;
         float timer = 0f;
         bool isWhite = true;
+        public Color DissolveColor = Color.yellow;
 
         void Start()
         {
@@ -129,6 +132,8 @@ namespace ProjectSurvival
             if (hp <= 0)
             {
                 Global.GeneratePowerUp(transform);
+                FxController.instance.Play(Sprite,DissolveColor);
+                AudioKit.PlaySound("Enemy_die");
                 gameObject.DestroySelfGracefully();
             }
         }
@@ -153,6 +158,16 @@ namespace ProjectSurvival
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);
+        }
+
+        public void SetSpeedScale(float hpScaleValue)
+        {
+            this.hp *= hpScaleValue;
+        }
+
+        public void SetHpScale(float speedScaleValue)
+        {
+            this.moveSpeed *= speedScaleValue;
         }
     }
 }

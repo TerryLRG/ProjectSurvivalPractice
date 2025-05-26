@@ -37,7 +37,7 @@ namespace ProjectSurvival
 
         //当前波次 
         public int WaveCount = 0;
-        
+
         //波次总数
         private int totalCount = 0;
 
@@ -48,7 +48,7 @@ namespace ProjectSurvival
         {
             CurrentWave = null;
             _player = Player.Instance;
-            
+
             //将配置列表放入队列
             foreach (var group in lvConfig.EnemyWaveGroups)
             {
@@ -86,12 +86,14 @@ namespace ProjectSurvival
                     if (_player)
                     {
                         _currentGenerateTime = 0;
-                        float randomAngle = Random.Range(0, 360f);
-                        float randomRadian = randomAngle * Mathf.Deg2Rad;
-                        Vector3 direction = new Vector3(Mathf.Cos(randomRadian), Mathf.Sin(randomRadian));
-                        Vector3 generPosition = _player.transform.position + direction * distance;
                         CurrentWave.enemyPrefab.Instantiate()
-                            .Position(generPosition)
+                            .Position(GetRandomPositionOnBorder())
+                            .Self((self) =>
+                            {
+                                var enemy = self.GetComponent<IEnemy>();
+                                enemy.SetSpeedScale(CurrentWave.speedScale);
+                                enemy.SetHpScale(CurrentWave.hpScale);
+                            })
                             .Show();
                     }
                 }
@@ -101,6 +103,29 @@ namespace ProjectSurvival
                     CurrentWave = null;
                 }
             }
+        }
+
+        private Vector2 GetRandomPositionOnBorder()
+        {
+            var choseXY = RandomUtility.Choose(-1, 1);
+            Vector2 newPosition = Vector2.zero;
+
+            if (choseXY == -1)
+            {
+                newPosition.x = RandomUtility.Choose(CameraController.instance.LB.position.x,
+                    CameraController.instance.RT.position.x);
+                newPosition.y = Random.Range(CameraController.instance.LB.position.y,
+                    CameraController.instance.RT.position.y);
+            }
+            else
+            {
+                newPosition.x = Random.Range(CameraController.instance.LB.position.x,
+                    CameraController.instance.RT.position.x);
+                newPosition.y = RandomUtility.Choose(CameraController.instance.LB.position.y,
+                    CameraController.instance.RT.position.y);
+            }
+
+            return newPosition;
         }
     }
 }

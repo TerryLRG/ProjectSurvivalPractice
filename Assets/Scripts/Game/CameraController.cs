@@ -16,6 +16,8 @@ namespace ProjectSurvival
         float currentTime = 0;
 
         public static CameraController instance;
+        public static Transform Lb => instance.LB;
+        public static Transform Rt => instance.RT;
 
         private void Awake()
         {

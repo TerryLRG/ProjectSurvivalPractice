@@ -87,6 +87,7 @@ MonoBehaviour:
   ViewControllerFullTypeName: 
   moveSpeed: 1.25
   hp: 3
+  DissolveColor: {r: 1, g: 0.5254902, b: 0, a: 1}
   Sprite: {fileID: 6430601461015971441}
   HitBox: {fileID: 6800281911145147497}
   HurtBox: {fileID: 8665858869334514730}

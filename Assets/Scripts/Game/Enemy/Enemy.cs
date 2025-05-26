@@ -4,10 +4,11 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-    public partial class Enemy : ViewController,IEnemy
+    public partial class Enemy : ViewController, IEnemy
     {
-         public float moveSpeed = 1f;
-         public float hp = 3;
+        public float moveSpeed = 1f;
+        public float hp = 3;
+        public Color DissolveColor = Color.red;
 
         void Start()
         {
@@ -35,23 +36,24 @@ namespace ProjectSurvival
 
         private void Update()
         {
-            
-
             if (hp <= 0)
             {
                 Global.GeneratePowerUp(transform);
+                FxController.instance.Play(Sprite,DissolveColor);
+                AudioKit.PlaySound("Enemy_die");
                 gameObject.DestroySelfGracefully();
             }
         }
 
         private bool _ignoreHurt = false;
 
-        public void Hurt(float hurtValue,bool force = false)
+        public void Hurt(float hurtValue, bool force = false)
         {
-            if (_ignoreHurt&& !force)
+            if (_ignoreHurt && !force)
             {
                 return;
             }
+
             //_ignoreHurt = true;
             Color origionalColor = Sprite.color;
             Sprite.color = Color.red;
@@ -59,10 +61,20 @@ namespace ProjectSurvival
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;
-                FloatingTextController.PlayText(transform.position+Vector3.up*0.5f,hurtValue.ToString());
+                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString());
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);
+        }
+
+        public void SetSpeedScale(float hpScaleValue)
+        {
+            this.hp *= hpScaleValue;
+        }
+
+        public void SetHpScale(float speedScaleValue)
+        {
+            this.moveSpeed *= speedScaleValue;
         }
     }
 }

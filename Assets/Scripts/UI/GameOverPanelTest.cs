@@ -18,15 +18,6 @@ namespace ProjectSurvival
 			// please add init code here
 			
 			Time.timeScale = 0;
-			ActionKit.OnUpdate.Register(() =>
-			{
-				if (Input.GetKeyDown(KeyCode.Space))
-				{
-					Global.ResetData();
-					this.CloseSelf();
-					SceneManager.LoadScene("GameScene");
-				}
-			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 			btnGamestart.onClick.AddListener(() =>
 			{
 				SceneManager.LoadScene("GameStartScene");

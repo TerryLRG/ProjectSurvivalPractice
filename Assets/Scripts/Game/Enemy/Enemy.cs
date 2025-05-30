@@ -61,7 +61,7 @@ namespace ProjectSurvival
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;
-                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString());
+                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"));
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);

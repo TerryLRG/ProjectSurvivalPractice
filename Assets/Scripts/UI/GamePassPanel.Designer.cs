@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:9656b10d-e390-485e-b6aa-54b626949720
+	// Generate Id:f0675c8c-7175-4e19-94eb-7e43cc82fc29
 	public partial class GamePassPanel
 	{
 		public const string Name = "GamePassPanel";

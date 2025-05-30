@@ -32,13 +32,17 @@ namespace ProjectSurvival
             //注册经验值变更事件
             Global.Experience.RegisterWithInitValue(i =>
                 {
-                    ExpText.text = $"经验值：（{Global.Experience.Value}/{Global.LevelUpToNextExperience()}）";
+                    var currentFillAmount = expValue.fillAmount;
+                    var nextFillAmount = (float)i/Global.LevelUpToNextExperience();
+                    ActionKit.Lerp(currentFillAmount, nextFillAmount, 0.2f, (value) =>
+                    {
+                        expValue.fillAmount = value; 
+                    }).Start(this);
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
             //注册等级变更事件
             Global.Level.RegisterWithInitValue(i =>
                 {
-                    ExpText.text = $"经验值：（{Global.Experience.Value}/{Global.LevelUpToNextExperience()}）";
                     LevelText.text = "等级：" + i.ToString();
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
@@ -85,15 +89,6 @@ namespace ProjectSurvival
             Global.Coin.RegisterWithInitValue((coinCount) =>
             { 
                 CoinCountText.text = $"金币数量：{coinCount.ToString()}";
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
-            
-            Global.Hp.RegisterWithInitValue(hp =>
-            {
-                HPText.text = $"HP:{hp}/{Global.MaxHp.Value}";
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
-            Global.MaxHp.RegisterWithInitValue(maxHp =>
-            {
-                HPText.text = $"HP:{Global.Hp.Value}/{maxHp}";
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 

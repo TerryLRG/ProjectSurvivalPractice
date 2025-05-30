@@ -5,15 +5,11 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:a260a274-03b4-449c-8bb8-f4bb66571a13
+	// Generate Id:1e713cb1-af93-4290-ae20-c9039f78900b
 	public partial class GamePanel
 	{
 		public const string Name = "GamePanel";
 		
-		[SerializeField]
-		public UnityEngine.UI.Text HPText;
-		[SerializeField]
-		public UnityEngine.UI.Text ExpText;
 		[SerializeField]
 		public UnityEngine.UI.Text LevelText;
 		[SerializeField]
@@ -24,18 +20,19 @@ namespace ProjectSurvival
 		public UnityEngine.UI.Text CoinCountText;
 		[SerializeField]
 		public LevelUpPanel LevelUpPanel;
+		[SerializeField]
+		public UnityEngine.UI.Image expValue;
 		
 		private GamePanelData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
-			HPText = null;
-			ExpText = null;
 			LevelText = null;
 			timeText = null;
 			enemyCountText = null;
 			CoinCountText = null;
 			LevelUpPanel = null;
+			expValue = null;
 			
 			mData = null;
 		}

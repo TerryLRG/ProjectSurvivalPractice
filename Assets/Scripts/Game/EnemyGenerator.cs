@@ -23,9 +23,6 @@ namespace ProjectSurvival
 
         private Player _player;
 
-        //生成敌人离player的距离
-        private float distance = 10;
-
         [HideInInspector]
         //当前的波次
         public EnemyWave CurrentWave = null;

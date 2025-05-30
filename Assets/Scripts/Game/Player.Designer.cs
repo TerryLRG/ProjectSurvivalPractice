@@ -1,4 +1,4 @@
-// Generate Id:87e53dfb-cce8-430e-a896-98642ce5a38b
+// Generate Id:16e34ea6-be3b-4682-94f2-9601c53d936c
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -9,7 +9,7 @@ namespace ProjectSurvival
 		
 		public CircleCollider2D hurtBox;
 		
-		public RectTransform SimpleCircle;
+		public UnityEngine.UI.Image HpValue;
 		
 		public UnityEngine.Rigidbody2D SelfRigidbody2D;
 		

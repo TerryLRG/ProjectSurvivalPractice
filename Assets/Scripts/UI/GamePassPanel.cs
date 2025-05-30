@@ -16,16 +16,6 @@ namespace ProjectSurvival
 			// please add init code here
 			AudioKit.PlaySound("GamePass");
 			Time.timeScale = 0;
-			ActionKit.OnUpdate.Register(() =>
-			{
-				if (Input.GetKeyDown(KeyCode.Space))
-				{
-					this.CloseSelf();
-					UIKit.ClosePanel<GamePanel>();
-					Global.ResetData();
-					SceneManager.LoadScene("GameScene");
-				}
-			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 			btnGamestart.onClick.AddListener(() =>
 			{
 				Global.ResetData();

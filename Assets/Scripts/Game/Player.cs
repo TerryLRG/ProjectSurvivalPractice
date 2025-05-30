@@ -51,6 +51,8 @@ namespace ProjectSurvival
                     }
                 })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
+            Global.Hp.RegisterWithInitValue((hp) => { HpValue.fillAmount = (float)hp / Global.MaxHp.Value; });
+            Global.MaxHp.RegisterWithInitValue((maxhp) => { HpValue.fillAmount = (float)Global.Hp.Value / maxhp; });
         }
 
         private void Update()

@@ -19,11 +19,17 @@ MonoBehaviour:
     From: 0
     NameToFullName: []
     BindInfos:
-    - TypeName: SpriteRenderer
-      PathToRoot: EnemyDieFX
-      MemberName: EnemyDieFX
+    - TypeName: QFramework.ViewController
+      PathToRoot: Sprite
+      MemberName: Sprite
+    - TypeName: CircleCollider2D
+      PathToRoot: hurtBox
+      MemberName: hurtBox
+    - TypeName: UnityEngine.UI.Image
+      PathToRoot: Canvas/HpValue
+      MemberName: HpValue
     ScriptsFolder: Assets/Scripts/Game
-    ClassName: FxController
+    ClassName: Player
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:dac46846-e3d0-4de1-bc42-c22f9eec47de
+	// Generate Id:75f63895-9a28-4718-b0fc-62aab4a504d6
 	public partial class GameOverPanelTest
 	{
 		public const string Name = "GameOverPanelTest";

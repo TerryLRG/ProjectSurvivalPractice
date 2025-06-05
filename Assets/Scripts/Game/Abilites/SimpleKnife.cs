@@ -13,48 +13,67 @@ namespace ProjectSurvival
         private void Update()
         {
             intervalTime += Time.deltaTime;
-            if (intervalTime > 1f)
+            if (intervalTime > Global.SimpleKnifeDuration.Value)
             {
                 intervalTime = 0;
-                Knife.InstantiateWithParent(transform)
-                    .Show()
-                    .Self(self =>
+                if (Player.Instance)
+                {
+                    var enemies = FindObjectsByType<Enemy>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
+                        .OrderBy(enemy => Player.Instance.Distance2D(enemy))
+                        .Take(Global.SimpleKnifeCount.Value);
+                    int enemyCount = 0;
+                    foreach (var enemy in enemies)
                     {
-                        var enemys = FindObjectsByType<Enemy>(FindObjectsInactive.Exclude,FindObjectsSortMode.None);
-                        if (enemys.Length==0)
+                        if (enemyCount < 4)
                         {
-                            self.gameObject.DestroySelfGracefully();
-                            return;
+                            ActionKit.DelayFrame(10 * enemyCount, () => { AudioKit.PlaySound("Knife"); }).StartGlobal();
+                            enemyCount++;
                         }
 
-                        var enemy = enemys.First();
-                        var rigidbody2d = self.GetComponent<Rigidbody2D>();
-                        var knifeDirection = (enemy.transform.position - Player.Instance.transform.position).normalized;
-                        rigidbody2d.velocity = knifeDirection * knifeSpeed;
-                        float angle = Vector2.SignedAngle(Vector2.up, knifeDirection);
-                        self.transform.rotation = Quaternion.AngleAxis(angle,Vector3.forward);
-                        self.OnTriggerEnter2DEvent(other =>
-                        {
-                            var enemy = GetEnemy(other.gameObject);
-                            if (enemy)
+                        enemyCount++;
+                        Knife.InstantiateWithParent(transform)
+                            .Position(Player.Instance.transform.position)
+                            .Show()
+                            .Self(self =>
                             {
-                                enemy.Hurt(5);
-                                self.gameObject.DestroySelfGracefully();
-                            }
-                        }).UnRegisterWhenGameObjectDestroyed(self.gameObject);
-                        ActionKit.OnUpdate.Register(() =>
-                        {
-                            //小刀距离过远时销毁
-                            if (Player.Instance)
-                            {
-                                var distance = (Player.Instance.transform.position - self.transform.position).magnitude;
-                                if (distance > 20)
+                                var rigidbody2d = self.GetComponent<Rigidbody2D>();
+                                var knifeDirection = (enemy.transform.position - Player.Instance.transform.position)
+                                    .normalized;
+                                rigidbody2d.velocity = knifeDirection * knifeSpeed;
+                                float angle = Vector2.SignedAngle(Vector2.up, knifeDirection);
+                                var selfCatch = self;
+                                selfCatch.transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+                                int knifeAttackCount = 0;
+                                selfCatch.OnTriggerEnter2DEvent(other =>
                                 {
-                                    self.gameObject.DestroySelfGracefully();
-                                }
-                            }
-                        }).UnRegisterWhenGameObjectDestroyed(self);
-                    });
+                                    var targetEnemy = GetEnemy(other.gameObject);
+                                    if (targetEnemy)
+                                    {
+                                        knifeAttackCount++;
+                                        targetEnemy.Hurt(5);
+                                        if (knifeAttackCount > Global.SimpleKnifeAttackCount.Value)
+                                        {
+                                            selfCatch.gameObject.DestroySelfGracefully();
+                                        }
+                                    }
+                                }).UnRegisterWhenGameObjectDestroyed(selfCatch.gameObject);
+                                ActionKit.OnUpdate.Register(() =>
+                                {
+                                    //小刀距离过远时销毁
+                                    if (Player.Instance)
+                                    {
+                                        var distance = (Player.Instance.transform.position -
+                                                        selfCatch.transform.position)
+                                            .magnitude;
+                                        if (distance > 20)
+                                        {
+                                            selfCatch.DestroyGameObjGracefully();
+                                        }
+                                    }
+                                }).UnRegisterWhenGameObjectDestroyed(selfCatch);
+                            });
+                    }
+                }
             }
         }
 
@@ -68,6 +87,7 @@ namespace ProjectSurvival
                     return hurtBox.Owner;
                 }
             }
+
             return null;
         }
     }

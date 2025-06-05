@@ -10,14 +10,24 @@ namespace ProjectSurvival
     {
         public static BindableProperty<int> Experience = new BindableProperty<int>();
         public static BindableProperty<int> Level = new BindableProperty<int>(1);
-        public static BindableProperty<float> AbilityDamage = new BindableProperty<float>(1);
         public static BindableProperty<float> CurrentTime = new BindableProperty<float>(0);
-        public static BindableProperty<float> AttackDuration = new BindableProperty<float>(1.5f);
         public static BindableProperty<int> Coin = new BindableProperty<int>(0);
         public static BindableProperty<float> ExpPercent = new BindableProperty<float>(0.4f);
         public static BindableProperty<float> CoinPercent = new BindableProperty<float>(0.1f);
         public static BindableProperty<int> MaxHp = new BindableProperty<int>(3);
         public static BindableProperty<int> Hp = new BindableProperty<int>(3);
+
+        public static BindableProperty<float> AbilityDamage = new BindableProperty<float>(Config.InitSimpleSwordDamage);
+        public static BindableProperty<float> AttackDuration = new BindableProperty<float>(Config.InitSimpleSwordDuration);
+        public static BindableProperty<int> SimpleSwordCount = new BindableProperty<int>(Config.InitSimpleSwordCount);
+        public static BindableProperty<float> SimpleSwordRange = new BindableProperty<float>(Config.InitSimpleSwordRange);
+
+        public static BindableProperty<float> SimpleKnifeDamage = new BindableProperty<float>(Config.InitSimpleKnifeDamage);
+        public static BindableProperty<float> SimpleKnifeDuration = new BindableProperty<float>(Config.InitSimpleKnifeDuration);
+        public static BindableProperty<int> SimpleKnifeCount = new BindableProperty<int>(Config.InitSimpleKnifeCount);
+        public static BindableProperty<int> SimpleKnifeAttackCount = new BindableProperty<int>(Config.InitSimpleKnifeAttackCount);
+        
+        
 
         public static void ResetData()
         {
@@ -27,6 +37,16 @@ namespace ProjectSurvival
             AbilityDamage.Value = 1;
             AttackDuration.Value = 1.5f;
             CurrentTime.Value = 0;
+
+            AbilityDamage.Value = Config.InitSimpleSwordDamage;
+            AttackDuration.Value = Config.InitSimpleSwordDuration;
+            SimpleSwordCount.Value = Config.InitSimpleSwordCount;
+            SimpleSwordRange.Value = Config.InitSimpleSwordRange;
+
+            SimpleKnifeDamage.Value = Config.InitSimpleKnifeDamage;
+            SimpleKnifeDuration.Value = Config.InitSimpleKnifeDuration;
+            SimpleKnifeCount.Value = Config.InitSimpleKnifeCount;
+            SimpleKnifeAttackCount.Value = Config.InitSimpleKnifeAttackCount;
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;

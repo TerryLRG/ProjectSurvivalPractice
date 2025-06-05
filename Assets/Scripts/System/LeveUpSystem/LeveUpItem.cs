@@ -10,13 +10,13 @@ namespace ProjectSurvival
 
 
         public int MaxLevel { get; private set; }
-        public BindableProperty<int> currentLevel { get; set; } = new BindableProperty<int>(1);
+        public BindableProperty<int> currentLevel { get; set; } = new BindableProperty<int>(0);
 
         public BindableProperty<bool> Visible { get; set; } = new BindableProperty<bool>(false);
 
         private Func<int, string> mDescriptionFactory;
 
-        public string Description => mDescriptionFactory(currentLevel.Value);
+        public string Description => mDescriptionFactory(currentLevel.Value+1);
         // public string Description
         // {
         //     get { return mDescritptionFactory(currentLevel.Value); }

@@ -1,6 +1,6 @@
 {
     "Id": "",
-    "Version": "v1.0.189",
+    "Version": "v1.0.197",
     "Type": 0,
     "AccessRight": 0,
     "DownloadUrl": "",
@@ -11,10 +11,10 @@
     ],
     "DocUrl": "https://liangxiegame.com",
     "Readme": {
-        "version": "v1.0.189",
-        "content": "AsRootGameObject remove Generic Parameter",
+        "version": "v1.0.197",
+        "content": "修复 PersistentMonoSnigleton 没有调用 DontDestroyOnLoad 的问题",
         "author": "liangxie",
-        "date": "2025 年 04 月 08 日 16:15",
+        "date": "2025 年 06 月 04 日 10:20",
         "PackageId": ""
     }
 }

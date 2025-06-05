@@ -19,17 +19,11 @@ MonoBehaviour:
     From: 0
     NameToFullName: []
     BindInfos:
-    - TypeName: QFramework.ViewController
-      PathToRoot: Sprite
-      MemberName: Sprite
-    - TypeName: CircleCollider2D
-      PathToRoot: hurtBox
-      MemberName: hurtBox
-    - TypeName: UnityEngine.UI.Image
-      PathToRoot: Canvas/HpValue
-      MemberName: HpValue
-    ScriptsFolder: Assets/Scripts/Game
-    ClassName: Player
+    - TypeName: UnityEngine.BoxCollider2D
+      PathToRoot: Sword
+      MemberName: Sword
+    ScriptsFolder: Assets\Scripts\Game\Abilites
+    ClassName: SimpleSword
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

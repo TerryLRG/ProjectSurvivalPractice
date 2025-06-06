@@ -49,9 +49,9 @@ namespace ProjectSurvival
                                     var targetEnemy = GetEnemy(other.gameObject);
                                     if (targetEnemy)
                                     {
+                                        targetEnemy.Hurt(Global.SimpleKnifeDamage.Value);
                                         knifeAttackCount++;
-                                        targetEnemy.Hurt(5);
-                                        if (knifeAttackCount > Global.SimpleKnifeAttackCount.Value)
+                                        if (knifeAttackCount >= Global.SimpleKnifeAttackCount.Value)
                                         {
                                             selfCatch.gameObject.DestroySelfGracefully();
                                         }

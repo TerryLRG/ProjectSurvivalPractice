@@ -152,6 +152,72 @@ namespace ProjectSurvival
                     }
                 })
             );
+            
+            //守卫剑升级系统
+            AddItem(new LeveUpItem()
+                .WithKey("simple_Sword")
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"飞刀Lv{lv}：\n环绕主角身边的剑",
+                        2 => $"飞刀Lv{lv}:\n数量+1 攻击力+1",
+                        3 => $"飞刀Lv{lv}:\n攻击力+2 速度+25%",
+                        4 => $"飞刀Lv{lv}:\n速度+50%",
+                        5 => $"飞刀Lv{lv}：\n数量+1 攻击力+1",
+                        6 => $"飞刀Lv{lv}:\n攻击力+2 速度+25%",
+                        7 => $"飞刀Lv{lv}:\n数量+1 攻击力+1",
+                        8 => $"飞刀Lv{lv}:\n攻击力+2 速度+25%",
+                        9 => $"飞刀Lv{lv}:\n数量+1 攻击力+1",
+                        10 => $"飞刀Lv{lv}:\n攻击力+2 速度+25%",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            //使用默认值
+                            break;
+                        case 2:
+                            Global.SimpleRotateSwordCount.Value += 1;
+                            Global.SimpleRotateSwordDamage.Value += 1;
+                            break;
+                        case 3:
+                            Global.SimpleRotateSwordDamage.Value += 2;
+                            Global.SimpleRotateSwordSpeed.Value *= 1.25f;
+                            break;
+                        case 4:
+                            Global.SimpleRotateSwordSpeed.Value *= 1.5f;
+                            break;
+                        case 5:
+                            Global.SimpleRotateSwordCount.Value += 1;
+                            Global.SimpleRotateSwordDamage.Value += 1;
+                            break;
+                        case 6:
+                            Global.SimpleRotateSwordDamage.Value += 2;
+                            Global.SimpleRotateSwordSpeed.Value *= 1.25f;
+                            break;
+                        case 7:
+                            Global.SimpleRotateSwordCount.Value += 1;
+                            Global.SimpleRotateSwordDamage.Value += 1;
+                            break;
+                        case 8:
+                            Global.SimpleRotateSwordDamage.Value += 2;
+                            Global.SimpleRotateSwordSpeed.Value *= 1.25f;
+                            break;
+                        case 9:
+                            Global.SimpleRotateSwordCount.Value += 1;
+                            Global.SimpleRotateSwordDamage.Value += 1;
+                            break;
+                        case 10:
+                            Global.SimpleRotateSwordDamage.Value += 2;
+                            Global.SimpleRotateSwordSpeed.Value *= 1.25f;
+                            break;
+                    }
+                })
+            );
         }
 
         public LeveUpItem AddItem(LeveUpItem item)
@@ -173,10 +239,12 @@ namespace ProjectSurvival
                 levelUpItem.Visible.Value = false;
             }
 
-            var resultItem = LevelUpItems.Where((item) => !item.UpgradeFinish).ToList().GetRandomItem();
-            if (resultItem != null)
+            foreach (var leveUpItem in LevelUpItems.Where((item) => !item.UpgradeFinish).Take(3))
             {
-                resultItem.Visible.Value = true;
+                if (leveUpItem != null)
+                {
+                    leveUpItem.Visible.Value = true;
+                }
             }
         }
     }

@@ -10,7 +10,7 @@ namespace ProjectSurvival
 {
     public partial class SimpleSword : ViewController
     {
-        [SerializeField] private float distanceFromPlayer = 5;
+        //[SerializeField] private float distanceFromPlayer = 5;
 
         [FormerlySerializedAs("currentScenes")] [SerializeField]
         private float currentSecond = 1.5f;

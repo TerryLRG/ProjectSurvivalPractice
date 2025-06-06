@@ -23,14 +23,17 @@ namespace ProjectSurvival
 
         private void FixedUpdate()
         {
-            if (Player.Instance)
+            if (!_ignoreHurt)
             {
-                var direction = (Player.Instance.transform.position - transform.position).normalized;
-                SelfRigidbody2D.velocity = direction * moveSpeed;
-            }
-            else
-            {
-                SelfRigidbody2D.velocity = Vector2.zero;
+                if (Player.Instance)
+                {
+                    var direction = (Player.Instance.transform.position - transform.position).normalized;
+                    SelfRigidbody2D.velocity = direction * moveSpeed;
+                }
+                else
+                {
+                    SelfRigidbody2D.velocity = Vector2.zero;
+                }
             }
         }
 
@@ -39,7 +42,7 @@ namespace ProjectSurvival
             if (hp <= 0)
             {
                 Global.GeneratePowerUp(transform);
-                FxController.instance.Play(Sprite,DissolveColor);
+                FxController.instance.Play(Sprite, DissolveColor);
                 AudioKit.PlaySound("Enemy_die");
                 gameObject.DestroySelfGracefully();
             }
@@ -53,16 +56,16 @@ namespace ProjectSurvival
             {
                 return;
             }
-
-            //_ignoreHurt = true;
-            Color origionalColor = Sprite.color;
+            _ignoreHurt = true;
+            SelfRigidbody2D.velocity = Vector2.zero;
+            
+            FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"));
             Sprite.color = Color.red;
             AudioKit.PlaySound("Hit");
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;
-                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"));
-                Sprite.color = origionalColor;
+                Sprite.color = Color.white;
                 _ignoreHurt = false;
             }).Start(this);
         }

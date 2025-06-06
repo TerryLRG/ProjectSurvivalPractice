@@ -26,6 +26,14 @@ namespace ProjectSurvival
         public static BindableProperty<float> SimpleKnifeDuration = new BindableProperty<float>(Config.InitSimpleKnifeDuration);
         public static BindableProperty<int> SimpleKnifeCount = new BindableProperty<int>(Config.InitSimpleKnifeCount);
         public static BindableProperty<int> SimpleKnifeAttackCount = new BindableProperty<int>(Config.InitSimpleKnifeAttackCount);
+
+        public static BindableProperty<float> SimpleRotateSwordDamage = new BindableProperty<float>(Config.InitSimpleRotateSwordDamage);
+        public static BindableProperty<int> SimpleRotateSwordCount = new BindableProperty<int>(Config.InitSimpleRotateSwordCount);
+        public static BindableProperty<float> SimpleRotateSwordSpeed = new BindableProperty<float>(Config.InitSimpleRotateSwordSpeed);
+        public static BindableProperty<float> SimpleRotateSwordRange = new BindableProperty<float>(Config.InitSimpleRotateSwordRange);
+        
+            
+        
         
         
 
@@ -47,6 +55,11 @@ namespace ProjectSurvival
             SimpleKnifeDuration.Value = Config.InitSimpleKnifeDuration;
             SimpleKnifeCount.Value = Config.InitSimpleKnifeCount;
             SimpleKnifeAttackCount.Value = Config.InitSimpleKnifeAttackCount;
+
+            SimpleRotateSwordDamage.Value= Config.InitSimpleRotateSwordDamage;
+            SimpleRotateSwordCount.Value = Config.InitSimpleRotateSwordCount;
+            SimpleRotateSwordSpeed.Value = Config.InitSimpleRotateSwordSpeed;
+            SimpleRotateSwordRange.Value = Config.InitSimpleRotateSwordRange;
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;

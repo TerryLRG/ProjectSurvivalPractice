@@ -19,11 +19,11 @@ MonoBehaviour:
     From: 0
     NameToFullName: []
     BindInfos:
-    - TypeName: UnityEngine.BoxCollider2D
-      PathToRoot: Sword
-      MemberName: Sword
+    - TypeName: UnityEngine.CircleCollider2D
+      PathToRoot: RotateSword
+      MemberName: RotateSword
     ScriptsFolder: Assets\Scripts\Game\Abilites
-    ClassName: SimpleSword
+    ClassName: SimpleRotateSword
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

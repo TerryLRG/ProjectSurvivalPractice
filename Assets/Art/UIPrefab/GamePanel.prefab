@@ -55,8 +55,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26477abc502f69342ace21f6fe5d6eda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HPText: {fileID: 0}
-  ExpText: {fileID: 0}
   LevelText: {fileID: 6484501112951848182}
   timeText: {fileID: 2597704908750977244}
   enemyCountText: {fileID: 3914320623917495424}
@@ -855,7 +853,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4652281877314460124
 RectTransform:
   m_ObjectHideFlags: 0
@@ -873,8 +871,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 624.2776, y: 60}
+  m_AnchoredPosition: {x: 0, y: -2.0562}
+  m_SizeDelta: {x: 624.2776, y: 91.5287}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1184598245048015856
 CanvasRenderer:
@@ -1065,7 +1063,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1732591362618751153
 RectTransform:
   m_ObjectHideFlags: 0

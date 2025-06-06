@@ -11,5 +11,10 @@
         public const float InitSimpleKnifeDuration = 1f;
         public const int InitSimpleKnifeCount = 3;
         public const int InitSimpleKnifeAttackCount = 1;
+
+        public const float InitSimpleRotateSwordDamage = 5;
+        public const int InitSimpleRotateSwordCount = 1;
+        public const float InitSimpleRotateSwordSpeed = 3.5f;
+        public const float InitSimpleRotateSwordRange = 2f;
     }
 }

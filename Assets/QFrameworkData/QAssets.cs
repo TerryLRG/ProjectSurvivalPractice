@@ -31,4 +31,22 @@ namespace QAssetBundle
         public const string BundleName = "gamestartpanel_prefab";
         public const string GameStartPanel = "GameStartPanel";
     }
+    public class Sfx
+    {
+        public const string BundleName = "sfx";
+        public const string AbilityLevelUp = "AbilityLevelUp";
+        public const string Ball = "Ball";
+        public const string Bomb = "Bomb";
+        public const string Coin = "Coin";
+        public const string Die = "Die";
+        public const string Enemy_die = "Enemy_die";
+        public const string Exp = "Exp";
+        public const string GamePass = "GamePass";
+        public const string GetAllExp = "GetAllExp";
+        public const string HIt = "HIt";
+        public const string HP = "HP";
+        public const string Hurt = "Hurt";
+        public const string Knife = "Knife";
+        public const string LevelUp = "LevelUp";
+    }
 }

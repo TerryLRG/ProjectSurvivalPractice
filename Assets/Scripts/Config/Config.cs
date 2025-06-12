@@ -16,5 +16,12 @@
         public const int InitSimpleRotateSwordCount = 1;
         public const float InitSimpleRotateSwordSpeed = 3.5f;
         public const float InitSimpleRotateSwordRange = 2f;
+        
+        public const float InitSimpleBasketBallDamage = 5f;
+        public const float InitSimpleBasketBallSpeed = 10f;
+        public const int InitSimpleBasketBallCount = 1;
+
+        public const float InitSimpleBombDamage = 10f;
+        public const float InitSimpleBombPercent = 0.05f;
     }
 }

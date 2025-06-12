@@ -12,13 +12,14 @@ namespace ProjectSurvival
 				if (other.GetComponent<CollectableArea>())
 				{
 					AudioKit.PlaySound("Bomb");
+					GamePanel.FlashScreen.Trigger();
 					CameraController.instance.ShakeCamera();
 					foreach (var enemyObj in GameObject.FindGameObjectsWithTag("Enemy"))
 					{
 						var enemy = enemyObj.GetComponent<Enemy>();
 						if (enemy && enemy.gameObject.activeSelf)
 						{
-							enemy.Hurt(enemy.hp);
+							enemy.Hurt(Global.SimpleBombDamage.Value);
 						}
 					}
 					gameObject.DestroySelfGracefully();

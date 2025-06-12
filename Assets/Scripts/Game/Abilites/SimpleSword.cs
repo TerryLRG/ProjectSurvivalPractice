@@ -25,7 +25,6 @@ namespace ProjectSurvival
                     .OrderBy(enemy => enemy.Direction2DFrom(Player.Instance).magnitude)
                     .Where(e => e.Direction2DFrom(Player.Instance).magnitude <= Global.SimpleSwordRange.Value)
                     .Take(Global.SimpleSwordCount.Value);
-                Debug.Log(enemies.Count());
                 //按距离排序，并按剑的数量值取敌人数量
                 foreach (var enemy in enemies)
                 {

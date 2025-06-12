@@ -13,7 +13,7 @@ namespace ProjectSurvival
         private float rotationSpeed;
         private float angle = 0f;
         [SerializeField] private bool isInvert = false;
-        private CircleCollider2D _circleCollider2D;
+        //private CircleCollider2D _circleCollider2D;
 
         private List<Collider2D> _swords = new List<Collider2D>();
 
@@ -24,10 +24,9 @@ namespace ProjectSurvival
             Global.SimpleRotateSwordCount.RegisterWithInitValue((swordCount) =>
             {
                 int addCount = swordCount - _swords.Count;
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < addCount; i++)
                 {
                     _swords.Add(RotateSword.InstantiateWithParent(this)
-                        .Show()
                         .Self((self) =>
                         {
                             var selfCatch = self;
@@ -39,7 +38,7 @@ namespace ProjectSurvival
                                     if (hurtBox.Owner.CompareTag("Enemy"))
                                     {
                                         hurtBox.Owner.Hurt(Global.SimpleRotateSwordDamage.Value);
-                                        if (Random.Range(0,1f)<0.5f)
+                                        if (Random.Range(0, 1f) < 0.5f)
                                         {
                                             other.attachedRigidbody.velocity =
                                                 other.NormalizedDirection2DFrom(selfCatch) * 5 +
@@ -49,18 +48,15 @@ namespace ProjectSurvival
                                 }
                             }).UnRegisterWhenGameObjectDestroyed(selfCatch);
                         })
+                        .Show()
                     );
                     SetSwordPos();
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
-            Global.SimpleRotateSwordRange.Register((range) =>
-            {
-                SetSwordPos();
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
-            Global.SimpleRotateSwordSpeed.RegisterWithInitValue(speed =>
-            {
-                rotationSpeed = speed;
-            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            Global.SimpleRotateSwordRange.Register((range) => { SetSwordPos(); })
+                .UnRegisterWhenGameObjectDestroyed(gameObject);
+            Global.SimpleRotateSwordSpeed.RegisterWithInitValue(speed => { rotationSpeed = speed; })
+                .UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 
         private void SetSwordPos()
@@ -72,10 +68,17 @@ namespace ProjectSurvival
             {
                 float x = Mathf.Cos(durationDegrees * i * Mathf.Deg2Rad) * radius;
                 float y = Mathf.Sin(durationDegrees * i * Mathf.Deg2Rad) * radius;
-                rotateSword.transform.position = new Vector3(x, y);
+                rotateSword.transform.localPosition = new Vector3(x, y);
                 rotateSword.LocalEulerAnglesZ(durationDegrees * i - 90);
                 i++;
             }
+            // for (int i = 0; i < _swords.Count; i++)
+            // {
+            //     var circleLocalPos = new Vector2(Mathf.Cos(durationDegrees * i * Mathf.Deg2Rad),
+            //         Mathf.Sin(durationDegrees * i * Mathf.Deg2Rad)) * radius;
+            //     _swords[i].LocalPosition(circleLocalPos.x, circleLocalPos.y)
+            //         .LocalEulerAnglesZ(durationDegrees * i - 90);
+            // }
         }
 
         void Update()

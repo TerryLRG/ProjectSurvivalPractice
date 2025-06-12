@@ -6,6 +6,12 @@ namespace ProjectSurvival
 {
     public class LeveUpItem
     {
+        public LeveUpItem(bool isWeapon)
+        {
+            IsWeapon = isWeapon;
+        }
+        public bool IsWeapon;
+        public string Name { get; private set; }
         public string Key { get; private set; }
 
 
@@ -65,6 +71,11 @@ namespace ProjectSurvival
             return this;
         }
 
+        public LeveUpItem WithName(string name)
+        {
+            Name = name;
+            return this;
+        }
 
     }
 }

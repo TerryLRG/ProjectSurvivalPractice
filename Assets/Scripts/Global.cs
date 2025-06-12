@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace ProjectSurvival
 {
-    public class Global:Architecture<Global>
+    public class Global : Architecture<Global>
     {
         public static BindableProperty<int> Experience = new BindableProperty<int>();
         public static BindableProperty<int> Level = new BindableProperty<int>(1);
@@ -17,25 +17,68 @@ namespace ProjectSurvival
         public static BindableProperty<int> MaxHp = new BindableProperty<int>(3);
         public static BindableProperty<int> Hp = new BindableProperty<int>(3);
 
+        //简单剑
+        public static BindableProperty<bool> SimpleSwordUnlocked = new BindableProperty<bool>(false);
         public static BindableProperty<float> AbilityDamage = new BindableProperty<float>(Config.InitSimpleSwordDamage);
-        public static BindableProperty<float> AttackDuration = new BindableProperty<float>(Config.InitSimpleSwordDuration);
+
+        public static BindableProperty<float> AttackDuration =
+            new BindableProperty<float>(Config.InitSimpleSwordDuration);
+
         public static BindableProperty<int> SimpleSwordCount = new BindableProperty<int>(Config.InitSimpleSwordCount);
-        public static BindableProperty<float> SimpleSwordRange = new BindableProperty<float>(Config.InitSimpleSwordRange);
 
-        public static BindableProperty<float> SimpleKnifeDamage = new BindableProperty<float>(Config.InitSimpleKnifeDamage);
-        public static BindableProperty<float> SimpleKnifeDuration = new BindableProperty<float>(Config.InitSimpleKnifeDuration);
+        public static BindableProperty<float> SimpleSwordRange =
+            new BindableProperty<float>(Config.InitSimpleSwordRange);
+
+        //飞刀
+        public static BindableProperty<bool> SimpleKnifeUnlocked = new BindableProperty<bool>(false);
+
+        public static BindableProperty<float> SimpleKnifeDamage =
+            new BindableProperty<float>(Config.InitSimpleKnifeDamage);
+
+        public static BindableProperty<float> SimpleKnifeDuration =
+            new BindableProperty<float>(Config.InitSimpleKnifeDuration);
+
         public static BindableProperty<int> SimpleKnifeCount = new BindableProperty<int>(Config.InitSimpleKnifeCount);
-        public static BindableProperty<int> SimpleKnifeAttackCount = new BindableProperty<int>(Config.InitSimpleKnifeAttackCount);
 
-        public static BindableProperty<float> SimpleRotateSwordDamage = new BindableProperty<float>(Config.InitSimpleRotateSwordDamage);
-        public static BindableProperty<int> SimpleRotateSwordCount = new BindableProperty<int>(Config.InitSimpleRotateSwordCount);
-        public static BindableProperty<float> SimpleRotateSwordSpeed = new BindableProperty<float>(Config.InitSimpleRotateSwordSpeed);
-        public static BindableProperty<float> SimpleRotateSwordRange = new BindableProperty<float>(Config.InitSimpleRotateSwordRange);
-        
-            
-        
-        
-        
+        public static BindableProperty<int> SimpleKnifeAttackCount =
+            new BindableProperty<int>(Config.InitSimpleKnifeAttackCount);
+
+        //守护剑
+        public static BindableProperty<bool> SimpleRotateSworUnlocked = new BindableProperty<bool>(false);
+
+        public static BindableProperty<float> SimpleRotateSwordDamage =
+            new BindableProperty<float>(Config.InitSimpleRotateSwordDamage);
+
+        public static BindableProperty<int> SimpleRotateSwordCount =
+            new BindableProperty<int>(Config.InitSimpleRotateSwordCount);
+
+        public static BindableProperty<float> SimpleRotateSwordSpeed =
+            new BindableProperty<float>(Config.InitSimpleRotateSwordSpeed);
+
+        public static BindableProperty<float> SimpleRotateSwordRange =
+            new BindableProperty<float>(Config.InitSimpleRotateSwordRange);
+
+        //篮球
+        public static BindableProperty<bool> SimpleBasketBallUnlocked = new BindableProperty<bool>(false);
+
+        public static BindableProperty<float> SimpleBasketBallDamage =
+            new BindableProperty<float>(Config.InitSimpleBasketBallDamage);
+
+        public static BindableProperty<float> SimpleBasketBallSpeed =
+            new BindableProperty<float>(Config.InitSimpleBasketBallSpeed);
+
+        public static BindableProperty<int> SimpleBasketBallCount =
+            new BindableProperty<int>(Config.InitSimpleBasketBallCount);
+
+        //bomb
+        public static BindableProperty<bool> SimpleBombUnlocked = new BindableProperty<bool>(false);
+
+        public static BindableProperty<float> SimpleBombDamage =
+            new BindableProperty<float>(Config.InitSimpleBombDamage);
+
+        public static BindableProperty<float> SImpleBombPercent =
+            new BindableProperty<float>(Config.InitSimpleBombPercent);
+
 
         public static void ResetData()
         {
@@ -46,20 +89,32 @@ namespace ProjectSurvival
             AttackDuration.Value = 1.5f;
             CurrentTime.Value = 0;
 
+            SimpleSwordUnlocked.Value = false;
             AbilityDamage.Value = Config.InitSimpleSwordDamage;
             AttackDuration.Value = Config.InitSimpleSwordDuration;
             SimpleSwordCount.Value = Config.InitSimpleSwordCount;
             SimpleSwordRange.Value = Config.InitSimpleSwordRange;
 
+            SimpleKnifeUnlocked.Value = false;
             SimpleKnifeDamage.Value = Config.InitSimpleKnifeDamage;
             SimpleKnifeDuration.Value = Config.InitSimpleKnifeDuration;
             SimpleKnifeCount.Value = Config.InitSimpleKnifeCount;
             SimpleKnifeAttackCount.Value = Config.InitSimpleKnifeAttackCount;
 
-            SimpleRotateSwordDamage.Value= Config.InitSimpleRotateSwordDamage;
+            SimpleRotateSworUnlocked.Value = false;
+            SimpleRotateSwordDamage.Value = Config.InitSimpleRotateSwordDamage;
             SimpleRotateSwordCount.Value = Config.InitSimpleRotateSwordCount;
             SimpleRotateSwordSpeed.Value = Config.InitSimpleRotateSwordSpeed;
             SimpleRotateSwordRange.Value = Config.InitSimpleRotateSwordRange;
+
+            SimpleBasketBallUnlocked.Value = false;
+            SimpleBasketBallDamage.Value = Config.InitSimpleBasketBallDamage;
+            SimpleBasketBallSpeed.Value = Config.InitSimpleBasketBallSpeed;
+            SimpleBasketBallCount.Value = Config.InitSimpleBasketBallCount;
+
+            SimpleBombUnlocked.Value = false;
+            SimpleBombDamage.Value = Config.InitSimpleBombDamage;
+            SImpleBombPercent.Value = Config.InitSimpleBombPercent;
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;
@@ -71,7 +126,7 @@ namespace ProjectSurvival
         public static void AutoInitialize()
         {
             ResKit.Init();
-            UIKit.Root.SetResolution(1920,1080,1);
+            UIKit.Root.SetResolution(1920, 1080, 1);
             //先读取数据
             Coin.Value = PlayerPrefs.GetInt(nameof(Coin), 0);
             ExpPercent.Value = PlayerPrefs.GetFloat(nameof(ExpPercent), 0.4f);
@@ -93,7 +148,6 @@ namespace ProjectSurvival
 
         public static void GeneratePowerUp(Transform parent)
         {
-            
             //生成经验球
             var randomValue = Random.Range(0, 1f);
             if (randomValue <= ExpPercent.Value)
@@ -103,6 +157,7 @@ namespace ProjectSurvival
                     .Show();
                 return;
             }
+
             //生成金币
             randomValue = Random.Range(0, 1f);
             if (randomValue <= CoinPercent.Value)
@@ -112,35 +167,39 @@ namespace ProjectSurvival
                     .Show();
                 return;
             }
+
             //生成hp
             randomValue = Random.Range(0, 1f);
-            if (randomValue<=0.1f)
+            if (randomValue <= 0.1f)
             {
                 GeneratePowerUpManager.Instance.MyHp.Instantiate()
                     .Position(parent.position)
                     .Show();
                 return;
             }
+
             //生成炸弹
-            randomValue = Random.Range(0, 1f);
-            if (randomValue<=0.1f)
+            if (Global.SimpleBombUnlocked.Value && Object.FindObjectsOfType<Bomb>().Length == 0)
             {
-                GeneratePowerUpManager.Instance.Bomb.Instantiate()
-                    .Position(parent.position)
-                    .Show();
-                return;
+                randomValue = Random.Range(0, 1f);
+                if (randomValue <= SImpleBombPercent.Value)
+                {
+                    GeneratePowerUpManager.Instance.Bomb.Instantiate()
+                        .Position(parent.position)
+                        .Show();
+                    return;
+                }
             }
+
             //生成拾取经验道具
             randomValue = Random.Range(0, 1f);
-            if (randomValue<=0.1f)
+            if (randomValue <= 0.1f)
             {
                 GeneratePowerUpManager.Instance.PickAllExp.Instantiate()
                     .Position(parent.position)
                     .Show();
                 return;
             }
-
-            
         }
 
         protected override void Init()

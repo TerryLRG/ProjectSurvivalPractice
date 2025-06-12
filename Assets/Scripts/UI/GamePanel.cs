@@ -11,7 +11,7 @@ namespace ProjectSurvival
 
     public partial class GamePanel : UIPanel
     {
-        
+        public static EasyEvent FlashScreen = new EasyEvent();
         protected override void OnInit(IUIData uiData = null)
         {
             mData = uiData as GamePanelData ?? new GamePanelData();
@@ -89,6 +89,26 @@ namespace ProjectSurvival
             Global.Coin.RegisterWithInitValue((coinCount) =>
             { 
                 CoinCountText.text = $"金币数量：{coinCount.ToString()}";
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            
+            //炸弹爆炸时闪屏
+            FlashScreen.Register(() =>
+            {
+                ActionKit
+                    .Sequence()
+                    .Lerp(0, 0.5f, 0.1f, (alpha) =>
+                    {
+                        Color color = ScreenFlashImage.color;
+                        color.a = alpha;
+                        ScreenFlashImage.color = color;
+                    })
+                    .Lerp(0.5f, 0, 0.2f, alpha =>
+                    {
+                        Color color = ScreenFlashImage.color;
+                        color.a = alpha;
+                        ScreenFlashImage.color = color;
+                    })
+                    .Start(this);
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 

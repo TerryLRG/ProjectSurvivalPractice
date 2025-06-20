@@ -7,7 +7,11 @@ namespace ProjectSurvival
 	{
 		void Start()
 		{
-			// Code Here
+			Global.CollectableArea.RegisterWithInitValue(areaRate =>
+			{
+				var area = GetComponent<CircleCollider2D>();
+				area.radius = Global.CollectableArea.Value;
+			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
 	}
 }

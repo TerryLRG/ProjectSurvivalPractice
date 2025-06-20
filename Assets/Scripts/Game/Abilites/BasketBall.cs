@@ -1,4 +1,5 @@
 using System;
+using ProjectSurvival.System;
 using QAssetBundle;
 using UnityEngine;
 using QFramework;
@@ -8,6 +9,7 @@ namespace ProjectSurvival
 {
     public partial class BasketBall : ViewController
     {
+        private BindableProperty<bool> SuperBasketBall = new BindableProperty<bool>(true);
         void Start()
         {
             var direction = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)) *
@@ -28,6 +30,13 @@ namespace ProjectSurvival
                                                                other.NormalizedDirection2DFrom(Player.Instance) * 10;
                         }
                     }
+                }
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            SuperBasketBall.RegisterWithInitValue(unlocked =>
+            {
+                if (unlocked)
+                {
+                    transform.localScale *= 3;
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
@@ -70,7 +79,9 @@ namespace ProjectSurvival
             {
                 if (hurtBox.Owner.CompareTag("Enemy"))
                 {
-                    hurtBox.Owner.Hurt(Global.SimpleBasketBallDamage.Value);
+                    var damageTime = SuperBasketBall.Value ? Random.Range(2, 3) + 1 : 1;
+                    DamageSystem.CalculateDamage(Global.SimpleBombDamage.Value*damageTime, hurtBox.Owner);
+                    //hurtBox.Owner.Hurt(Global.SimpleBasketBallDamage.Value);
                 }
             }
         }

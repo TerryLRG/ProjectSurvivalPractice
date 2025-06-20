@@ -85,6 +85,7 @@ MonoBehaviour:
   PrefabFolder: Assets/Art/Prefab
   ArchitectureFullTypeName: 
   ViewControllerFullTypeName: 
+  isTreasure: 0
   moveSpeed: 1.25
   hp: 3
   DissolveColor: {r: 1, g: 0.5254902, b: 0, a: 1}

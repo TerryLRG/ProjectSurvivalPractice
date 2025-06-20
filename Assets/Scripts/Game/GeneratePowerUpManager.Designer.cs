@@ -1,4 +1,4 @@
-// Generate Id:3fb0be2e-4c12-486c-aeb8-5969ba00a2bd
+// Generate Id:27c40767-6152-40f7-b05a-152fbac63351
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -14,6 +14,8 @@ namespace ProjectSurvival
 		public ProjectSurvival.Exp Exp;
 		
 		public QFramework.ViewController PickAllExp;
+		
+		public CircleCollider2D Treasure;
 		
 	}
 }

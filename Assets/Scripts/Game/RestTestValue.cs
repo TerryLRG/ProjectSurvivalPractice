@@ -44,7 +44,7 @@ namespace ProjectSurvival
                 
                 //测试用生成炸弹
                 GeneratePowerUpManager.Instance.Bomb.Instantiate()
-                    .Position(GameObject.FindWithTag("Player").transform.position+Vector3.left*2)
+                    .Position(Player.Instance.transform.position+Vector3.left*2)
                     .Show();
             }
             if (Input.GetKeyDown(KeyCode.E))
@@ -52,13 +52,20 @@ namespace ProjectSurvival
                 
                 //测试用生成炸弹
                 GeneratePowerUpManager.Instance.PickAllExp.Instantiate()
-                    .Position(GameObject.FindWithTag("Player").transform.position+Vector3.left*2)
+                    .Position(Player.Instance.transform.position+Vector3.left*2)
                     .Show();
             }
 
             if (Input.GetKeyDown(KeyCode.G))
             {
                 Global.Coin.Value += 100;
+            }
+
+            if (Input.GetKeyDown(KeyCode.Q))
+            {
+                GeneratePowerUpManager.Instance.Treasure.Instantiate()
+                    .Position(Player.Instance.transform.position + Vector3.left * 2)
+                    .Show();
             }
         }
 

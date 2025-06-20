@@ -39,7 +39,7 @@ namespace ProjectSurvival
         {
             currentLevel.Value++;
             mOnUpgrade?.Invoke(this,currentLevel.Value);
-            if (currentLevel.Value >10)
+            if (currentLevel.Value >=MaxLevel)
             {
                 UpgradeFinish = true;
             }

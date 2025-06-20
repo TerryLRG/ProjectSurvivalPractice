@@ -70,14 +70,25 @@ namespace ProjectSurvival
         public static BindableProperty<int> SimpleBasketBallCount =
             new BindableProperty<int>(Config.InitSimpleBasketBallCount);
 
-        //bomb
+        //炸弹
         public static BindableProperty<bool> SimpleBombUnlocked = new BindableProperty<bool>(false);
 
         public static BindableProperty<float> SimpleBombDamage =
             new BindableProperty<float>(Config.InitSimpleBombDamage);
 
-        public static BindableProperty<float> SImpleBombPercent =
+        public static BindableProperty<float> SimpleBombPercent =
             new BindableProperty<float>(Config.InitSimpleBombPercent);
+
+        public static BindableProperty<float> CriticalRate = new BindableProperty<float>(Config.InitCriticalRate);
+        public static BindableProperty<float> DamageRate = new BindableProperty<float>(1);
+        public static BindableProperty<int> AdditionalFlyThingCount = new BindableProperty<int>(0);
+
+        public static BindableProperty<float> MovementSpeedRate =
+            new BindableProperty<float>(Config.InitMovementSpeedRate);
+
+        public static BindableProperty<float> CollectableArea = new BindableProperty<float>(Config.InitCollectableArea);
+
+        public static BindableProperty<float> AdditionalExpPercent = new BindableProperty<float>(0);
 
 
         public static void ResetData()
@@ -114,7 +125,16 @@ namespace ProjectSurvival
 
             SimpleBombUnlocked.Value = false;
             SimpleBombDamage.Value = Config.InitSimpleBombDamage;
-            SImpleBombPercent.Value = Config.InitSimpleBombPercent;
+            SimpleBombPercent.Value = Config.InitSimpleBombPercent;
+
+            CriticalRate.Value = Config.InitCriticalRate;
+            DamageRate.Value = 1;
+            AdditionalFlyThingCount.Value = 0;
+
+            MovementSpeedRate.Value = Config.InitMovementSpeedRate;
+            CollectableArea.Value = Config.InitCollectableArea;
+            AdditionalExpPercent.Value = 0;
+
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;
@@ -146,11 +166,20 @@ namespace ProjectSurvival
             return 5 * Global.Level.Value;
         }
 
-        public static void GeneratePowerUp(Transform parent)
+        public static void GeneratePowerUp(Transform parent, bool genTreasureChest)
         {
+            if (genTreasureChest)
+            {
+                GeneratePowerUpManager.Instance.Treasure
+                    .Instantiate()
+                    .Position(parent.position)
+                    .Show();
+                return; 
+            }
+
             //生成经验球
             var randomValue = Random.Range(0, 1f);
-            if (randomValue <= ExpPercent.Value)
+            if (randomValue <= ExpPercent.Value + AdditionalExpPercent.Value)
             {
                 GeneratePowerUpManager.Instance.Exp.Instantiate()
                     .Position(parent.position)
@@ -182,7 +211,7 @@ namespace ProjectSurvival
             if (Global.SimpleBombUnlocked.Value && Object.FindObjectsOfType<Bomb>().Length == 0)
             {
                 randomValue = Random.Range(0, 1f);
-                if (randomValue <= SImpleBombPercent.Value)
+                if (randomValue <= SimpleBombPercent.Value)
                 {
                     GeneratePowerUpManager.Instance.Bomb.Instantiate()
                         .Position(parent.position)

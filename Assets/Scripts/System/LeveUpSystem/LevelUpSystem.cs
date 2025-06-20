@@ -294,16 +294,16 @@ namespace ProjectSurvival
                 {
                     return lv switch
                     {
-                        1 => $"炸弹Lv{lv}：\n在屏幕内反弹的篮球",
-                        2 => $"炸弹Lv{lv}:\n攻击力+3",
-                        3 => $"炸弹Lv{lv}:\n数量+1",
-                        4 => $"炸弹Lv{lv}:\n攻击力+3",
-                        5 => $"炸弹Lv{lv}：\n数量+1",
-                        6 => $"炸弹Lv{lv}:\n攻击力+3",
-                        7 => $"炸弹Lv{lv}:\n速度+20%",
-                        8 => $"炸弹Lv{lv}:\n攻击力+3",
-                        9 => $"炸弹Lv{lv}:\n速度+20%",
-                        10 => $"炸弹Lv{lv}:\n数量+1",
+                        1 => $"炸弹Lv{lv}：\n伤害全屏的敌人",
+                        2 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        3 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        4 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        5 => $"炸弹Lv{lv}：\n伤害+5 掉率+0.05",
+                        6 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        7 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        8 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        9 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
+                        10 => $"炸弹Lv{lv}:\n伤害+5 掉率+0.05",
                         _ => null
                     };
                 })
@@ -316,39 +316,262 @@ namespace ProjectSurvival
                             break;
                         case 2:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 3:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 4:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 5:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 6:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 7:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 8:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 9:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
                             break;
                         case 10:
                             Global.SimpleBombDamage.Value += 5;
-                            Global.SImpleBombPercent.Value += 0.05f;
+                            Global.SimpleBombPercent.Value += 0.05f;
+                            break;
+                    }
+                })
+            );
+            
+            //暴击率升级
+            AddItem(new LeveUpItem(false)
+                .WithKey("Critical_Rate")
+                .WithName("暴击率")
+                .WithMaxLevel(5)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"暴击Lv{lv}：\n15%暴击率",
+                        2 => $"暴击Lv{lv}:\n28%暴击率",
+                        3 => $"暴击Lv{lv}:\n43%暴击率",
+                        4 => $"暴击Lv{lv}:\n65%暴击率",
+                        5 => $"暴击Lv{lv}：\n80%暴击率",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.CriticalRate.Value = 0.15f;
+                            break;
+                        case 2:
+                            Global.CriticalRate.Value = 0.28f;
+                            break;
+                        case 3:
+                            Global.CriticalRate.Value = 0.43f;
+                            break;
+                        case 4:
+                            Global.CriticalRate.Value = 0.65f;
+                            break;
+                        case 5:
+                            Global.CriticalRate.Value = 0.80f;
+                            break;
+                    }
+                })
+            );
+            
+            //伤害率升级
+            AddItem(new LeveUpItem(false)
+                .WithKey("Damage_Rate")
+                .WithName("伤害倍率")
+                .WithMaxLevel(5)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"伤害Lv{lv}：\n120%伤害率",
+                        2 => $"伤害Lv{lv}:\n140%伤害率",
+                        3 => $"伤害Lv{lv}:\n160%伤害率",
+                        4 => $"伤害Lv{lv}:\n180%伤害率",
+                        5 => $"伤害Lv{lv}：\n200%伤害率",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.DamageRate.Value += 1.2f;
+                            break;
+                        case 2:
+                            Global.DamageRate.Value += 1.4f;
+                            break;
+                        case 3:
+                            Global.DamageRate.Value += 1.6f;
+                            break;
+                        case 4:
+                            Global.DamageRate.Value += 1.8f;
+                            break;
+                        case 5:
+                            Global.DamageRate.Value += 2.0f;
+                            break;
+                    }
+                })
+            );
+            //伤害率升级
+            AddItem(new LeveUpItem(false)
+                .WithKey("FlyThing_Count")
+                .WithName("飞行物数量")
+                .WithMaxLevel(3)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"飞行物数量Lv{lv}：\n额外增加1个",
+                        2 => $"飞行物数量Lv{lv}:\n额外增加2个",
+                        3 => $"飞行物数量Lv{lv}:\n额外增加3个",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.AdditionalFlyThingCount.Value = 1;
+                            break;
+                        case 2:
+                            Global.AdditionalFlyThingCount.Value = 2;
+                            break;
+                        case 3:
+                            Global.AdditionalFlyThingCount.Value = 3;
+                            break;
+                    }
+                })
+            );
+            
+             
+            //移动速度升级
+            AddItem(new LeveUpItem(false)
+                .WithKey("Movement_SpeedRate")
+                .WithName("移动速率")
+                .WithMaxLevel(5)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"移动速率Lv{lv}：\n增加25%移速",
+                        2 => $"移动速率Lv{lv}:\n增加50%移速",
+                        3 => $"移动速率Lv{lv}:\n增加75%移速",
+                        4 => $"移动速率Lv{lv}:\n增加100%移速",
+                        5 => $"移动速率Lv{lv}：\n增加150%移速",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.MovementSpeedRate.Value = 1.25f;
+                            break;
+                        case 2:
+                            Global.MovementSpeedRate.Value = 1.5f;
+                            break;
+                        case 3:
+                            Global.MovementSpeedRate.Value = 1.75f;
+                            break;
+                        case 4:
+                            Global.MovementSpeedRate.Value = 2.0f;
+                            break;
+                        case 5:
+                            Global.MovementSpeedRate.Value += 2.5f;
+                            break;
+                    }
+                })
+            );
+            
+            //拾取范围升级
+            AddItem(new LeveUpItem(false)
+                .WithKey("Collectable_Area")
+                .WithName("拾取范围")
+                .WithMaxLevel(3)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"拾取范围Lv{lv}：\n增加100%",
+                        2 => $"拾取范围Lv{lv}:\n增加200%",
+                        3 => $"拾取范围Lv{lv}:\n增加300%",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.CollectableArea.Value = 2;
+                            break;
+                        case 2:
+                            Global.CollectableArea.Value = 3;
+                            break;
+                        case 3:
+                            Global.CollectableArea.Value = 4;
+                            break;
+                    }
+                })
+            );
+            //经验掉落概率提升
+            AddItem(new LeveUpItem(false)
+                .WithKey("Additional_ExpPercent")
+                .WithName("拾取范围")
+                .WithMaxLevel(5)
+                .WithDescription((lv) =>
+                {
+                    return lv switch
+                    {
+                        1 => $"经验值Lv{lv}:\n额外增加5%掉落概率",
+                        2 => $"经验值Lv{lv}:\n额外增加8%掉落概率",
+                        3 => $"经验值Lv{lv}:\n额外增加12%掉落概率",
+                        4 => $"经验值Lv{lv}:\n额外增加17%掉落概率",
+                        5 => $"经验值Lv{lv}:\n额外增加25%掉落概率",
+                        _ => null
+                    };
+                })
+                .OnUpgrade((_, lv) =>
+                {
+                    switch (lv)
+                    {
+                        case 1:
+                            Global.AdditionalExpPercent.Value = 0.05f;
+                            break;
+                        case 2:
+                            Global.AdditionalExpPercent.Value = 0.08f;
+                            break;
+                        case 3:
+                            Global.AdditionalExpPercent.Value = 0.12f;
+                            break;
+                        case 4:
+                            Global.AdditionalExpPercent.Value = 0.17f;
+                            break;
+                        case 5:
+                            Global.AdditionalExpPercent.Value = 0.25f;
                             break;
                     }
                 })
@@ -374,11 +597,19 @@ namespace ProjectSurvival
                 levelUpItem.Visible.Value = false;
             }
 
-            foreach (var leveUpItem in LevelUpItems.Where((item) => !item.UpgradeFinish).Take(5))
+            var list = LevelUpItems.Where(item => !item.UpgradeFinish).ToList();
+            if (list.Count>=4)
             {
-                if (leveUpItem != null)
+                list.GetAndRemoveRandomItem().Visible.Value = true;
+                list.GetAndRemoveRandomItem().Visible.Value = true;
+                list.GetAndRemoveRandomItem().Visible.Value = true;
+                list.GetAndRemoveRandomItem().Visible.Value = true;
+            }
+            else
+            {
+                foreach (var item in list)
                 {
-                    leveUpItem.Visible.Value = true;
+                    item.Visible.Value = true;
                 }
             }
         }

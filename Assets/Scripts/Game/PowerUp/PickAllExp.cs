@@ -4,10 +4,16 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-    public partial class PickAllExp : ViewController
+    public partial class PickAllExp : GamePlayObject
     {
         [SerializeField] private float moveSpeed = 5f;
 
+        private Collider2D _collider;
+
+        private void Awake()
+        {
+            _collider = GetComponent<Collider2D>();
+        }
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.GetComponent<CollectableArea>())
@@ -29,5 +35,7 @@ namespace ProjectSurvival
                 gameObject.DestroySelfGracefully();
             }
         }
+
+        protected override Collider2D Collider => _collider;
     }
 }

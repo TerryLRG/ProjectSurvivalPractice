@@ -6,6 +6,7 @@ namespace ProjectSurvival
 {
     public partial class Enemy : ViewController, IEnemy
     {
+        [SerializeField] private bool isTreasure = false;
         public float moveSpeed = 1f;
         public float hp = 3;
         public Color DissolveColor = Color.red;
@@ -41,7 +42,7 @@ namespace ProjectSurvival
         {
             if (hp <= 0)
             {
-                Global.GeneratePowerUp(transform);
+                Global.GeneratePowerUp(transform,isTreasure);
                 FxController.instance.Play(Sprite, DissolveColor);
                 AudioKit.PlaySound("Enemy_die");
                 gameObject.DestroySelfGracefully();
@@ -50,7 +51,7 @@ namespace ProjectSurvival
 
         private bool _ignoreHurt = false;
 
-        public void Hurt(float hurtValue, bool force = false)
+        public void Hurt(float hurtValue, bool force = false,bool critical = false)
         {
             if (_ignoreHurt && !force)
             {
@@ -59,7 +60,8 @@ namespace ProjectSurvival
             _ignoreHurt = true;
             SelfRigidbody2D.velocity = Vector2.zero;
             
-            FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"));
+            FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"),critical);
+            
             Sprite.color = Color.red;
             AudioKit.PlaySound("Hit");
             ActionKit.Delay(0.2f, () =>

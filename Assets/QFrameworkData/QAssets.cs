@@ -48,5 +48,6 @@ namespace QAssetBundle
         public const string Hurt = "Hurt";
         public const string Knife = "Knife";
         public const string LevelUp = "LevelUp";
+        public const string Treasure_chest = "Treasure_chest";
     }
 }

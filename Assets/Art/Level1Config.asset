@@ -111,14 +111,14 @@ MonoBehaviour:
       generatorDuration: 0.5
       waveSeconds: 15
       active: 1
-      speedScale: 1.5
+      speedScale: 1.25
       hpScale: 4
     - name: "\u8759\u87602"
       enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
       generatorDuration: 0.2
       waveSeconds: 15
       active: 1
-      speedScale: 1.5
+      speedScale: 1.25
       hpScale: 4
     - name: "\u8759\u87603"
       enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
@@ -132,7 +132,7 @@ MonoBehaviour:
       generatorDuration: 0.05
       waveSeconds: 30
       active: 1
-      speedScale: 1.5
+      speedScale: 1.25
       hpScale: 4
     - name: "\u5C0FBOSS"
       enemyPrefab: {fileID: 342131940918275227, guid: 93c8f42bde9c743428ca3d23aaa93cd5, type: 3}
@@ -146,7 +146,7 @@ MonoBehaviour:
       generatorDuration: 0.025
       waveSeconds: 30
       active: 1
-      speedScale: 1.5
+      speedScale: 1.25
       hpScale: 4
     - name: "\u5C0FBossx2"
       enemyPrefab: {fileID: 7636728521080959562, guid: 053e987c191dc1047aa3f7ad2711b1e7, type: 3}

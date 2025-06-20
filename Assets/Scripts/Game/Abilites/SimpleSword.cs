@@ -4,27 +4,33 @@ using System.Linq.Expressions;
 using UnityEngine;
 using QFramework;
 using UnityEngine.Serialization;
-using Object = System.Object;
+using Random = UnityEngine.Random;
 
 namespace ProjectSurvival
 {
     public partial class SimpleSword : ViewController
     {
-        //[SerializeField] private float distanceFromPlayer = 5;
-
+        //超级武器状态
+        public BindableProperty<bool> SuperSimpleSword = new BindableProperty<bool>(false);
+        
         [FormerlySerializedAs("currentScenes")] [SerializeField]
         private float currentSecond = 1.5f;
 
         private void Update()
         {
+            float superSwordAttackDuration = SuperSimpleSword.Value ? 1 : 0.5f;
             currentSecond += Time.deltaTime;
-            if (currentSecond > Global.AttackDuration.Value)
+            if (currentSecond > Global.AttackDuration.Value*superSwordAttackDuration)
             {
                 currentSecond = 0f;
+
+                int countTime = SuperSimpleSword.Value ? 2 : 1;
+                int damageTime = SuperSimpleSword.Value ? Random.Range(2, 3) + 1 : 1;
+                float distanceTime = SuperSimpleSword.Value ? 2 : 1;
                 var enemies = FindObjectsByType<Enemy>(FindObjectsInactive.Exclude, FindObjectsSortMode.None)
                     .OrderBy(enemy => enemy.Direction2DFrom(Player.Instance).magnitude)
-                    .Where(e => e.Direction2DFrom(Player.Instance).magnitude <= Global.SimpleSwordRange.Value)
-                    .Take(Global.SimpleSwordCount.Value);
+                    .Where(e => e.Direction2DFrom(Player.Instance).magnitude <= Global.SimpleSwordRange.Value*distanceTime)
+                    .Take(Global.SimpleSwordCount.Value+Global.AdditionalFlyThingCount.Value*countTime);
                 //按距离排序，并按剑的数量值取敌人数量
                 foreach (var enemy in enemies)
                 {
@@ -41,7 +47,8 @@ namespace ProjectSurvival
                                 {
                                     if (hurtBox.Owner.CompareTag("Enemy"))
                                     {
-                                        enemy.Hurt(Global.AbilityDamage.Value);
+                                        //hurtBox.Owner.Hurt(Global.AbilityDamage.Value);
+                                        DamageSystem.CalculateDamage(Global.AbilityDamage.Value*damageTime,hurtBox.Owner);
                                     }
                                 }
                             }).UnRegisterWhenGameObjectDestroyed(gameObject);

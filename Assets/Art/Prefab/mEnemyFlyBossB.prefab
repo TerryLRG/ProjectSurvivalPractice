@@ -480,8 +480,10 @@ MonoBehaviour:
   PrefabFolder: Assets/Art/Prefab
   ArchitectureFullTypeName: 
   ViewControllerFullTypeName: 
+  isTreasure: 1
   moveSpeed: 3
   hp: 300
+  DissolveColor: {r: 1, g: 0, b: 0, a: 1}
   Sprite: {fileID: 4838720008669576708}
   HitBox: {fileID: 8601752555854770661}
   HurtBox: {fileID: 9018345214295282977}

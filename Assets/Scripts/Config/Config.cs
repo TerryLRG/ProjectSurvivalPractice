@@ -23,5 +23,11 @@
 
         public const float InitSimpleBombDamage = 10f;
         public const float InitSimpleBombPercent = 0.05f;
+
+        public const float InitCriticalRate = 0.05f;
+
+        public const float InitMovementSpeedRate = 1.0f;
+
+        public const float InitCollectableArea = 1f;
     }
 }

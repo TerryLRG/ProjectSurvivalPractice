@@ -7,6 +7,7 @@ namespace ProjectSurvival
 {
     public partial class EnemyMiniBoss : ViewController, IEnemy
     {
+        [SerializeField]private bool _isTreasure = false;
         public enum States
         {
             FollowingPlayer,
@@ -131,7 +132,7 @@ namespace ProjectSurvival
             fsm.Update();
             if (hp <= 0)
             {
-                Global.GeneratePowerUp(transform);
+                Global.GeneratePowerUp(transform,_isTreasure);
                 FxController.instance.Play(Sprite,DissolveColor);
                 AudioKit.PlaySound("Enemy_die");
                 gameObject.DestroySelfGracefully();
@@ -140,7 +141,7 @@ namespace ProjectSurvival
 
         private bool _ignoreHurt = false;
 
-        public void Hurt(float hurtValue, bool force = false)
+        public void Hurt(float hurtValue, bool force = false, bool critical = false)
         {
             if (_ignoreHurt && !force)
             {
@@ -154,7 +155,7 @@ namespace ProjectSurvival
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;
-                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"));
+                FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"),critical);
                 Sprite.color = origionalColor;
                 _ignoreHurt = false;
             }).Start(this);

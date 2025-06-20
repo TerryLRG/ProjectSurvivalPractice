@@ -12,6 +12,7 @@ namespace ProjectSurvival
     public partial class GamePanel : UIPanel
     {
         public static EasyEvent FlashScreen = new EasyEvent();
+        public static EasyEvent OnOpenTreasurePanel = new EasyEvent();
         protected override void OnInit(IUIData uiData = null)
         {
             mData = uiData as GamePanelData ?? new GamePanelData();
@@ -109,6 +110,11 @@ namespace ProjectSurvival
                         ScreenFlashImage.color = color;
                     })
                     .Start(this);
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
+            OnOpenTreasurePanel.Register(() =>
+            {
+                Time.timeScale = 0f;
+                TreasurePanel.Show();
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 

@@ -59,7 +59,7 @@ namespace ProjectSurvival
         {
             var horizontal = Input.GetAxisRaw("Horizontal");
             var vertical = Input.GetAxisRaw("Vertical");
-            var targetVelocity = new Vector2(horizontal, vertical).normalized * speed;
+            var targetVelocity = new Vector2(horizontal, vertical).normalized * (speed * Global.MovementSpeedRate.Value);
             SelfRigidbody2D.velocity =
                 Vector2.Lerp(SelfRigidbody2D.velocity, targetVelocity, 1 - Mathf.Exp(-Time.deltaTime * 5));
         }

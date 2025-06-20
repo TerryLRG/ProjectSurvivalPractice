@@ -17,46 +17,65 @@ namespace ProjectSurvival
 
         private List<Collider2D> _swords = new List<Collider2D>();
 
+        public BindableProperty<bool> SuperSimpleRotateSword = new BindableProperty<bool>(true);
+
+        void CreatSword()
+        {
+            _swords.Add(RotateSword.InstantiateWithParent(this)
+                .Self((self) =>
+                {
+                    var selfCatch = self;
+                    selfCatch.OnTriggerEnter2DEvent((other) =>
+                    {
+                        var hurtBox = other.GetComponent<HurtBox>();
+                        if (hurtBox)
+                        {
+                            if (hurtBox.Owner.CompareTag("Enemy"))
+                            {
+                                //hurtBox.Owner.Hurt(Global.SimpleRotateSwordDamage.Value);
+                                var damageTime = SuperSimpleRotateSword.Value ? Random.Range(2, 3) + 1 : 1;
+                                DamageSystem.CalculateDamage(Global.SimpleRotateSwordDamage.Value * damageTime,
+                                    hurtBox.Owner);
+                                if (Random.Range(0, 1f) < 0.5f)
+                                {
+                                    other.attachedRigidbody.velocity =
+                                        other.NormalizedDirection2DFrom(selfCatch) * 5 +
+                                        other.NormalizedDirection2DFrom(Player.Instance) * 10;
+                                }
+                            }
+                        }
+                    }).UnRegisterWhenGameObjectDestroyed(selfCatch);
+                })
+                .Show()
+            );
+            SetSwordPos();
+        }
+
+        void CreatSwords(int creatCount)
+        {
+            for (int i = 0; i < creatCount; i++)
+            {
+                CreatSword();
+            }
+        }
+
         void Start()
         {
             RotateSword.Hide();
-
-            Global.SimpleRotateSwordCount.RegisterWithInitValue((swordCount) =>
+            Global.SimpleRotateSwordCount.Or(Global.AdditionalFlyThingCount).Register(() =>
             {
-                int addCount = swordCount - _swords.Count;
-                for (int i = 0; i < addCount; i++)
+                int creatCount = Global.SimpleRotateSwordCount.Value + Global.AdditionalFlyThingCount.Value -
+                                 _swords.Count;
+                if (creatCount > 0)
                 {
-                    _swords.Add(RotateSword.InstantiateWithParent(this)
-                        .Self((self) =>
-                        {
-                            var selfCatch = self;
-                            selfCatch.OnTriggerEnter2DEvent((other) =>
-                            {
-                                var hurtBox = other.GetComponent<HurtBox>();
-                                if (hurtBox)
-                                {
-                                    if (hurtBox.Owner.CompareTag("Enemy"))
-                                    {
-                                        hurtBox.Owner.Hurt(Global.SimpleRotateSwordDamage.Value);
-                                        if (Random.Range(0, 1f) < 0.5f)
-                                        {
-                                            other.attachedRigidbody.velocity =
-                                                other.NormalizedDirection2DFrom(selfCatch) * 5 +
-                                                other.NormalizedDirection2DFrom(Player.Instance) * 10;
-                                        }
-                                    }
-                                }
-                            }).UnRegisterWhenGameObjectDestroyed(selfCatch);
-                        })
-                        .Show()
-                    );
-                    SetSwordPos();
+                    CreatSwords(creatCount);
                 }
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
             Global.SimpleRotateSwordRange.Register((range) => { SetSwordPos(); })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
             Global.SimpleRotateSwordSpeed.RegisterWithInitValue(speed => { rotationSpeed = speed; })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
+            CreatSword();
         }
 
         private void SetSwordPos()
@@ -83,13 +102,15 @@ namespace ProjectSurvival
 
         void Update()
         {
+            //激活超级武器模式后的数值调整
+            var speedTime = SuperSimpleRotateSword.Value ? 10 : 1;
             if (isInvert)
             {
                 rotationSpeed = -rotationSpeed;
                 isInvert = false;
             }
 
-            angle += rotationSpeed * Time.deltaTime * 20;
+            angle += rotationSpeed * Time.deltaTime * 20*speedTime;
             this.LocalEulerAnglesZ(-angle);
         }
     }

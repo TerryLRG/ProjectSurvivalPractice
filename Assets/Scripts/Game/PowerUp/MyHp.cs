@@ -3,8 +3,14 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	public partial class MyHp : ViewController
+	public partial class MyHp : GamePlayObject
 	{
+		private Collider2D _collider;
+
+		private void Awake()
+		{
+			_collider = GetComponent<Collider2D>();
+		}
 		void Start()
 		{
 			gameObject.OnTriggerEnter2DEvent((other) =>
@@ -24,5 +30,7 @@ namespace ProjectSurvival
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
+
+		protected override Collider2D Collider => _collider;
 	}
 }

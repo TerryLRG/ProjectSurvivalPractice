@@ -8,16 +8,47 @@ namespace ProjectSurvival
 {
     public class LevelUpSystem : AbstractSystem
     {
-        public List<LeveUpItem> LevelUpItems { get; } = new();
+        public List<LevelUpItem> LevelUpItems { get; } = new();
 
         public static EasyEvent OnUpgradeStateChanged = new();
 
+        //设置配对技能
+        public Dictionary<string, string> Pairs = new Dictionary<string, string>()
+        {
+            {"simple_Sword","Critical_Rate"},
+            {"simple_Bomb","FlyThing_Count"},
+            {"simple_knife","Damage_Rate"},
+            {"simple_BasketBall","Movement_SpeedRate"},
+            {"simple_Rotate_Sword","Additional_ExpPercent"},
+            
+            {"Critical_Rate","simple_Sword"},
+            {"FlyThing_Count","simple_Bomb"},
+            {"Damage_Rate","simple_knife"},
+            {"Movement_SpeedRate","simple_BasketBall"},
+            {"Additional_ExpPercent","simple_Rotate_Sword"}
+        };
+
+        //是否解锁超级武器
+        public Dictionary<string, BindableProperty<bool>> PairedProperties =
+            new Dictionary<string, BindableProperty<bool>>()
+            {
+                {"simple_Sword",Global.SuperSword},
+                {"simple_Bomb",Global.SuperBomb},
+                {"simple_knife",Global.SuperKnife},
+                {"simple_BasketBall",Global.SuperBasketBall},
+                {"simple_Rotate_Sword",Global.SuperRotateSword}
+            };
+
+        //将levelUpItems转为字典,用item.key做字典的key
+        public Dictionary<string, LevelUpItem> Dictionary = new Dictionary<string, LevelUpItem>();
+        
         public void ResetData()
         {
             LevelUpItems.Clear();
 
+            #region 升级系统设置
             //普通剑升级系统
-            AddItem(new LeveUpItem(true)
+            AddItem(new LevelUpItem(true)
                 .WithKey("simple_Sword")
                 .WithName("简单剑")
                 .WithMaxLevel(10)
@@ -86,7 +117,7 @@ namespace ProjectSurvival
             );
 
             //飞刀升级系统
-            AddItem(new LeveUpItem(true)
+            AddItem(new LevelUpItem(true)
                 .WithKey("simple_knife")
                 .WithName("飞刀")
                 .WithMaxLevel(10)
@@ -158,7 +189,7 @@ namespace ProjectSurvival
             );
             
             //守卫剑升级系统
-            AddItem(new LeveUpItem(true)
+            AddItem(new LevelUpItem(true)
                 .WithKey("simple_Rotate_Sword")
                 .WithName("守卫剑")
                 .WithMaxLevel(10)
@@ -226,7 +257,7 @@ namespace ProjectSurvival
             );
             
             //篮球升级系统
-            AddItem(new LeveUpItem(true)
+            AddItem(new LevelUpItem(true)
                 .WithKey("simple_BasketBall")
                 .WithName("篮球")
                 .WithMaxLevel(10)
@@ -286,8 +317,8 @@ namespace ProjectSurvival
             );
             
             //炸弹升级系统
-            AddItem(new LeveUpItem(false)
-                .WithKey("simple_BasketBall")
+            AddItem(new LevelUpItem(false)
+                .WithKey("simple_Bomb")
                 .WithName("炸弹")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
@@ -355,7 +386,7 @@ namespace ProjectSurvival
             );
             
             //暴击率升级
-            AddItem(new LeveUpItem(false)
+            AddItem(new LevelUpItem(false)
                 .WithKey("Critical_Rate")
                 .WithName("暴击率")
                 .WithMaxLevel(5)
@@ -395,7 +426,7 @@ namespace ProjectSurvival
             );
             
             //伤害率升级
-            AddItem(new LeveUpItem(false)
+            AddItem(new LevelUpItem(false)
                 .WithKey("Damage_Rate")
                 .WithName("伤害倍率")
                 .WithMaxLevel(5)
@@ -434,7 +465,7 @@ namespace ProjectSurvival
                 })
             );
             //伤害率升级
-            AddItem(new LeveUpItem(false)
+            AddItem(new LevelUpItem(false)
                 .WithKey("FlyThing_Count")
                 .WithName("飞行物数量")
                 .WithMaxLevel(3)
@@ -467,7 +498,7 @@ namespace ProjectSurvival
             
              
             //移动速度升级
-            AddItem(new LeveUpItem(false)
+            AddItem(new LevelUpItem(false)
                 .WithKey("Movement_SpeedRate")
                 .WithName("移动速率")
                 .WithMaxLevel(5)
@@ -507,7 +538,7 @@ namespace ProjectSurvival
             );
             
             //拾取范围升级
-            AddItem(new LeveUpItem(false)
+            AddItem(new LevelUpItem(false)
                 .WithKey("Collectable_Area")
                 .WithName("拾取范围")
                 .WithMaxLevel(3)
@@ -537,10 +568,10 @@ namespace ProjectSurvival
                     }
                 })
             );
-            //经验掉落概率提升
-            AddItem(new LeveUpItem(false)
+            //拾取范围提升
+            AddItem(new LevelUpItem(false)
                 .WithKey("Additional_ExpPercent")
-                .WithName("拾取范围")
+                .WithName("经验值掉落概率")
                 .WithMaxLevel(5)
                 .WithDescription((lv) =>
                 {
@@ -574,11 +605,12 @@ namespace ProjectSurvival
                             Global.AdditionalExpPercent.Value = 0.25f;
                             break;
                     }
-                })
-            );
+                }));
+            #endregion
+            Dictionary = LevelUpItems.ToDictionary(i => i.Key,i=>i);
         }
 
-        public LeveUpItem AddItem(LeveUpItem item)
+        public LevelUpItem AddItem(LevelUpItem item)
         {
             LevelUpItems.Add(item);
             return item;

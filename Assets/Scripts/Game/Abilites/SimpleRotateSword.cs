@@ -16,9 +16,6 @@ namespace ProjectSurvival
         //private CircleCollider2D _circleCollider2D;
 
         private List<Collider2D> _swords = new List<Collider2D>();
-
-        public BindableProperty<bool> SuperSimpleRotateSword = new BindableProperty<bool>(true);
-
         void CreatSword()
         {
             _swords.Add(RotateSword.InstantiateWithParent(this)
@@ -33,7 +30,7 @@ namespace ProjectSurvival
                             if (hurtBox.Owner.CompareTag("Enemy"))
                             {
                                 //hurtBox.Owner.Hurt(Global.SimpleRotateSwordDamage.Value);
-                                var damageTime = SuperSimpleRotateSword.Value ? Random.Range(2, 3) + 1 : 1;
+                                var damageTime = Global.SuperRotateSword.Value ? Random.Range(2, 3) + 1 : 1;
                                 DamageSystem.CalculateDamage(Global.SimpleRotateSwordDamage.Value * damageTime,
                                     hurtBox.Owner);
                                 if (Random.Range(0, 1f) < 0.5f)
@@ -103,7 +100,7 @@ namespace ProjectSurvival
         void Update()
         {
             //激活超级武器模式后的数值调整
-            var speedTime = SuperSimpleRotateSword.Value ? 10 : 1;
+            var speedTime = Global.SuperRotateSword.Value ? 10 : 1;
             if (isInvert)
             {
                 rotationSpeed = -rotationSpeed;

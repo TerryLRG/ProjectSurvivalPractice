@@ -21,7 +21,7 @@ namespace ProjectSurvival
 			foreach (var enemyObj in GameObject.FindGameObjectsWithTag("Enemy"))
 			{
 				var enemy = enemyObj.GetComponent<Enemy>();
-				if (enemy && enemy.gameObject.activeSelf)
+				if (enemy && enemy.gameObject.activeSelf)  
 				{
 					DamageSystem.CalculateDamage(Global.SimpleBombDamage.Value,enemy);
 				}

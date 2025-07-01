@@ -1,4 +1,4 @@
-// Generate Id:86a32b32-269d-4c7e-bf78-d61795662df0
+// Generate Id:a89e08c9-c114-401e-8ee7-ed023dd42a65
 using UnityEngine;
 
 namespace ProjectSurvival
@@ -12,6 +12,8 @@ namespace ProjectSurvival
 		public ProjectSurvival.SimpleKnife SimpleKnife;
 		
 		public ProjectSurvival.SimpleBasketBall SimpleBasketBall;
+		
+		public ProjectSurvival.SuperBomb SuperBomItem;
 		
 	}
 }

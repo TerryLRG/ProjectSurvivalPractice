@@ -4,9 +4,9 @@ using UnityEngine.Rendering;
 
 namespace ProjectSurvival
 {
-    public class LeveUpItem
+    public class LevelUpItem
     {
-        public LeveUpItem(bool isWeapon)
+        public LevelUpItem(bool isWeapon)
         {
             IsWeapon = isWeapon;
         }
@@ -33,7 +33,7 @@ namespace ProjectSurvival
         //是否升级完成
         public bool UpgradeFinish { get; set; }
 
-        private Action<LeveUpItem,int> mOnUpgrade;
+        private Action<LevelUpItem,int> mOnUpgrade;
         
         public void Upgrade()
         {
@@ -46,32 +46,32 @@ namespace ProjectSurvival
         }
 
 
-        public LeveUpItem WithKey(string key)
+        public LevelUpItem WithKey(string key)
         {
             Key = key;
             return this;
         }
 
-        public LeveUpItem WithDescription(Func<int,string> descriptionFactory)
+        public LevelUpItem WithDescription(Func<int,string> descriptionFactory)
         {
             mDescriptionFactory = descriptionFactory;
             return this;
         }
 
-        public LeveUpItem OnUpgrade(Action<LeveUpItem,int> onUpgrade)
+        public LevelUpItem OnUpgrade(Action<LevelUpItem,int> onUpgrade)
         {
             mOnUpgrade += onUpgrade;
             return this;
         }
        
 
-        public LeveUpItem WithMaxLevel(int maxLevel)
+        public LevelUpItem WithMaxLevel(int maxLevel)
         {
             MaxLevel = maxLevel;
             return this;
         }
 
-        public LeveUpItem WithName(string name)
+        public LevelUpItem WithName(string name)
         {
             Name = name;
             return this;

@@ -90,6 +90,12 @@ namespace ProjectSurvival
 
         public static BindableProperty<float> AdditionalExpPercent = new BindableProperty<float>(0);
 
+        public static BindableProperty<bool> SuperKnife = new BindableProperty<bool>(false);
+        public static BindableProperty<bool> SuperSword = new BindableProperty<bool>(false);
+        public static BindableProperty<bool> SuperRotateSword = new BindableProperty<bool>(false);
+        public static BindableProperty<bool> SuperBomb = new BindableProperty<bool>(false);
+        public static BindableProperty<bool> SuperBasketBall = new BindableProperty<bool>(false);
+
 
         public static void ResetData()
         {
@@ -135,6 +141,11 @@ namespace ProjectSurvival
             CollectableArea.Value = Config.InitCollectableArea;
             AdditionalExpPercent.Value = 0;
 
+            SuperKnife.Value = false; 
+            SuperSword.Value = false; 
+            SuperRotateSword.Value = false; 
+            SuperBomb.Value = false; 
+            SuperBasketBall.Value = false; 
 
             PlayerPrefs.GetInt(nameof(Coin), 0);
             //EnemyGenerator.EnemyCount.Value = 0;

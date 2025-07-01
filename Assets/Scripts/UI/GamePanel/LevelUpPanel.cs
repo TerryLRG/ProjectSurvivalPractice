@@ -45,11 +45,29 @@ namespace ProjectSurvival
                         selftCatch.GetComponentInChildren<Text>().text = $"{item.Description}";
                     }).UnRegisterWhenGameObjectDestroyed(selftCatch);
                     selftCatch.Hide();
-                    item.Visible.Register((b) =>
+                    item.Visible.Register((visible) =>
                     {
-                        if (b)
+                        if (visible)
                         {
                             selftCatch.Show();
+                            if (lvUpSystem.Pairs.TryGetValue(item.Key,out var pairedName))
+                            {
+                                var pairedItem = lvUpSystem.Dictionary[pairedName];
+                                if (pairedItem.currentLevel.Value>0&&item.currentLevel.Value==0)
+                                {
+                                    var pairedNameText = selftCatch.transform.Find("PairedNameText").GetComponent<Text>();
+                                    pairedNameText.text = "配对技能：" + pairedItem.Name;
+                                    pairedNameText.Show();
+                                }
+                                else
+                                {
+                                    selftCatch.transform.Find("PairedNameText").GetComponent<Text>().Hide();
+                                }
+                            }
+                            else
+                            {
+                                selftCatch.transform.Find("PairedNameText").GetComponent<Text>().Hide();
+                            }
                         }
                         else
                         {

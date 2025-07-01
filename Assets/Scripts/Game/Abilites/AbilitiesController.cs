@@ -51,6 +51,14 @@ namespace ProjectSurvival
             {
                 Debug.Log("Item为空！");
             }
+
+            Global.SuperBomb.RegisterWithInitValue(unlocked =>
+            {
+                if (unlocked)
+                {
+                    SuperBomItem.Show();
+                }
+            }).UnRegisterWhenGameObjectDestroyed(gameObject);
         }
 
         public IArchitecture GetArchitecture()

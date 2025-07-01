@@ -10,16 +10,14 @@ namespace ProjectSurvival
     {
         private float intervalTime = 0f;
         private float knifeSpeed = 10;
-
-        //超级武器模式
-        public BindableProperty<bool> SuperSimpleKnife = new BindableProperty<bool>(false);
+        
         private void Update()
         {
             intervalTime += Time.deltaTime;
             if (intervalTime > Global.SimpleKnifeDuration.Value)
             {
                 //解锁超级武器增加伤害
-                var damageTime = SuperSimpleKnife.Value ? Random.Range(2, 3) + 1 : 1;
+                var damageTime = Global.SuperKnife.Value ? Random.Range(2, 3) + 1 : 1;
                 intervalTime = 0;
                 if (Player.Instance)
                 {

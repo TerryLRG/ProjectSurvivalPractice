@@ -183,6 +183,7 @@ MonoBehaviour:
   SimpleRotateSword: {fileID: 1098436934}
   SimpleKnife: {fileID: 433437310}
   SimpleBasketBall: {fileID: 651871007}
+  SuperBomItem: {fileID: 1100075841}
 --- !u!1 &89387229
 GameObject:
   m_ObjectHideFlags: 0
@@ -9018,13 +9019,14 @@ GameObject:
   m_Component:
   - component: {fileID: 1100075840}
   - component: {fileID: 1100075841}
+  - component: {fileID: 1100075842}
   m_Layer: 0
-  m_Name: SuperBomb
+  m_Name: SuperBomItem
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1100075840
 Transform:
   m_ObjectHideFlags: 0
@@ -9054,11 +9056,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Namespace: ProjectSurvival
   ScriptName: SuperBomb
-  ScriptsFolder: Assets/Scripts/Game
+  ScriptsFolder: Assets\Scripts\Game\Abilites
   GeneratePrefab: 0
   PrefabFolder: Assets/Art/Prefab
   ArchitectureFullTypeName: 
   ViewControllerFullTypeName: 
+--- !u!114 &1100075842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100075839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d51f3a7c41ab0346b49ae50d456bece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MarkType: 0
+  CustomComponentName: SuperBomb
+  CustomComment: 
+  mComponentName: ProjectSurvival.SuperBomb
 --- !u!1 &1159732376
 GameObject:
   m_ObjectHideFlags: 0

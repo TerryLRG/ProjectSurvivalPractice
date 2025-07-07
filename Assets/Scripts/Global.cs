@@ -156,8 +156,10 @@ namespace ProjectSurvival
         [RuntimeInitializeOnLoadMethod]
         public static void AutoInitialize()
         {
-            ResKit.Init();
-            UIKit.Root.SetResolution(1920, 1080, 1);
+            //ResKit.Init();
+            //UIKit.Root.SetResolution(1920, 1080, 1);
+
+            AudioKit.PlaySoundMode = AudioKit.PlaySoundModes.IgnoreSameSoundInSoundFrames;
             //先读取数据
             Coin.Value = PlayerPrefs.GetInt(nameof(Coin), 0);
             ExpPercent.Value = PlayerPrefs.GetFloat(nameof(ExpPercent), 0.4f);

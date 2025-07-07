@@ -1,7 +1,7 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
-using Unity.VisualScripting;
 
 namespace ProjectSurvival
 {
@@ -9,6 +9,8 @@ namespace ProjectSurvival
     {
         [SerializeField] private float speed = 5f;
         public static Player Instance;
+        private bool _isFaceLeft = true;
+        private AudioPlayer _walkSfx;
 
         private void Awake()
         {
@@ -60,8 +62,49 @@ namespace ProjectSurvival
             var horizontal = Input.GetAxisRaw("Horizontal");
             var vertical = Input.GetAxisRaw("Vertical");
             var targetVelocity = new Vector2(horizontal, vertical).normalized * (speed * Global.MovementSpeedRate.Value);
+            if (horizontal==0&&vertical==0)
+            {
+                if (_isFaceLeft)
+                {
+                    Sprite.Play("PlayerIdleLeft");
+                }
+                else
+                {
+                    Sprite.Play("PlayerIdleRight");
+                }
+
+                if (_walkSfx!=null)
+                {
+                    _walkSfx.Stop();
+                    _walkSfx = null;
+                }
+               
+            }
+            else
+            {
+                if (_walkSfx==null)
+                {
+                    _walkSfx = AudioKit.PlaySound(Sfx.Walk,true);
+                } 
+                if (_isFaceLeft)
+                {
+                    Sprite.Play("PlayerWalkLeft");
+                }
+                else
+                {
+                    Sprite.Play("PlayerWalkRight");
+                }
+            }
             SelfRigidbody2D.velocity =
                 Vector2.Lerp(SelfRigidbody2D.velocity, targetVelocity, 1 - Mathf.Exp(-Time.deltaTime * 5));
+            if (horizontal>0)
+            {
+                _isFaceLeft = false;
+            }
+            else if(horizontal<0)
+            {
+                _isFaceLeft = true;
+            }
         }
 
         private void FixedUpdate()

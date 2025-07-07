@@ -51,6 +51,10 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(true)
                 .WithKey("simple_Sword")
                 .WithName("简单剑")
+                .WithIconName("simple_sword_icon")
+                .WithPairedName("超级剑")
+                .WithPairedDescription("攻击力翻倍，范围翻倍")
+                .WithPairedIconName("paired_simple_sword_icon")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
                 {
@@ -120,6 +124,10 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(true)
                 .WithKey("simple_knife")
                 .WithName("飞刀")
+                .WithIconName("simple_knife_icon")
+                .WithPairedName("超级飞刀")
+                .WithPairedDescription("攻击力翻倍，可穿透敌人")
+                .WithPairedIconName("paired_simple_knife_icon")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
                 {
@@ -192,6 +200,10 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(true)
                 .WithKey("simple_Rotate_Sword")
                 .WithName("守卫剑")
+                .WithIconName("rotate_sword_icon")
+                .WithPairedName("超级守卫剑")
+                .WithPairedDescription("攻击力翻倍，转速翻倍")
+                .WithPairedIconName("paired_rotate_sword_icon")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
                 {
@@ -260,6 +272,10 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(true)
                 .WithKey("simple_BasketBall")
                 .WithName("篮球")
+                .WithIconName("ball_icon")
+                .WithPairedName("超级篮球")
+                .WithPairedDescription("速度翻倍，伤害翻倍，体积翻倍")
+                .WithPairedIconName("paired_ball_icon")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
                 {
@@ -320,6 +336,10 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("simple_Bomb")
                 .WithName("炸弹")
+                .WithIconName("bomb_icon")
+                .WithPairedName("超级炸弹")
+                .WithPairedDescription("每15秒爆炸一次")
+                .WithPairedIconName("paired_bomb_icon")
                 .WithMaxLevel(10)
                 .WithDescription((lv) =>
                 {
@@ -389,6 +409,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("Critical_Rate")
                 .WithName("暴击率")
+                .WithIconName("critical_icon")
                 .WithMaxLevel(5)
                 .WithDescription((lv) =>
                 {
@@ -429,6 +450,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("Damage_Rate")
                 .WithName("伤害倍率")
+                .WithIconName("damage_icon")
                 .WithMaxLevel(5)
                 .WithDescription((lv) =>
                 {
@@ -468,6 +490,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("FlyThing_Count")
                 .WithName("飞行物数量")
+                .WithIconName("fly_icon")
                 .WithMaxLevel(3)
                 .WithDescription((lv) =>
                 {
@@ -501,6 +524,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("Movement_SpeedRate")
                 .WithName("移动速率")
+                .WithIconName("movement_icon")
                 .WithMaxLevel(5)
                 .WithDescription((lv) =>
                 {
@@ -541,6 +565,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("Collectable_Area")
                 .WithName("拾取范围")
+                .WithIconName("collectable_icon")
                 .WithMaxLevel(3)
                 .WithDescription((lv) =>
                 {
@@ -572,6 +597,7 @@ namespace ProjectSurvival
             AddItem(new LevelUpItem(false)
                 .WithKey("Additional_ExpPercent")
                 .WithName("经验值掉落概率")
+                .WithIconName("exp_icon")
                 .WithMaxLevel(5)
                 .WithDescription((lv) =>
                 {

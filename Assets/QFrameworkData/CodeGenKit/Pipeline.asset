@@ -19,23 +19,17 @@ MonoBehaviour:
     From: 0
     NameToFullName: []
     BindInfos:
-    - TypeName: ProjectSurvival.SimpleSword
-      PathToRoot: SimpleSword
-      MemberName: SimpleSword
-    - TypeName: ProjectSurvival.SimpleRotateSword
-      PathToRoot: SimpleRotateSword
-      MemberName: SimpleRotateSword
-    - TypeName: ProjectSurvival.SimpleKnife
-      PathToRoot: SimpleKnife
-      MemberName: SimpleKnife
-    - TypeName: ProjectSurvival.SimpleBasketBall
-      PathToRoot: SimpleBasketBall
-      MemberName: SimpleBasketBall
-    - TypeName: ProjectSurvival.SuperBomb
-      PathToRoot: SuperBomItem
-      MemberName: SuperBomItem
-    ScriptsFolder: Assets/Scripts/Game/Abilites
-    ClassName: AbilitiesController
+    - TypeName: UnityEngine.Animator
+      PathToRoot: Sprite
+      MemberName: Sprite
+    - TypeName: CircleCollider2D
+      PathToRoot: hurtBox
+      MemberName: hurtBox
+    - TypeName: UnityEngine.UI.Image
+      PathToRoot: Canvas/HpValue
+      MemberName: HpValue
+    ScriptsFolder: Assets/Scripts/Game
+    ClassName: Player
     Namespace: ProjectSurvival
     MainCode: 
     DesignerCode: 

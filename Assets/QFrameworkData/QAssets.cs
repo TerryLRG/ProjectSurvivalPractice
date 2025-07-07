@@ -31,6 +31,11 @@ namespace QAssetBundle
         public const string BundleName = "gamestartpanel_prefab";
         public const string GameStartPanel = "GameStartPanel";
     }
+    public class Icon_spriteatlas
+    {
+        public const string BundleName = "icon_spriteatlas";
+        public const string Icon = "Icon";
+    }
     public class Sfx
     {
         public const string BundleName = "sfx";
@@ -49,5 +54,6 @@ namespace QAssetBundle
         public const string Knife = "Knife";
         public const string LevelUp = "LevelUp";
         public const string Treasure_chest = "Treasure_chest";
+        public const string Walk = "Walk";
     }
 }

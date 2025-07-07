@@ -1,11 +1,11 @@
-// Generate Id:16e34ea6-be3b-4682-94f2-9601c53d936c
+// Generate Id:45c360d0-9ee4-453e-9809-9d1511ea73d2
 using UnityEngine;
 
 namespace ProjectSurvival
 {
 	public partial class Player
 	{
-		public QFramework.ViewController Sprite;
+		public UnityEngine.Animator Sprite;
 		
 		public CircleCollider2D hurtBox;
 		

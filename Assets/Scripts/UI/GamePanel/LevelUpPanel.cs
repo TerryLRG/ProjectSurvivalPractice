@@ -7,88 +7,83 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
+using UnityEngine.U2D;
 
 namespace ProjectSurvival
 {
     public partial class LevelUpPanel : UIElement, IController
     {
         private LevelUpSystem lvUpSystem;
+        private ResLoader loader = ResLoader.Allocate();
+        
         private void Awake()
         {
             lvUpSystem = this.GetSystem<LevelUpSystem>();
+            var iconAtlas = loader.LoadSync<SpriteAtlas>("Icon");
             foreach (var levelUpItem in lvUpSystem.LevelUpItems)
             {
-                // var item = levelUpItem;
-                // var instanceCatch = LevelUpTemplate.InstantiateWithParent(LevelUpRoot).Show();
-                // instanceCatch.GetComponentInChildren<Text>().text = item.Description;
-                // instanceCatch.onClick.AddListener(() =>
-                // {
-                //     item.Upgrade();
-                //     Hide();
-                //     Time.timeScale = 1f;
-                //     instanceCatch.Hide();
-                // });
-                var item = levelUpItem;
-               
-                LevelUpTemplate.InstantiateWithParent(LevelUpRoot).Self(self =>
-                {
-                    self.onClick.AddListener(() =>
+                var itemCatch = levelUpItem;
+                LevelUpTemplate.InstantiateWithParent(LevelUpRoot)
+                    .Self(self =>
                     {
-                        item.Upgrade();
-                        AudioKit.PlaySound("AbilityLevelUp");
-                        Time.timeScale = 1f;
-                        Hide();
-                    });
-                    var selftCatch = self;
-                    item.currentLevel.RegisterWithInitValue(lv =>
-                    {
-                        selftCatch.GetComponentInChildren<Text>().text = $"{item.Description}";
-                    }).UnRegisterWhenGameObjectDestroyed(selftCatch);
-                    selftCatch.Hide();
-                    item.Visible.Register((visible) =>
-                    {
-                        if (visible)
+                        self.transform.Find("Icon").GetComponent<Image>().sprite =
+                            iconAtlas.GetSprite(itemCatch.IconName);
+                        var selftCatch = self;
+                        self.onClick.AddListener(() =>
                         {
-                            selftCatch.Show();
-                            if (lvUpSystem.Pairs.TryGetValue(item.Key,out var pairedName))
+                            itemCatch.Upgrade();
+                            AudioKit.PlaySound("AbilityLevelUp");
+                            Time.timeScale = 1f;
+                            Hide();
+                        });
+                        itemCatch.currentLevel.RegisterWithInitValue(lv =>
+                        {
+                            selftCatch.GetComponentInChildren<Text>().text = $"{itemCatch.Description}";
+                        }).UnRegisterWhenGameObjectDestroyed(selftCatch);
+                        selftCatch.Hide();
+                        itemCatch.Visible.Register((visible) =>
+                        {
+                            if (visible)
                             {
-                                var pairedItem = lvUpSystem.Dictionary[pairedName];
-                                if (pairedItem.currentLevel.Value>0&&item.currentLevel.Value==0)
+                                selftCatch.Show();
+                                if (lvUpSystem.Pairs.TryGetValue(itemCatch.Key, out var pairedName))
                                 {
-                                    var pairedNameText = selftCatch.transform.Find("PairedNameText").GetComponent<Text>();
-                                    pairedNameText.text = "配对技能：" + pairedItem.Name;
-                                    pairedNameText.Show();
+                                    var pairedItem = lvUpSystem.Dictionary[pairedName];
+                                    if (pairedItem.currentLevel.Value > 0 && itemCatch.currentLevel.Value == 0)
+                                    {
+                                        var pairedNameText = selftCatch.transform.Find("PairedUpgradeNameText")
+                                            .GetComponent<Text>();
+                                        pairedNameText.text = "配对技能：" + pairedItem.Name;
+                                        pairedNameText.Show();
+                                        pairedNameText.transform.Find("Icon").GetComponent<Image>().sprite =
+                                            iconAtlas.GetSprite(pairedItem.IconName);
+                                    }
+                                    else
+                                    {
+                                        selftCatch.transform.Find("PairedUpgradeNameText").GetComponent<Text>().Hide();
+                                    }
                                 }
                                 else
                                 {
-                                    selftCatch.transform.Find("PairedNameText").GetComponent<Text>().Hide();
+                                    selftCatch.transform.Find("PairedUpgradeNameText").GetComponent<Text>().Hide();
                                 }
                             }
                             else
                             {
-                                selftCatch.transform.Find("PairedNameText").GetComponent<Text>().Hide();
+                                selftCatch.Hide();
                             }
-                        }
-                        else
+                        }).UnRegisterWhenGameObjectDestroyed(selftCatch);
+                        itemCatch.currentLevel.RegisterWithInitValue(lv =>
                         {
-                            selftCatch.Hide();
-                        }
-                    }).UnRegisterWhenGameObjectDestroyed(selftCatch);
-                    item.currentLevel.RegisterWithInitValue(lv =>
-                    {
-                        selftCatch.GetComponentInChildren<Text>().text = $"{item.Description}";
-                    }).UnRegisterWhenGameObjectDestroyed(selftCatch);
-
-                });
+                            selftCatch.GetComponentInChildren<Text>().text = $"{itemCatch.Description}";
+                        }).UnRegisterWhenGameObjectDestroyed(selftCatch);
+                    });
             }
-
-            
         }
-
-        
-
         protected override void OnBeforeDestroy()
         {
+            loader.Recycle2Cache();
+            loader = null;
         }
 
         public IArchitecture GetArchitecture()

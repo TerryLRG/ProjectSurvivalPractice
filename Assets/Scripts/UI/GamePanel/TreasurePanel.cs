@@ -8,11 +8,15 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.U2D;
 
 namespace ProjectSurvival
 {
     public partial class TreasurePanel : UIElement, IController
     {
+        ResLoader _resLoader = ResLoader.Allocate();
+
         private void Start()
         {
             BtnConfirm.onClick.AddListener(() =>
@@ -40,6 +44,7 @@ namespace ProjectSurvival
                 return false;
             });
             //如果条件满足解锁超级武器则执行超级武器解锁逻辑，否则执行之前的宝箱逻辑；
+            Debug.Log("可解锁超级武器数量："+matchedPairedItem.Count()+"any:"+matchedPairedItem.Any());
             if (matchedPairedItem.Any())
             {
                 var item = matchedPairedItem.ToList().GetRandomItem();
@@ -48,17 +53,24 @@ namespace ProjectSurvival
                 {
                     item.Upgrade();
                 }
-
+                
                 levelUpSystem.PairedProperties[item.Key].Value = true;
+                
+                Icon.sprite = _resLoader.LoadSync<SpriteAtlas>("Icon").GetSprite(item.PairedIconName);
+                Icon.Show();
             }
             else
             {
-                var leveUpItems = levelUpSystem.LevelUpItems
+                var levelUpItems = levelUpSystem.LevelUpItems
                     .Where(item => item.currentLevel.Value > 0 && !item.UpgradeFinish).ToList();
-                if (leveUpItems.Count > 0)
+                if (levelUpItems.Count > 0)
                 {
-                    var item = leveUpItems.GetRandomItem();
+                    var item = levelUpItems.GetRandomItem();
                     Content.text = item.Description;
+                    
+                    Icon.sprite = _resLoader.LoadSync<SpriteAtlas>("Icon").GetSprite(item.IconName);
+                    Icon.Show();
+                    
                     item.Upgrade();
                 }
                 else
@@ -68,13 +80,29 @@ namespace ProjectSurvival
                         Content.text = "恢复1血量";
                         AudioKit.PlaySound(QAssetBundle.Sfx.HP);
                         Global.Hp.Value++;
+                        Icon.Hide();
                         return;
                     }
 
                     Content.text = "增加50金币";
                     Global.Coin.Value += 50;
+                    Icon.Hide();
                 }
             }
+            Debug.Log(
+                $"SuperBombState:{Global.SuperBomb.Value}\r\n" +
+                $"SuperBasketBallState:{Global.SuperBasketBall.Value}\r\n" +
+                $"SuperKnifeState:{Global.SuperKnife.Value}\r\n" +
+                $"SuperSwordState:{Global.SuperSword.Value}\r\n" +
+                $"SuperRotateSwordState:{Global.SuperRotateSword.Value}\r\n" 
+            );
+        }
+
+        protected override void OnBeforeDestroy()
+        {
+            base.OnBeforeDestroy();
+            _resLoader.Recycle2Cache();
+            _resLoader = null;
         }
 
         public IArchitecture GetArchitecture()

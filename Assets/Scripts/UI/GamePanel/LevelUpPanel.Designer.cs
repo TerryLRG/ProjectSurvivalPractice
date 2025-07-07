@@ -1,5 +1,5 @@
 ﻿/****************************************************************************
- * 2025.6 GRAVEROBBER-PC
+ * 2025.7 GRAVEROBBER-PC
  ****************************************************************************/
 
 using UnityEngine;
@@ -11,11 +11,13 @@ namespace ProjectSurvival
 	public partial class LevelUpPanel
 	{
 		[SerializeField] public UnityEngine.UI.Button LevelUpTemplate;
+		[SerializeField] public UnityEngine.UI.Image Icon;
 		[SerializeField] public RectTransform LevelUpRoot;
 
 		public void Clear()
 		{
 			LevelUpTemplate = null;
+			Icon = null;
 			LevelUpRoot = null;
 		}
 

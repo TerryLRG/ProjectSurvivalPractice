@@ -1,0 +1,22 @@
+ManifestFileVersion: 0
+CRC: 3496841777
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: gameoverpaneltest_prefab_78fb151a6c93136676738fd37f59e01d
+      Dependencies: {}
+    Info_1:
+      Name: gamepasspanel_prefab_99307e0360069ed0a94b0117bf9f841d
+      Dependencies: {}
+    Info_2:
+      Name: gamepanel_prefab_834b85225bafd05e3f4652505ce1555f
+      Dependencies: {}
+    Info_3:
+      Name: gamestartpanel_prefab_029a71428842bd37bb0554f0ae54b16c
+      Dependencies: {}
+    Info_4:
+      Name: sfx_d83726399ef2ec218839d022ca4b76d3
+      Dependencies: {}
+    Info_5:
+      Name: icon_spriteatlas_29569fb837130603c13efe8147acfff6
+      Dependencies: {}

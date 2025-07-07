@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:f9217421-969a-4f03-99d7-f3d1d6f51581
+	// Generate Id:5040682a-9725-4f59-a5ad-2b9cb6af3b8d
 	public partial class GamePanel
 	{
 		public const string Name = "GamePanel";
@@ -26,6 +26,8 @@ namespace ProjectSurvival
 		public UnityEngine.UI.Image ScreenFlashImage;
 		[SerializeField]
 		public TreasurePanel TreasurePanel;
+		[SerializeField]
+		public UnlockedIconPanel UnlockedIconPanel;
 		
 		private GamePanelData mPrivateData = null;
 		
@@ -39,6 +41,7 @@ namespace ProjectSurvival
 			expValue = null;
 			ScreenFlashImage = null;
 			TreasurePanel = null;
+			UnlockedIconPanel = null;
 			
 			mData = null;
 		}

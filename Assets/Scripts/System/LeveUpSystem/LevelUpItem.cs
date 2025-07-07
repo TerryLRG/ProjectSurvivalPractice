@@ -10,9 +10,14 @@ namespace ProjectSurvival
         {
             IsWeapon = isWeapon;
         }
+
         public bool IsWeapon;
         public string Name { get; private set; }
         public string Key { get; private set; }
+        public string IconName { get; private set; }
+        public string PairedName { get; private set; }
+        public string PairedIconName { get; private set; }
+        public string PairedDescription { get; private set; }
 
 
         public int MaxLevel { get; private set; }
@@ -22,7 +27,7 @@ namespace ProjectSurvival
 
         private Func<int, string> mDescriptionFactory;
 
-        public string Description => mDescriptionFactory(currentLevel.Value+1);
+        public string Description => mDescriptionFactory(currentLevel.Value + 1);
         // public string Description
         // {
         //     get { return mDescritptionFactory(currentLevel.Value); }
@@ -33,13 +38,13 @@ namespace ProjectSurvival
         //是否升级完成
         public bool UpgradeFinish { get; set; }
 
-        private Action<LevelUpItem,int> mOnUpgrade;
-        
+        private Action<LevelUpItem, int> mOnUpgrade;
+
         public void Upgrade()
         {
             currentLevel.Value++;
-            mOnUpgrade?.Invoke(this,currentLevel.Value);
-            if (currentLevel.Value >=MaxLevel)
+            mOnUpgrade?.Invoke(this, currentLevel.Value);
+            if (currentLevel.Value >= MaxLevel)
             {
                 UpgradeFinish = true;
             }
@@ -52,18 +57,18 @@ namespace ProjectSurvival
             return this;
         }
 
-        public LevelUpItem WithDescription(Func<int,string> descriptionFactory)
+        public LevelUpItem WithDescription(Func<int, string> descriptionFactory)
         {
             mDescriptionFactory = descriptionFactory;
             return this;
         }
 
-        public LevelUpItem OnUpgrade(Action<LevelUpItem,int> onUpgrade)
+        public LevelUpItem OnUpgrade(Action<LevelUpItem, int> onUpgrade)
         {
             mOnUpgrade += onUpgrade;
             return this;
         }
-       
+
 
         public LevelUpItem WithMaxLevel(int maxLevel)
         {
@@ -76,6 +81,27 @@ namespace ProjectSurvival
             Name = name;
             return this;
         }
+        public LevelUpItem WithIconName(string iconName)
+        {
+            IconName = iconName;
+            return this;
+        }
+        public LevelUpItem WithPairedName(string pairedName)
+        {
+            PairedName = pairedName;
+            return this;
+        }
 
+        public LevelUpItem WithPairedIconName(string pairedIconName)
+        {
+            PairedIconName = pairedIconName;
+            return this;
+        }
+
+        public LevelUpItem WithPairedDescription(string pairedDescription)
+        {
+            PairedDescription = pairedDescription;
+            return this;
+        }
     }
 }

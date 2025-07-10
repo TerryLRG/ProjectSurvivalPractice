@@ -36,7 +36,7 @@ namespace ProjectSurvival
 
 
         //是否升级完成
-        public bool UpgradeFinish { get; set; }
+        public bool UpgradeFinish => currentLevel.Value >= MaxLevel;
 
         private Action<LevelUpItem, int> mOnUpgrade;
 
@@ -44,10 +44,8 @@ namespace ProjectSurvival
         {
             currentLevel.Value++;
             mOnUpgrade?.Invoke(this, currentLevel.Value);
-            if (currentLevel.Value >= MaxLevel)
-            {
-                UpgradeFinish = true;
-            }
+            
+            LevelUpSystem.CheckAllUnlockedFInish();
         }
 
 

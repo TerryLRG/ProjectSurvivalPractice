@@ -1,5 +1,5 @@
 ﻿/****************************************************************************
- * 2025.5 GRAVEROBBER-PC
+ * 2025.7 GRAVEROBBER-PC
  ****************************************************************************/
 
 using UnityEngine;
@@ -14,7 +14,6 @@ namespace ProjectSurvival
 		[SerializeField] public UnityEngine.UI.Text coinCountText;
 		[SerializeField] public UnityEngine.UI.Button btnClose;
 		[SerializeField] public UnityEngine.UI.Button btnUpgradeTemplate;
-		[SerializeField] public UnityEngine.UI.Text InfoText;
 
 		public void Clear()
 		{
@@ -22,7 +21,6 @@ namespace ProjectSurvival
 			coinCountText = null;
 			btnClose = null;
 			btnUpgradeTemplate = null;
-			InfoText = null;
 		}
 
 		public override string ComponentName

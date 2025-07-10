@@ -20,39 +20,43 @@ namespace ProjectSurvival
         }
         protected override void OnInit()
         {
-            var coinPercentItemLv1 = AddItem(new CoinUpgradeItem()
+            AddItem(new CoinUpgradeItem()
                 .WithKey("coin_percent_LV1")
                 .WithDescription($"金币掉落概率Lv1")
-                .WithPrice(5)
+                .WithPrice(100)
                 .OnUpgrade((item) =>
                 {
-                    Global.CoinPercent.Value *= 1.1f;
+                    Global.CoinPercent.Value += 0.1f;
                     Global.Coin.Value -= item.Price;
-                }));
-            var coinPercentItemLv2 = AddItem(new CoinUpgradeItem()
-                .WithKey("coin_percent_LV2")
-                .WithDescription($"金币掉落概率Lv2")
-                .WithPrice(7)
-                .Condition((_) => coinPercentItemLv1.UpgradeFinish)
-                .OnUpgrade((item) =>
-                {
-                    Global.CoinPercent.Value *= 1.1f;
-                    Global.Coin.Value -= item.Price;
-                }));
-            //注册单个属性的升级状态变更事件，即lv1升级完成后即刻检查lv2是否可以显示
-            coinPercentItemLv1.OnItemUpgrandeChanged.Register(() => coinPercentItemLv2.OnItemUpgrandeChanged.Trigger());
-            
-            var coinPercentItemLv3 = AddItem(new CoinUpgradeItem()
-                .WithKey("coin_percent_LV3")
-                .WithDescription($"金币掉落概率Lv3")
-                .WithPrice(11)
-                .Condition((_) => coinPercentItemLv2.UpgradeFinish)
-                .OnUpgrade((item) =>
-                {
-                    Global.CoinPercent.Value *= 1.1f;
-                    Global.Coin.Value -= item.Price;
-                }));
-            coinPercentItemLv2.OnItemUpgrandeChanged.Register(() => coinPercentItemLv3.OnItemUpgrandeChanged.Trigger());
+                }))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("coin_percent_LV2")
+                    .WithDescription($"金币掉落概率Lv2")
+                    .WithPrice(1000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.CoinPercent.Value *= 0.1f;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("coin_percent_LV3")
+                    .WithDescription($"金币掉落概率Lv3")
+                    .WithPrice(2000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.CoinPercent.Value += 1.1f;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("coin_percent_LV4")
+                    .WithDescription($"金币掉落概率Lv4")
+                    .WithPrice(5000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.CoinPercent.Value += 1.1f;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                ;
 
             
             var expPercentItem = AddItem(new CoinUpgradeItem()
@@ -64,15 +68,52 @@ namespace ProjectSurvival
                     Global.ExpPercent.Value *= 1.1f;
                     Global.Coin.Value -= item.Price;
                 }));
-            var maxHpItem = AddItem(new CoinUpgradeItem()
-                .WithKey("max_Hp")
-                .WithDescription($"玩家最大生命值")
-                .WithPrice(30)
+            AddItem(new CoinUpgradeItem()
+                .WithKey("max_Hp1")
+                .WithDescription($"玩家最大生命值Lv1")
+                .WithPrice(1000)
                 .OnUpgrade((item) =>
                 {
                     Global.MaxHp.Value += 1;
                     Global.Coin.Value -= item.Price;
-                }));
+                }))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("max_Hp2")
+                    .WithDescription($"玩家最大生命值Lv2")
+                    .WithPrice(2000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.MaxHp.Value += 1;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("max_Hp3")
+                    .WithDescription($"玩家最大生命值Lv3")
+                    .WithPrice(3000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.MaxHp.Value += 1;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("max_Hp4")
+                    .WithDescription($"玩家最大生命值Lv4")
+                    .WithPrice(4000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.MaxHp.Value += 1;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                .Next(AddItem(new CoinUpgradeItem()
+                    .WithKey("max_Hp5")
+                    .WithDescription($"玩家最大生命值Lv5")
+                    .WithPrice(5000)
+                    .OnUpgrade((item) =>
+                    {
+                        Global.MaxHp.Value += 1;
+                        Global.Coin.Value -= item.Price;
+                    })))
+                ;
             //加载配置
             Load();
             

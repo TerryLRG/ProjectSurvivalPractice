@@ -12,6 +12,13 @@ namespace ProjectSurvival
 
         public static EasyEvent OnUpgradeStateChanged = new();
 
+        public static bool AllUnlockedFinish = false;
+
+        public static void CheckAllUnlockedFInish()
+        {
+            AllUnlockedFinish =Global.Interface.GetSystem<LevelUpSystem>().LevelUpItems.All(item => item.UpgradeFinish);
+        }
+
         //设置配对技能
         public Dictionary<string, string> Pairs = new Dictionary<string, string>()
         {

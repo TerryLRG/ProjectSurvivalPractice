@@ -3,7 +3,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	public partial class HurtBox : GamePlayObject
+	public partial class HitHurtBox : GamePlayObject
 	{
 		private Collider2D _collider;
 
@@ -11,12 +11,12 @@ namespace ProjectSurvival
 		{
 			_collider = GetComponent<Collider2D>();
 		}
-		public Enemy Owner;
+		public GameObject Owner;
 		void Start()
 		{
-			if (Owner==null)
+			if (!Owner)
 			{
-				Owner = transform.parent.gameObject.GetComponent<Enemy>();
+				Owner = transform.parent.gameObject;
 			}
 		}
 

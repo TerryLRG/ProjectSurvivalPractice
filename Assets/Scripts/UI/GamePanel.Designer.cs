@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:5040682a-9725-4f59-a5ad-2b9cb6af3b8d
+	// Generate Id:5097c65c-35c7-443d-986d-53ab9a58cb4a
 	public partial class GamePanel
 	{
 		public const string Name = "GamePanel";
@@ -28,6 +28,8 @@ namespace ProjectSurvival
 		public TreasurePanel TreasurePanel;
 		[SerializeField]
 		public UnlockedIconPanel UnlockedIconPanel;
+		[SerializeField]
+		public AchievementController AchievementController;
 		
 		private GamePanelData mPrivateData = null;
 		
@@ -42,6 +44,7 @@ namespace ProjectSurvival
 			ScreenFlashImage = null;
 			TreasurePanel = null;
 			UnlockedIconPanel = null;
+			AchievementController = null;
 			
 			mData = null;
 		}

@@ -1,0 +1,313 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fe68f4db83ff444889d4aea0cc3c1c, type: 3}
+  m_Name: TestLevel
+  m_EditorClassIdentifier: 
+  EnemyWaveGroups:
+  - name: "\u7B2C\u4E00\u6CE2 \u5E7D\u7075"
+    Description: 
+    EnemyWaves:
+    - name: "\u5E7D\u70751"
+      enemyPrefab: {fileID: 303690552843157630, guid: 57d9564533bcb2d4aa8d94739e48471f, type: 3}
+      generatorDuration: 0.01
+      waveSeconds: 1000
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5E7D\u70752"
+      enemyPrefab: {fileID: 303690552843157630, guid: 57d9564533bcb2d4aa8d94739e48471f, type: 3}
+      generatorDuration: 0.5
+      waveSeconds: 30
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5C0FBOSS"
+      enemyPrefab: {fileID: 5783632366390435833, guid: e7ebfb8f021ca6344aa488145fa01364, type: 3}
+      generatorDuration: 5
+      waveSeconds: 6
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5E7D\u70753"
+      enemyPrefab: {fileID: 303690552843157630, guid: 57d9564533bcb2d4aa8d94739e48471f, type: 3}
+      generatorDuration: 0.2
+      waveSeconds: 40
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5C0Fboss2"
+      enemyPrefab: {fileID: 5783632366390435833, guid: e7ebfb8f021ca6344aa488145fa01364, type: 3}
+      generatorDuration: 5
+      waveSeconds: 6
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5C0Fboss3"
+      enemyPrefab: {fileID: 5398635737881358057, guid: b709b20c33076cd44b1b7a5b4b468301, type: 3}
+      generatorDuration: 5
+      waveSeconds: 6
+      active: 1
+      speedScale: 1
+      hpScale: 1
+  - name: "\u7B2C\u4E8C\u6CE2 \u8718\u86DB"
+    Description: 
+    EnemyWaves:
+    - name: "\u8718\u86DB1"
+      enemyPrefab: {fileID: 3866825044387488091, guid: ae873527c56231941b9bad3a32140d8c, type: 3}
+      generatorDuration: 0.8
+      waveSeconds: 30
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u8718\u86DB2"
+      enemyPrefab: {fileID: 3866825044387488091, guid: ae873527c56231941b9bad3a32140d8c, type: 3}
+      generatorDuration: 0.5
+      waveSeconds: 40
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u5C0FBOSSx2"
+      enemyPrefab: {fileID: 45917201121261640, guid: d067ad846cd4c7c4f9a667db3025deba, type: 3}
+      generatorDuration: 5
+      waveSeconds: 11
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u8718\u86DB3"
+      enemyPrefab: {fileID: 3866825044387488091, guid: ae873527c56231941b9bad3a32140d8c, type: 3}
+      generatorDuration: 0.2
+      waveSeconds: 50
+      active: 1
+      speedScale: 1.5
+      hpScale: 2
+    - name: "\u5C0FBOSSx2"
+      enemyPrefab: {fileID: 745958700633782744, guid: 22a490227198d674389b2ac7d5328512, type: 3}
+      generatorDuration: 5
+      waveSeconds: 12
+      active: 1
+      speedScale: 1
+      hpScale: 1
+    - name: "\u8718\u86DB4"
+      enemyPrefab: {fileID: 3866825044387488091, guid: ae873527c56231941b9bad3a32140d8c, type: 3}
+      generatorDuration: 0.1
+      waveSeconds: 30
+      active: 1
+      speedScale: 1.5
+      hpScale: 2
+  - name: "\u7B2C\u4E09\u6CE2 \u8759\u8760"
+    Description: 
+    EnemyWaves:
+    - name: "\u8759\u87601"
+      enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
+      generatorDuration: 0.5
+      waveSeconds: 15
+      active: 1
+      speedScale: 1.25
+      hpScale: 4
+    - name: "\u8759\u87602"
+      enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
+      generatorDuration: 0.2
+      waveSeconds: 15
+      active: 1
+      speedScale: 1.25
+      hpScale: 4
+    - name: "\u8759\u87603"
+      enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
+      generatorDuration: 0.1
+      waveSeconds: 20
+      active: 1
+      speedScale: 1.5
+      hpScale: 4
+    - name: "\u8759\u87604"
+      enemyPrefab: {fileID: 7107651474650108133, guid: a6250a37cb142a14c9a88fd424c606b5, type: 3}
+      generatorDuration: 0.05
+      waveSeconds: 30
+      active: 1
+      speedScale: 1.25
+      hpScale: 4
+    - name: "\u5C0FBOSS"
+      enemyPrefab: {fileID: 342131940918275227, guid: 93c8f42bde9c743428ca3d23aaa93cd5, type: 3}
+      generatorDuration: 5
+      waveSeconds: 6
+      active: 1
+      speedScale: 1.5
+      hpScale: 4
+    - name: "\u8759\u87605"
+      enemyPrefab: {fileID: 3866825044387488091, guid: ae873527c56231941b9bad3a32140d8c, type: 3}
+      generatorDuration: 0.025
+      waveSeconds: 30
+      active: 1
+      speedScale: 1.25
+      hpScale: 4
+    - name: "\u5C0FBossx2"
+      enemyPrefab: {fileID: 7636728521080959562, guid: 053e987c191dc1047aa3f7ad2711b1e7, type: 3}
+      generatorDuration: 5
+      waveSeconds: 11
+      active: 1
+      speedScale: 2
+      hpScale: 4
+    - name: "\u5C0FBossx3"
+      enemyPrefab: {fileID: 342131940918275227, guid: 93c8f42bde9c743428ca3d23aaa93cd5, type: 3}
+      generatorDuration: 5
+      waveSeconds: 16
+      active: 1
+      speedScale: 2
+      hpScale: 5
+  - name: "\u7B2C\u56DB\u6CE2 \u72EC\u773C\u602A"
+    Description: 
+    EnemyWaves:
+    - name: "\u72EC\u773C\u602A1"
+      enemyPrefab: {fileID: 5551119524335620431, guid: a07e705b7b0fee049a09a0735c997986, type: 3}
+      generatorDuration: 0.1
+      waveSeconds: 20
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u72EC\u773C\u602A2"
+      enemyPrefab: {fileID: 5551119524335620431, guid: a07e705b7b0fee049a09a0735c997986, type: 3}
+      generatorDuration: 0.05
+      waveSeconds: 30
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u5C0FBOSS"
+      enemyPrefab: {fileID: 8723393034964366942, guid: df4edcde8f111934abad2d648374bbc4, type: 3}
+      generatorDuration: 5
+      waveSeconds: 6
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u72EC\u773C\u602A3"
+      enemyPrefab: {fileID: 5551119524335620431, guid: a07e705b7b0fee049a09a0735c997986, type: 3}
+      generatorDuration: 0.025
+      waveSeconds: 40
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u5C0FBossx2"
+      enemyPrefab: {fileID: 8723393034964366942, guid: df4edcde8f111934abad2d648374bbc4, type: 3}
+      generatorDuration: 5
+      waveSeconds: 11
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u72EC\u773C\u602A"
+      enemyPrefab: {fileID: 5551119524335620431, guid: a07e705b7b0fee049a09a0735c997986, type: 3}
+      generatorDuration: 0.0125
+      waveSeconds: 40
+      active: 1
+      speedScale: 2
+      hpScale: 5
+    - name: "\u5C0FBossx3"
+      enemyPrefab: {fileID: 3793798045707236588, guid: 540b4765892050f44aa4c2c7d858423a, type: 3}
+      generatorDuration: 5
+      waveSeconds: 16
+      active: 1
+      speedScale: 2
+      hpScale: 5
+  - name: "\u7B2C\u4E94\u6CE2 \u5976\u916A"
+    Description: 
+    EnemyWaves:
+    - name: "\u5976\u916A1"
+      enemyPrefab: {fileID: 8833402276419596762, guid: 232fdeb4f12bc6a43a793ce6bcf9606d, type: 3}
+      generatorDuration: 0.1
+      waveSeconds: 30
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5976\u916A2"
+      enemyPrefab: {fileID: 8833402276419596762, guid: 232fdeb4f12bc6a43a793ce6bcf9606d, type: 3}
+      generatorDuration: 0.05
+      waveSeconds: 30
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5976\u916A3"
+      enemyPrefab: {fileID: 8833402276419596762, guid: 232fdeb4f12bc6a43a793ce6bcf9606d, type: 3}
+      generatorDuration: 0.025
+      waveSeconds: 30
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5C0FBoss"
+      enemyPrefab: {fileID: 4625873778200579752, guid: a42172d6cb38c934cb83320d3f2f0b7c, type: 3}
+      generatorDuration: 10
+      waveSeconds: 11
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5976\u916A4"
+      enemyPrefab: {fileID: 8833402276419596762, guid: 232fdeb4f12bc6a43a793ce6bcf9606d, type: 3}
+      generatorDuration: 0.0125
+      waveSeconds: 40
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5976\u916A5"
+      enemyPrefab: {fileID: 8833402276419596762, guid: 232fdeb4f12bc6a43a793ce6bcf9606d, type: 3}
+      generatorDuration: 0.01
+      waveSeconds: 50
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5C0FBossx3"
+      enemyPrefab: {fileID: 4710250962938242529, guid: 2a895f18f85d1204ea72bcd2321adfd7, type: 3}
+      generatorDuration: 15
+      waveSeconds: 46
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+  - name: "\u7B2C\u516D\u6CE2 \u6CD5\u5E08"
+    Description: 
+    EnemyWaves:
+    - name: "\u6CD5\u5E081"
+      enemyPrefab: {fileID: 6623424606616994191, guid: d90348f72a5bd964ea7c4a25f7bd6eef, type: 3}
+      generatorDuration: 0.05
+      waveSeconds: 30
+      active: 1
+      speedScale: 3
+      hpScale: 6
+    - name: "\u6CD5\u5E082"
+      enemyPrefab: {fileID: 6623424606616994191, guid: d90348f72a5bd964ea7c4a25f7bd6eef, type: 3}
+      generatorDuration: 0.025
+      waveSeconds: 40
+      active: 1
+      speedScale: 3
+      hpScale: 6
+    - name: "\u5C0FBoss"
+      enemyPrefab: {fileID: 8356091750593953914, guid: 411bf00e7abcd3e45a98fc5be88972ab, type: 3}
+      generatorDuration: 10
+      waveSeconds: 11
+      active: 1
+      speedScale: 3
+      hpScale: 6
+    - name: "\u6CD5\u5E083"
+      enemyPrefab: {fileID: 6623424606616994191, guid: d90348f72a5bd964ea7c4a25f7bd6eef, type: 3}
+      generatorDuration: 0.01
+      waveSeconds: 60
+      active: 1
+      speedScale: 3
+      hpScale: 6
+    - name: "\u6CD5\u5E084"
+      enemyPrefab: {fileID: 6623424606616994191, guid: d90348f72a5bd964ea7c4a25f7bd6eef, type: 3}
+      generatorDuration: 0.01
+      waveSeconds: 60
+      active: 1
+      speedScale: 2.5
+      hpScale: 6
+    - name: "\u5C0FBossx3"
+      enemyPrefab: {fileID: 5025933540301561714, guid: cd0f18083a919b24abee17eb6334cdb4, type: 3}
+      generatorDuration: 15
+      waveSeconds: 46
+      active: 1
+      speedScale: 2.5
+      hpScale: 6

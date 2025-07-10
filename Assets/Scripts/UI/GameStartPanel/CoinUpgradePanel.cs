@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using QAssetBundle;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -24,7 +25,7 @@ namespace ProjectSurvival
                 var item = btnUpgradeTemplate.InstantiateWithParent(this.CoinUpgradeItremRoot);
                 var coinCache = coinUpgradeItem;
                 item.transform.Find("btnText").GetComponent<Text>().text =
-                    $"{coinCache.Description} {coinCache.Price}金币——动态生成";
+                    $"{coinCache.Description} {coinCache.Price}金币";
                 //注册升级状态变更事件,如果满足条件则显示，不满足则隐藏
                 coinCache.OnItemUpgrandeChanged.Register(() =>
                 {
@@ -61,6 +62,7 @@ namespace ProjectSurvival
 
                 item.GetComponent<Button>().onClick.AddListener(() =>
                 {
+                    AudioKit.PlaySound(Sfx.ButtonClick);
                     coinCache.Upgrade();
                     AudioKit.PlaySound("AbilityLevelUp");
                 });
@@ -69,7 +71,11 @@ namespace ProjectSurvival
             Global.Coin.RegisterWithInitValue((CoinCOunt) => { coinCountText.text = $"金币：{CoinCOunt}"; })
                 .UnRegisterWhenGameObjectDestroyed(gameObject);
 
-            btnClose.onClick.AddListener(() => { this.Hide(); });
+            btnClose.onClick.AddListener(() =>
+            {
+                AudioKit.PlaySound(Sfx.ButtonClick);
+                this.Hide();
+            });
         }
 
         protected override void OnBeforeDestroy()

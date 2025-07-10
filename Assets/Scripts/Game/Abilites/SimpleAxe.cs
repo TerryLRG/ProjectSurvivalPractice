@@ -24,7 +24,7 @@ namespace ProjectSurvival
                         _rigidbody.velocity = new Vector2(randomX, randomY);
                         self.OnTriggerEnter2DEvent(other =>
                         {
-                            var hurtBox = other.GetComponent<HurtBox>();
+                            var hurtBox = other.GetComponent<HitHurtBox>();
                             if (hurtBox)
                             {
                                 if (hurtBox.Owner.CompareTag("Enemy"))

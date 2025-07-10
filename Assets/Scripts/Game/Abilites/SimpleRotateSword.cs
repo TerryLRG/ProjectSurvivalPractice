@@ -24,7 +24,7 @@ namespace ProjectSurvival
                     var selfCatch = self;
                     selfCatch.OnTriggerEnter2DEvent((other) =>
                     {
-                        var hurtBox = other.GetComponent<HurtBox>();
+                        var hurtBox = other.GetComponent<HitHurtBox>();
                         if (hurtBox)
                         {
                             if (hurtBox.Owner.CompareTag("Enemy"))
@@ -32,7 +32,7 @@ namespace ProjectSurvival
                                 //hurtBox.Owner.Hurt(Global.SimpleRotateSwordDamage.Value);
                                 var damageTime = Global.SuperRotateSword.Value ? Random.Range(2, 3) + 1 : 1;
                                 DamageSystem.CalculateDamage(Global.SimpleRotateSwordDamage.Value * damageTime,
-                                    hurtBox.Owner);
+                                    hurtBox.Owner.GetComponent<Enemy>());
                                 if (Random.Range(0, 1f) < 0.5f)
                                 {
                                     other.attachedRigidbody.velocity =

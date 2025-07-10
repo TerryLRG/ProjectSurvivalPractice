@@ -5,7 +5,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	// Generate Id:f3102060-d927-4a08-b26e-5f4eafb9d733
+	// Generate Id:056aca8e-42be-4cd7-9b39-5ff35ba41e8c
 	public partial class GameStartPanel
 	{
 		public const string Name = "GameStartPanel";
@@ -13,17 +13,23 @@ namespace ProjectSurvival
 		[SerializeField]
 		public UnityEngine.UI.Button btnCoinUpgrade;
 		[SerializeField]
+		public UnityEngine.UI.Button btnAchievement;
+		[SerializeField]
 		public UnityEngine.UI.Button btnGameStart;
 		[SerializeField]
 		public CoinUpgradePanel CoinUpgradePanel;
+		[SerializeField]
+		public AchievementPanel AchievementPanel;
 		
 		private GameStartPanelData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
 			btnCoinUpgrade = null;
+			btnAchievement = null;
 			btnGameStart = null;
 			CoinUpgradePanel = null;
+			AchievementPanel = null;
 			
 			mData = null;
 		}

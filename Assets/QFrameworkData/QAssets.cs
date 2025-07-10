@@ -40,8 +40,10 @@ namespace QAssetBundle
     {
         public const string BundleName = "sfx";
         public const string AbilityLevelUp = "AbilityLevelUp";
+        public const string Achievement = "Achievement";
         public const string Ball = "Ball";
         public const string Bomb = "Bomb";
+        public const string ButtonClick = "ButtonClick";
         public const string Coin = "Coin";
         public const string Die = "Die";
         public const string Enemy_die = "Enemy_die";

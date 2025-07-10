@@ -157,7 +157,7 @@ namespace ProjectSurvival
         public static void AutoInitialize()
         {
             //ResKit.Init();
-            //UIKit.Root.SetResolution(1920, 1080, 1);
+            UIKit.Root.SetResolution(1920, 1080, 1);
 
             AudioKit.PlaySoundMode = AudioKit.PlaySoundModes.IgnoreSameSoundInSoundFrames;
             //先读取数据
@@ -212,7 +212,7 @@ namespace ProjectSurvival
 
             //生成hp
             randomValue = Random.Range(0, 1f);
-            if (randomValue <= 0.1f)
+            if (randomValue <= 0.1f&& !Object.FindObjectOfType<MyHp>())
             {
                 GeneratePowerUpManager.Instance.MyHp.Instantiate()
                     .Position(parent.position)
@@ -235,7 +235,7 @@ namespace ProjectSurvival
 
             //生成拾取经验道具
             randomValue = Random.Range(0, 1f);
-            if (randomValue <= 0.1f)
+            if (randomValue <= 0.1f&& !Object.FindObjectOfType<PickAllExp>())
             {
                 GeneratePowerUpManager.Instance.PickAllExp.Instantiate()
                     .Position(parent.position)
@@ -246,9 +246,10 @@ namespace ProjectSurvival
 
         protected override void Init()
         {
-            this.RegisterSystem(new CoinUpgradeSystem());
-            this.RegisterSystem(new SaveSystem());
+            RegisterSystem(new SaveSystem());
+            RegisterSystem(new CoinUpgradeSystem());
             RegisterSystem(new LevelUpSystem());
+            RegisterSystem(new AchievementSystem());
         }
     }
 }

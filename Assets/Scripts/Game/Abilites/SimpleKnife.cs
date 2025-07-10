@@ -83,12 +83,12 @@ namespace ProjectSurvival
 
         private static Enemy GetEnemy(GameObject gameObject)
         {
-            var hurtBox = gameObject.GetComponent<HurtBox>();
+            var hurtBox = gameObject.GetComponent<HitHurtBox>();
             if (hurtBox)
             {
                 if (hurtBox.Owner.CompareTag("Enemy"))
                 {
-                    return hurtBox.Owner;
+                    return hurtBox.Owner.GetComponent<Enemy>();
                 }
             }
 

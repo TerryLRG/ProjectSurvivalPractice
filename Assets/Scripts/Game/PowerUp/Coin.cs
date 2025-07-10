@@ -4,7 +4,7 @@ using QFramework;
 
 namespace ProjectSurvival
 {
-	public partial class Coin : GamePlayObject
+	public partial class Coin : PowerUp
 	{
 		private Collider2D _collider;
 
@@ -19,13 +19,17 @@ namespace ProjectSurvival
 			{
 				if (other.GetComponent<CollectableArea>())
 				{
-					AudioKit.PlaySound("Coin");
-					Global.Coin.Value++;
-					gameObject.DestroySelfGracefully();
+					FlyToPlayer = true;
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
 
 		protected override Collider2D Collider => _collider;
+		protected override void Execute()
+		{
+			AudioKit.PlaySound("Coin");
+			Global.Coin.Value++;
+			gameObject.DestroySelfGracefully();
+		}
 	}
 }

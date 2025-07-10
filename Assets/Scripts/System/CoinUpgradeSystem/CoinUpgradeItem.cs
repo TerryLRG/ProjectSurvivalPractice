@@ -16,6 +16,13 @@ namespace ProjectSurvival
         public bool UpgradeFinish { get; set; }
 
         public EasyEvent OnItemUpgrandeChanged = new EasyEvent();
+        private CoinUpgradeItem _next = null;
+        public CoinUpgradeItem Next(CoinUpgradeItem next)
+        {
+            _next = next;
+            _next.Condition(_ => UpgradeFinish);
+            return _next;
+        }
         
 
         //用金币升级属性
@@ -26,9 +33,14 @@ namespace ProjectSurvival
             //触发金币升级系统的升级状态事件，用于保存升级状态到本地
             CoinUpgradeSystem.OnUpgradeStateChanged.Trigger();
             //触发金币升级属性的状态事件，用于更新是否显示
-            OnItemUpgrandeChanged.Trigger();
+            TriggerOnChanged();
         }
 
+        public void TriggerOnChanged()
+        {
+            OnItemUpgrandeChanged.Trigger();
+            _next?.TriggerOnChanged();
+        }
         private Action<CoinUpgradeItem> mOnUpgrade;
 
         public CoinUpgradeItem WithKey(string key)

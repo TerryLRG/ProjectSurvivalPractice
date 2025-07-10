@@ -28,10 +28,10 @@ namespace ProjectSurvival
         {
             hurtBox.OnTriggerEnter2DEvent(collider2D =>
                 {
-                    var hitbox = collider2D.GetComponent<HitBox>();
+                    var hitbox = collider2D.GetComponent<HitHurtBox>();
                     if (hitbox)
                     {
-                        if (hitbox.ParentObject.CompareTag("Enemy"))
+                        if (hitbox.Owner.CompareTag("Enemy"))
                         {
                             Global.Hp.Value--;
                             if (Global.Hp.Value <= 0)

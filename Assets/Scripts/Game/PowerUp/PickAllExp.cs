@@ -6,7 +6,7 @@ namespace ProjectSurvival
 {
     public partial class PickAllExp : GamePlayObject
     {
-        [SerializeField] private float moveSpeed = 5f;
+        [SerializeField] private float moveSpeed = 10f;
 
         private Collider2D _collider;
 
@@ -29,6 +29,18 @@ namespace ProjectSurvival
                             exp.transform.Translate(direction * Time.deltaTime * moveSpeed);
                         }
                     }).UnRegisterWhenGameObjectDestroyed(exp.gameObject);
+                }
+                var coins = Transform.FindObjectsByType<Coin>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+                foreach (var coin in coins)
+                {
+                    ActionKit.OnUpdate.Register(() =>
+                    {
+                        if (Player.Instance)
+                        {
+                            var direction = (Player.Instance.transform.position - coin.transform.position).normalized;
+                            coin.transform.Translate(direction * Time.deltaTime * moveSpeed);
+                        }
+                    }).UnRegisterWhenGameObjectDestroyed(coin.gameObject);
                 }
 
                 AudioKit.PlaySound("GetAllExp");

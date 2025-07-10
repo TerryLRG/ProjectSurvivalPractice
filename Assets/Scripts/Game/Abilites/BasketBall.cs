@@ -18,12 +18,12 @@ namespace ProjectSurvival
             SelfRigidbody2D.velocity = direction;
             hurtBox.OnTriggerEnter2DEvent(other =>
             {
-                var enemyHurtBox = other.gameObject.GetComponent<HurtBox>();
+                var enemyHurtBox = other.gameObject.GetComponent<HitHurtBox>();
                 if (enemyHurtBox)
                 {
                     if (enemyHurtBox.Owner.CompareTag("Enemy"))
                     {
-                        enemyHurtBox.Owner.Hurt(Global.SimpleBasketBallDamage.Value);
+                        enemyHurtBox.Owner.GetComponent<Enemy>().Hurt(Global.SimpleBasketBallDamage.Value);
                         if (Random.Range(0f, 1.0f) > 0.5f)
                         {
                             other.attachedRigidbody.velocity = other.NormalizedDirection2DFrom(this) * 5 +
@@ -74,13 +74,13 @@ namespace ProjectSurvival
 
             AudioKit.PlaySound(Sfx.Ball);
             //判断是否是enemy
-            var hurtBox = other.gameObject.GetComponent<HurtBox>();
+            var hurtBox = other.gameObject.GetComponent<HitHurtBox>();
             if (hurtBox)
             {
                 if (hurtBox.Owner.CompareTag("Enemy"))
                 {
                     var damageTime = Global.SuperBasketBall.Value ? Random.Range(2, 3) + 1 : 1;
-                    DamageSystem.CalculateDamage(Global.SimpleBombDamage.Value*damageTime, hurtBox.Owner);
+                    DamageSystem.CalculateDamage(Global.SimpleBombDamage.Value*damageTime, hurtBox.Owner.GetComponent<Enemy>());
                     //hurtBox.Owner.Hurt(Global.SimpleBasketBallDamage.Value);
                 }
             }

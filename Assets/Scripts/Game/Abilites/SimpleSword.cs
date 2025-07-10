@@ -41,13 +41,13 @@ namespace ProjectSurvival
                             var selfCatch = self;
                             selfCatch.OnTriggerEnter2DEvent(other =>
                             {
-                                var hurtBox = other.GetComponent<HurtBox>();
+                                var hurtBox = other.GetComponent<HitHurtBox>();
                                 if (hurtBox)
                                 {
                                     if (hurtBox.Owner.CompareTag("Enemy"))
                                     {
                                         //hurtBox.Owner.Hurt(Global.AbilityDamage.Value);
-                                        DamageSystem.CalculateDamage(Global.AbilityDamage.Value*damageTime,hurtBox.Owner);
+                                        DamageSystem.CalculateDamage(Global.AbilityDamage.Value*damageTime,hurtBox.Owner.GetComponent<Enemy>());
                                     }
                                 }
                             }).UnRegisterWhenGameObjectDestroyed(gameObject);

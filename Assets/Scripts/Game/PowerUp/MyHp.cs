@@ -1,9 +1,10 @@
 using UnityEngine;
 using QFramework;
+using NotImplementedException = System.NotImplementedException;
 
 namespace ProjectSurvival
 {
-	public partial class MyHp : GamePlayObject
+	public partial class MyHp : PowerUp
 	{
 		private Collider2D _collider;
 
@@ -23,14 +24,18 @@ namespace ProjectSurvival
 					}
 					else
 					{
-						AudioKit.PlaySound("HP");
-						Global.Hp.Value++;
-						gameObject.DestroySelfGracefully();	
+						FlyToPlayer = true;
 					}
 				}
 			}).UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
 
 		protected override Collider2D Collider => _collider;
+		protected override void Execute()
+		{
+			AudioKit.PlaySound("HP");
+			Global.Hp.Value++;
+			gameObject.DestroySelfGracefully();	
+		}
 	}
 }

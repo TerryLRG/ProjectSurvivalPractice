@@ -1,3 +1,4 @@
+using QAssetBundle;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -17,13 +18,23 @@ namespace ProjectSurvival
             // please add init code here
 
             //点金币升级后显示金币升级系统面板
-            btnCoinUpgrade.onClick.AddListener((() => { CoinUpgradePanel.gameObject.SetActive(true); }));
+            btnCoinUpgrade.onClick.AddListener((() =>
+            {
+                AudioKit.PlaySound(Sfx.ButtonClick);
+                CoinUpgradePanel.gameObject.SetActive(true);
+            }));
            
             //开始游戏
             btnGameStart.onClick.AddListener(() =>
             {
+                AudioKit.PlaySound(Sfx.ButtonClick);
                 CloseSelf();
                 SceneManager.LoadScene("GameScene");
+            });
+            btnAchievement.onClick.AddListener(() =>
+            {
+                AudioKit.PlaySound(Sfx.ButtonClick);
+                AchievementPanel.Show();
             });
             
         }

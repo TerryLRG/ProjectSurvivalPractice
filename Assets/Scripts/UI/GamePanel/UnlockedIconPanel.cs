@@ -18,11 +18,18 @@ namespace ProjectSurvival
 		private Dictionary<string, QFramework.Tuple<LevelUpItem, Image>> _unlockedKeys = new(); 
 
 		private ResLoader _resLoader = ResLoader.Allocate();
-		private LevelUpSystem _lvSystem; 
+		private LevelUpSystem _lvSystem;
+		private SpriteAtlas _iconAtlas;
 		private void Awake()
 		{
+			
 			UnlockedIconTemp.Hide();
-			var iconAtlas = _resLoader.LoadSync<SpriteAtlas>("Icon");
+			_resLoader.Add2Load<SpriteAtlas>("Icon");
+			_resLoader.LoadAsync(() =>
+			{
+				_iconAtlas= _resLoader.LoadSync<SpriteAtlas>("Icon");
+			});
+			//var iconAtlas = _resLoader.LoadSync<SpriteAtlas>("Icon");
 			_lvSystem = this.GetSystem<LevelUpSystem>();
 			
 			foreach (var levelUpItem in _lvSystem.LevelUpItems)
@@ -41,7 +48,7 @@ namespace ProjectSurvival
 							UnlockedIconTemp.InstantiateWithParent(UnlockedRoot)
 								.Self(self =>
 								{
-									self.sprite = iconAtlas.GetSprite(itemCatch.IconName);
+									self.sprite = _iconAtlas.GetSprite(itemCatch.IconName);
 									_unlockedKeys.Add(itemCatch.Key,new QFramework.Tuple<LevelUpItem, Image>(itemCatch,self));
 								})
 								.Show();
@@ -65,7 +72,7 @@ namespace ProjectSurvival
 					if (_unlockedKeys.ContainsKey(currentItemKey))
 					{
 						var item = _unlockedKeys[currentItemKey].Item1;
-						var sprite = iconAtlas.GetSprite(item.PairedIconName);
+						var sprite = _iconAtlas.GetSprite(item.PairedIconName);
 						_unlockedKeys[currentItemKey].Item2.sprite = sprite;
 					}
 				}
@@ -79,7 +86,7 @@ namespace ProjectSurvival
 					if (_unlockedKeys.ContainsKey(currentItemKey))
 					{
 						var item = _unlockedKeys[currentItemKey].Item1;
-						var sprite = iconAtlas.GetSprite(item.PairedIconName);
+						var sprite = _iconAtlas.GetSprite(item.PairedIconName);
 						_unlockedKeys[currentItemKey].Item2.sprite = sprite;
 					}
 				}
@@ -93,7 +100,7 @@ namespace ProjectSurvival
 					if (_unlockedKeys.ContainsKey(currentItemKey))
 					{
 						var item = _unlockedKeys[currentItemKey].Item1;
-						var sprite = iconAtlas.GetSprite(item.PairedIconName);
+						var sprite = _iconAtlas.GetSprite(item.PairedIconName);
 						_unlockedKeys[currentItemKey].Item2.sprite = sprite;
 					}
 				}
@@ -107,7 +114,7 @@ namespace ProjectSurvival
 					if (_unlockedKeys.ContainsKey(currentItemKey))
 					{
 						var item = _unlockedKeys[currentItemKey].Item1;
-						var sprite = iconAtlas.GetSprite(item.PairedIconName);
+						var sprite = _iconAtlas.GetSprite(item.PairedIconName);
 						_unlockedKeys[currentItemKey].Item2.sprite = sprite;
 					}
 				}
@@ -121,7 +128,7 @@ namespace ProjectSurvival
 					if (_unlockedKeys.ContainsKey(currentItemKey))
 					{
 						var item = _unlockedKeys[currentItemKey].Item1;
-						var sprite = iconAtlas.GetSprite(item.PairedIconName);
+						var sprite = _iconAtlas.GetSprite(item.PairedIconName);
 						_unlockedKeys[currentItemKey].Item2.sprite = sprite;
 					}
 				}

@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 698065866
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 6e6e5b8542d434a6cc8c74b878137556
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 6e6e5b8542d434a6cc8c74b878137556
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/HP.wav
+Dependencies: []

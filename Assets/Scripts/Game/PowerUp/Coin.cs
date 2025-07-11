@@ -1,4 +1,5 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
 
@@ -27,7 +28,7 @@ namespace ProjectSurvival
 		protected override Collider2D Collider => _collider;
 		protected override void Execute()
 		{
-			AudioKit.PlaySound("Coin");
+			AudioKit.PlaySound(Coin_wav.Coin);
 			Global.Coin.Value++;
 			gameObject.DestroySelfGracefully();
 		}

@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2343172697
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: cfb495fd37e25c6d46f78d4708b1eaa9
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: cfb495fd37e25c6d46f78d4708b1eaa9
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/GamePass.wav
+Dependencies: []

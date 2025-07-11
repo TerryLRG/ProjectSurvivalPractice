@@ -1,4 +1,5 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
 
@@ -26,7 +27,7 @@ namespace ProjectSurvival
         }
         protected override void Execute()
         {
-            AudioKit.PlaySound("Exp");
+            AudioKit.PlaySound(Exp_wav.Exp);
             Global.Experience.Value++;
             gameObject.DestroySelfGracefully();
         }

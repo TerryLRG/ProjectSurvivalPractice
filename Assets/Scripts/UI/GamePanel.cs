@@ -1,4 +1,5 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -26,7 +27,7 @@ namespace ProjectSurvival
             {
                 LevelUpPanel.Show();
                 Time.timeScale = 0;
-                AudioKit.PlaySound("LevelUp");
+                AudioKit.PlaySound(Levelup_ogg.LevelUp);
             }).UnRegisterWhenGameObjectDestroyed(gameObject);
             
             

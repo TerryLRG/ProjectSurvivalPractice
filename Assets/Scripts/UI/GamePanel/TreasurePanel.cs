@@ -16,7 +16,6 @@ namespace ProjectSurvival
     public partial class TreasurePanel : UIElement, IController
     {
         ResLoader _resLoader = ResLoader.Allocate();
-
         private void Start()
         {
             BtnConfirm.onClick.AddListener(() =>
@@ -55,8 +54,12 @@ namespace ProjectSurvival
                 }
                 
                 levelUpSystem.PairedProperties[item.Key].Value = true;
-                
-                Icon.sprite = _resLoader.LoadSync<SpriteAtlas>("Icon").GetSprite(item.PairedIconName);
+                _resLoader.Add2Load<SpriteAtlas>("Icon");
+                _resLoader.LoadAsync(() =>
+                {
+                    Icon.sprite = _resLoader.LoadSync<SpriteAtlas>("Icon").GetSprite(item.PairedIconName);
+                });
+                //Icon.sprite = _resLoader.LoadSync<SpriteAtlas>("Icon").GetSprite(item.PairedIconName);
                 Icon.Show();
             }
             else
@@ -78,7 +81,7 @@ namespace ProjectSurvival
                     if (Global.Hp.Value < Global.MaxHp.Value)
                     {
                         Content.text = "恢复1血量";
-                        AudioKit.PlaySound(QAssetBundle.Sfx.HP);
+                        AudioKit.PlaySound(QAssetBundle.Hp_wav.HP);
                         Global.Hp.Value++;
                         Icon.Hide();
                         return;

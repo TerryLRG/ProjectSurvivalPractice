@@ -11,6 +11,51 @@
 namespace QAssetBundle
 {
     
+    public class Abilitylevelup_wav
+    {
+        public const string BundleName = "abilitylevelup_wav";
+        public const string AbilityLevelUp = "AbilityLevelUp";
+    }
+    public class Achievement_wav
+    {
+        public const string BundleName = "achievement_wav";
+        public const string Achievement = "Achievement";
+    }
+    public class Ball_wav
+    {
+        public const string BundleName = "ball_wav";
+        public const string Ball = "Ball";
+    }
+    public class Bomb_wav
+    {
+        public const string BundleName = "bomb_wav";
+        public const string Bomb = "Bomb";
+    }
+    public class Buttonclick_wav
+    {
+        public const string BundleName = "buttonclick_wav";
+        public const string ButtonClick = "ButtonClick";
+    }
+    public class Coin_wav
+    {
+        public const string BundleName = "coin_wav";
+        public const string Coin = "Coin";
+    }
+    public class Die_wav
+    {
+        public const string BundleName = "die_wav";
+        public const string Die = "Die";
+    }
+    public class Enemy_die_mp3
+    {
+        public const string BundleName = "enemy_die_mp3";
+        public const string Enemy_die = "Enemy_die";
+    }
+    public class Exp_wav
+    {
+        public const string BundleName = "exp_wav";
+        public const string Exp = "Exp";
+    }
     public class Gameoverpaneltest_prefab
     {
         public const string BundleName = "gameoverpaneltest_prefab";
@@ -20,6 +65,11 @@ namespace QAssetBundle
     {
         public const string BundleName = "gamepanel_prefab";
         public const string GamePanel = "GamePanel";
+    }
+    public class Gamepass_wav
+    {
+        public const string BundleName = "gamepass_wav";
+        public const string GamePass = "GamePass";
     }
     public class Gamepasspanel_prefab
     {
@@ -31,31 +81,49 @@ namespace QAssetBundle
         public const string BundleName = "gamestartpanel_prefab";
         public const string GameStartPanel = "GameStartPanel";
     }
+    public class Getallexp_wav
+    {
+        public const string BundleName = "getallexp_wav";
+        public const string GetAllExp = "GetAllExp";
+    }
+    public class Hit_wav
+    {
+        public const string BundleName = "hit_wav";
+        public const string HIt = "HIt";
+    }
+    public class Hp_wav
+    {
+        public const string BundleName = "hp_wav";
+        public const string HP = "HP";
+    }
+    public class Hurt_wav
+    {
+        public const string BundleName = "hurt_wav";
+        public const string Hurt = "Hurt";
+    }
     public class Icon_spriteatlas
     {
         public const string BundleName = "icon_spriteatlas";
         public const string Icon = "Icon";
     }
-    public class Sfx
+    public class Knife_wav
     {
-        public const string BundleName = "sfx";
-        public const string AbilityLevelUp = "AbilityLevelUp";
-        public const string Achievement = "Achievement";
-        public const string Ball = "Ball";
-        public const string Bomb = "Bomb";
-        public const string ButtonClick = "ButtonClick";
-        public const string Coin = "Coin";
-        public const string Die = "Die";
-        public const string Enemy_die = "Enemy_die";
-        public const string Exp = "Exp";
-        public const string GamePass = "GamePass";
-        public const string GetAllExp = "GetAllExp";
-        public const string HIt = "HIt";
-        public const string HP = "HP";
-        public const string Hurt = "Hurt";
+        public const string BundleName = "knife_wav";
         public const string Knife = "Knife";
+    }
+    public class Levelup_ogg
+    {
+        public const string BundleName = "levelup_ogg";
         public const string LevelUp = "LevelUp";
+    }
+    public class Treasure_chest_wav
+    {
+        public const string BundleName = "treasure_chest_wav";
         public const string Treasure_chest = "Treasure_chest";
+    }
+    public class Walk_wav
+    {
+        public const string BundleName = "walk_wav";
         public const string Walk = "Walk";
     }
 }

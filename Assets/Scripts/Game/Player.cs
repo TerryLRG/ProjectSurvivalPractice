@@ -43,11 +43,11 @@ namespace ProjectSurvival
 
                                 UIKit.OpenPanel<GameOverPanelTest>();
                                 gameObject.DestroySelfGracefully();
-                                AudioKit.PlaySound("Die");
+                                AudioKit.PlaySound(Die_wav.Die);
                             }
                             else
                             {
-                                AudioKit.PlaySound("Hurt");
+                                AudioKit.PlaySound(Hurt_wav.Hurt);
                             }
                         }
                     }
@@ -84,7 +84,7 @@ namespace ProjectSurvival
             {
                 if (_walkSfx==null)
                 {
-                    _walkSfx = AudioKit.PlaySound(Sfx.Walk,true);
+                    _walkSfx = AudioKit.PlaySound(Walk_wav.Walk,true);
                 } 
                 if (_isFaceLeft)
                 {

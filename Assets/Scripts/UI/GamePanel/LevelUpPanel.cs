@@ -34,7 +34,7 @@ namespace ProjectSurvival
                             itemCatch.Upgrade();
                             AudioKit.PlaySound("AbilityLevelUp");
                             Time.timeScale = 1f;
-                            Hide();
+                            this.Hide();
                         });
                         itemCatch.currentLevel.RegisterWithInitValue(lv =>
                         {

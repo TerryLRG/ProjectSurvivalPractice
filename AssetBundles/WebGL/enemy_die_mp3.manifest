@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2143230174
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 341a9a411a480d7d954566ddeef1c383
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 341a9a411a480d7d954566ddeef1c383
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/Enemy_die.mp3
+Dependencies: []

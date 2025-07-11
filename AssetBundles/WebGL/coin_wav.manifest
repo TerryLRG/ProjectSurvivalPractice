@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2091534920
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: e699b3b4c0af754830d5c8934bc2007f
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: e699b3b4c0af754830d5c8934bc2007f
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/Coin.wav
+Dependencies: []

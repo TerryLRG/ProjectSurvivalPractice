@@ -1,22 +1,73 @@
 ManifestFileVersion: 0
-CRC: 3496841777
+CRC: 1136588057
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
-      Name: gameoverpaneltest_prefab_78fb151a6c93136676738fd37f59e01d
+      Name: gameoverpaneltest_prefab_0e113a8ec2f582918cca2b3d453b47f6
       Dependencies: {}
     Info_1:
-      Name: gamepasspanel_prefab_99307e0360069ed0a94b0117bf9f841d
+      Name: gamepasspanel_prefab_8ab6e81c43c5cbc8cd31dba1fc2fdc56
       Dependencies: {}
     Info_2:
-      Name: gamepanel_prefab_834b85225bafd05e3f4652505ce1555f
+      Name: gamepanel_prefab_fbd06ecfe20858c621bd101a33d0a97b
       Dependencies: {}
     Info_3:
-      Name: gamestartpanel_prefab_029a71428842bd37bb0554f0ae54b16c
+      Name: gamestartpanel_prefab_1583788373f80fadc87ec26a78a05a60
       Dependencies: {}
     Info_4:
-      Name: sfx_d83726399ef2ec218839d022ca4b76d3
+      Name: icon_spriteatlas_29569fb837130603c13efe8147acfff6
       Dependencies: {}
     Info_5:
-      Name: icon_spriteatlas_29569fb837130603c13efe8147acfff6
+      Name: abilitylevelup_wav_8257e9bb507078a2482e5aab0f0f0d32
+      Dependencies: {}
+    Info_6:
+      Name: achievement_wav_508623fb6d8073d10a3adde0171b7343
+      Dependencies: {}
+    Info_7:
+      Name: ball_wav_1e4c5bdae5fffcf46d026fb4e22f3737
+      Dependencies: {}
+    Info_8:
+      Name: bomb_wav_7a607585d383f449b2532d0a9eba3175
+      Dependencies: {}
+    Info_9:
+      Name: buttonclick_wav_483fccef7af734ffa8ca7c37499a5610
+      Dependencies: {}
+    Info_10:
+      Name: coin_wav_e699b3b4c0af754830d5c8934bc2007f
+      Dependencies: {}
+    Info_11:
+      Name: die_wav_2cb02712418130efc156b0b2afee1dd8
+      Dependencies: {}
+    Info_12:
+      Name: enemy_die_mp3_341a9a411a480d7d954566ddeef1c383
+      Dependencies: {}
+    Info_13:
+      Name: exp_wav_394ecb5b65756d31e72a8ec2aa0838ce
+      Dependencies: {}
+    Info_14:
+      Name: gamepass_wav_cfb495fd37e25c6d46f78d4708b1eaa9
+      Dependencies: {}
+    Info_15:
+      Name: getallexp_wav_cc19a5b2a2a5409bb32e278434478690
+      Dependencies: {}
+    Info_16:
+      Name: hit_wav_18c09c61ff291136cb235079f22d0f96
+      Dependencies: {}
+    Info_17:
+      Name: hp_wav_6e6e5b8542d434a6cc8c74b878137556
+      Dependencies: {}
+    Info_18:
+      Name: hurt_wav_030ae7945d20319840bc1933c7bd1c63
+      Dependencies: {}
+    Info_19:
+      Name: knife_wav_bc2d818eb6133664bf0cdf53194ed919
+      Dependencies: {}
+    Info_20:
+      Name: levelup_ogg_f278c878ec0e37c39c6f840a7b6a1637
+      Dependencies: {}
+    Info_21:
+      Name: treasure_chest_wav_a33dc843289cfe4edce026ec8e913928
+      Dependencies: {}
+    Info_22:
+      Name: walk_wav_1046ed6371eb7d0a0e22bb685df3cf23
       Dependencies: {}

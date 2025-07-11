@@ -10,8 +10,10 @@ namespace ProjectSurvival
     {
     }
 
-    public partial class GameStartPanel : UIPanel,IController
+    public partial class GameStartPanel : UIPanel, IController
     {
+        ResLoader _resLoader = ResLoader.Allocate();
+
         protected override void OnInit(IUIData uiData = null)
         {
             mData = uiData as GameStartPanelData ?? new GameStartPanelData();
@@ -20,23 +22,22 @@ namespace ProjectSurvival
             //点金币升级后显示金币升级系统面板
             btnCoinUpgrade.onClick.AddListener((() =>
             {
-                AudioKit.PlaySound(Sfx.ButtonClick);
+                AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
                 CoinUpgradePanel.gameObject.SetActive(true);
             }));
-           
+
             //开始游戏
             btnGameStart.onClick.AddListener(() =>
             {
-                AudioKit.PlaySound(Sfx.ButtonClick);
+                AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
                 CloseSelf();
                 SceneManager.LoadScene("GameScene");
             });
             btnAchievement.onClick.AddListener(() =>
             {
-                AudioKit.PlaySound(Sfx.ButtonClick);
+                AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
                 AchievementPanel.Show();
             });
-            
         }
 
         protected override void OnOpen(IUIData uiData = null)

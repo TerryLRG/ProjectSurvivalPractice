@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 3552539779
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 1046ed6371eb7d0a0e22bb685df3cf23
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 1046ed6371eb7d0a0e22bb685df3cf23
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/Walk.wav
+Dependencies: []

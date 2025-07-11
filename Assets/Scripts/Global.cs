@@ -96,7 +96,7 @@ namespace ProjectSurvival
         public static BindableProperty<bool> SuperBomb = new BindableProperty<bool>(false);
         public static BindableProperty<bool> SuperBasketBall = new BindableProperty<bool>(false);
 
-
+        // public static EasyEvent OnInitFinish = new EasyEvent();
         public static void ResetData()
         {
             Hp.Value = MaxHp.Value;
@@ -156,9 +156,6 @@ namespace ProjectSurvival
         [RuntimeInitializeOnLoadMethod]
         public static void AutoInitialize()
         {
-            //ResKit.Init();
-            UIKit.Root.SetResolution(1920, 1080, 1);
-
             AudioKit.PlaySoundMode = AudioKit.PlaySoundModes.IgnoreSameSoundInSoundFrames;
             //先读取数据
             Coin.Value = PlayerPrefs.GetInt(nameof(Coin), 0);
@@ -172,6 +169,15 @@ namespace ProjectSurvival
             ExpPercent.Register((expPercent) => { PlayerPrefs.SetFloat(nameof(ExpPercent), expPercent); });
             CoinPercent.Register((coinPercent) => { PlayerPrefs.SetFloat(nameof(CoinPercent), coinPercent); });
             MaxHp.Register((maxHp) => { PlayerPrefs.SetInt(nameof(MaxHp), maxHp); });
+            // ResKit.InitAsync().ToAction().StartGlobal(() =>
+            // {
+            //     
+            //     // OnInitFinish.Trigger();
+            // });
+            //ResKit.Init();  
+            //UIKit.Root.SetResolution(1920, 1080, 1);
+
+            
         }
 
         public static int LevelUpToNextExperience()

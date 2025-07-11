@@ -1,4 +1,5 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
 
@@ -15,7 +16,7 @@ namespace ProjectSurvival
 
 		public static void Excute()
 		{
-			AudioKit.PlaySound("Bomb");
+			AudioKit.PlaySound(Bomb_wav.Bomb);
 			GamePanel.FlashScreen.Trigger(); 
 			CameraController.instance.ShakeCamera();
 			foreach (var enemyObj in GameObject.FindGameObjectsWithTag("Enemy"))

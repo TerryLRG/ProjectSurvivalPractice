@@ -14,15 +14,21 @@ namespace ProjectSurvival
 	public partial class AchievementController : UIElement
 	{
 		ResLoader _resLoader = ResLoader.Allocate();
+		private SpriteAtlas _iconAtlas;
 		private void Awake()
 		{
 			float originLocalPosy = AchievementItem.LocalPositionY();
-			var iconAtlas = _resLoader.LoadSync<SpriteAtlas>("icon");
+			_resLoader.Add2Load<SpriteAtlas>("Icon");
+			_resLoader.LoadAsync(() =>
+			{
+				_iconAtlas = _resLoader.LoadSync<SpriteAtlas>("Icon");
+			});
+			//_iconAtlas = _resLoader.LoadSync<SpriteAtlas>("icon");
 			AchievementSystem.OnAchievementUnlocked.Register(item =>
 			{
 				Title.text = $"<b>成就{item.Name}达成！</b>";
 				Description.text = item.Description;
-				Icon.sprite = iconAtlas.GetSprite(item.IconName);
+				Icon.sprite = _iconAtlas.GetSprite(item.IconName);
 				AchievementItem.Show();
 				AchievementItem.LocalPositionY(-200);
 				AudioKit.PlaySound("Achievement");

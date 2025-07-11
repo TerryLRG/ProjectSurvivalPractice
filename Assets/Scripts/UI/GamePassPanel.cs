@@ -15,11 +15,11 @@ namespace ProjectSurvival
 		{
 			mData = uiData as GamePassPanelData ?? new GamePassPanelData();
 			// please add init code here
-			AudioKit.PlaySound("GamePass");
+			AudioKit.PlaySound(Gamepass_wav.GamePass);
 			Time.timeScale = 0;
 			btnGamestart.onClick.AddListener(() =>
 			{
-				AudioKit.PlaySound(Sfx.ButtonClick);
+				AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
 				Global.ResetData();
 				CloseSelf();
 				SceneManager.LoadScene("GameStartScene");

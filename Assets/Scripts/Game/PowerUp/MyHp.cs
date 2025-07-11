@@ -1,3 +1,4 @@
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
 using NotImplementedException = System.NotImplementedException;
@@ -33,7 +34,7 @@ namespace ProjectSurvival
 		protected override Collider2D Collider => _collider;
 		protected override void Execute()
 		{
-			AudioKit.PlaySound("HP");
+			AudioKit.PlaySound(Hp_wav.HP);
 			Global.Hp.Value++;
 			gameObject.DestroySelfGracefully();	
 		}

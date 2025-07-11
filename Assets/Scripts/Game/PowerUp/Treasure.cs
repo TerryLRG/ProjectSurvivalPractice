@@ -12,7 +12,7 @@ namespace ProjectSurvival
 		{
 			if (other.GetComponent<CollectableArea>())
 			{
-				AudioKit.PlaySound(Sfx.Treasure_chest);
+				AudioKit.PlaySound(Treasure_chest_wav.Treasure_chest);
 				gameObject.DestroySelfGracefully();
 				GamePanel.OnOpenTreasurePanel.Trigger();
 			}

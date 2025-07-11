@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 3465765242
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 030ae7945d20319840bc1933c7bd1c63
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 030ae7945d20319840bc1933c7bd1c63
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/Hurt.wav
+Dependencies: []

@@ -1,4 +1,5 @@
 using System;
+using QAssetBundle;
 using UnityEngine;
 using QFramework;
 
@@ -44,7 +45,7 @@ namespace ProjectSurvival
             {
                 Global.GeneratePowerUp(transform,isTreasure);
                 FxController.instance.Play(Sprite, DissolveColor);
-                AudioKit.PlaySound("Enemy_die");
+                AudioKit.PlaySound(Enemy_die_mp3.Enemy_die);
                 gameObject.DestroySelfGracefully();
             }
         }
@@ -63,7 +64,7 @@ namespace ProjectSurvival
             FloatingTextController.PlayText(transform.position + Vector3.up * 0.5f, hurtValue.ToString("0"),critical);
             
             Sprite.color = Color.red;
-            AudioKit.PlaySound("Hit");
+            AudioKit.PlaySound(Hit_wav.HIt);
             ActionKit.Delay(0.2f, () =>
             {
                 hp -= hurtValue;

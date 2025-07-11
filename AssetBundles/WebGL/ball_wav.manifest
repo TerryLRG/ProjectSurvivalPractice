@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 866085531
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 1e4c5bdae5fffcf46d026fb4e22f3737
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 1e4c5bdae5fffcf46d026fb4e22f3737
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/Ball.wav
+Dependencies: []

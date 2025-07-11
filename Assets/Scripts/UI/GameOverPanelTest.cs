@@ -21,7 +21,7 @@ namespace ProjectSurvival
 			Time.timeScale = 0;
 			btnGamestart.onClick.AddListener(() =>
 			{
-				AudioKit.PlaySound(Sfx.ButtonClick);
+				AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
 				SceneManager.LoadScene("GameStartScene");
 				Global.ResetData();
 				CloseSelf();

@@ -16,10 +16,17 @@ namespace ProjectSurvival
 	public partial class AchievementPanel : UIElement,IController
 	{
 		ResLoader _resLoader = ResLoader.Allocate();
+		private SpriteAtlas _iconAtlas;
 		private void Awake()
 		{
 			AchievementItemTemplate.Hide();
-			var iconAtlas = _resLoader.LoadSync<SpriteAtlas>("icon");
+			_resLoader.Add2Load<SpriteAtlas>("Icon");
+			_resLoader.LoadAsync(() =>
+			{
+				_iconAtlas = _resLoader.LoadSync<SpriteAtlas>("Icon");
+			});
+			//_iconAtlas = _resLoader.LoadSync<SpriteAtlas>("icon");
+			
 			//var _achievementSystme = this.GetSystem<AchievementSystem>();
 			foreach (var item in this.GetSystem<AchievementSystem>().Items.OrderByDescending(i=>i.Unlocked))
 			{
@@ -30,13 +37,13 @@ namespace ProjectSurvival
 						                                 (item.Unlocked
 							                                 ? "<color=green>【已完成】</color>"
 							                                 : "" )+ "</b>\n" + item.Description;
-						self.transform.Find("Icon").GetComponent<Image>().sprite = iconAtlas.GetSprite(item.IconName);
+						self.transform.Find("Icon").GetComponent<Image>().sprite = _iconAtlas.GetSprite(item.IconName);
 					})
 					.Show();
 			}
 			btnClose.onClick.AddListener(() =>
 			{
-				AudioKit.PlaySound(Sfx.ButtonClick);
+				AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
 				this.Hide();
 			});
 		}

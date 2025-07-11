@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2473533296
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 483fccef7af734ffa8ca7c37499a5610
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 9a2ca7bdbd1871f7131daf57de908e0c
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 483fccef7af734ffa8ca7c37499a5610
+HashAppended: 1
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Art/Sound/SFX/ButtonClick.wav
+Dependencies: []

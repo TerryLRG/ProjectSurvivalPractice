@@ -62,7 +62,7 @@ namespace ProjectSurvival
 
                 item.GetComponent<Button>().onClick.AddListener(() =>
                 {
-                    AudioKit.PlaySound(Sfx.ButtonClick);
+                    AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
                     coinCache.Upgrade();
                     AudioKit.PlaySound("AbilityLevelUp");
                 });
@@ -73,7 +73,7 @@ namespace ProjectSurvival
 
             btnClose.onClick.AddListener(() =>
             {
-                AudioKit.PlaySound(Sfx.ButtonClick);
+                AudioKit.PlaySound(Buttonclick_wav.ButtonClick);
                 this.Hide();
             });
         }

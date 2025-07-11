@@ -72,7 +72,7 @@ namespace ProjectSurvival
                 SelfRigidbody2D.angularVelocity = Random.Range(-360, 360);
             }
 
-            AudioKit.PlaySound(Sfx.Ball);
+            AudioKit.PlaySound(Ball_wav.Ball);
             //判断是否是enemy
             var hurtBox = other.gameObject.GetComponent<HitHurtBox>();
             if (hurtBox)
